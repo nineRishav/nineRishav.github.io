@@ -310,13 +310,13 @@ footer{padding:0;background:var(--bg)}
 /* ---- Publications: newest first. me = your position in the author list (0-based). ---- */
 const PUBS=[
  {id:'anchor',t:'ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home Robots',a:['Rishav Kumar','Darshita Jain','Anima Majumder'],v:'WACV 2027',patent:true,img:'images/anchor-poster.jpg',fit:'contain',
-  links:[['Paper','https://drive.google.com/file/d/1kcovB98HY-yquKIKDE3iU0QgCVY3Fzef/view?usp=sharing'],['Project page','https://ninerishav.github.io/ANCHOR/']],
+  pdf:'https://drive.google.com/file/d/1kcovB98HY-yquKIKDE3iU0QgCVY3Fzef/view?usp=sharing',code:'https://github.com/nineRishav/ANCHOR',links:[['Project page','https://ninerishav.github.io/ANCHOR/']],
   bib:'@inproceedings{kumar2027anchor,\n  title     = {ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home Robots},\n  author    = {Kumar, Rishav and Jain, Darshita and Majumder, Anima},\n  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  year      = {2027}\n}'},
  {id:'driveindia',t:'DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes',a:['Rishav Kumar','D. Santhosh Reddy','P. Rajalakshmi'],v:'IEEE ITSC 2025',img:'images/driveindia.jpg',
-  links:[['arXiv','https://arxiv.org/abs/2507.19912']],
+  pdf:'https://arxiv.org/pdf/2507.19912',code:'https://github.com/nineRishav/DriveIndia',links:[['arXiv','https://arxiv.org/abs/2507.19912']],
   bib:'@inproceedings{kumar2025driveindia,\n  title     = {DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes},\n  author    = {Kumar, Rishav and Reddy, D. Santhosh and Rajalakshmi, P.},\n  booktitle = {IEEE International Conference on Intelligent Transportation Systems (ITSC)},\n  year      = {2025}\n}'},
  {id:'lost-in-context',t:'Lost in Context: The Influence of Context on Feature Attribution Methods for Object Recognition',a:['Rishav Kumar*','Sayanta Adhikari*','Konda Reddy Mopuri','P. Rajalakshmi'],note:'*Equal contribution',v:'ICVGIP 2024',cover:'Feature attribution · context',img:'images/lost-in-context.jpg',fit:'contain',
-  links:[['arXiv','https://arxiv.org/abs/2411.02833'],['ACM','https://doi.org/10.1145/3702250.3702254']],
+  pdf:'https://arxiv.org/pdf/2411.02833',code:'https://github.com/nineRishav/Lost-In-Context',links:[['arXiv','https://arxiv.org/abs/2411.02833'],['ACM','https://doi.org/10.1145/3702250.3702254']],
   bib:'@inproceedings{kumar2024lost,\n  title     = {Lost in Context: The Influence of Context on Feature Attribution Methods for Object Recognition},\n  author    = {Kumar, Rishav and Adhikari, Sayanta and Mopuri, Konda Reddy and Rajalakshmi, P.},\n  booktitle = {Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)},\n  year      = {2024},\n  doi       = {10.1145/3702250.3702254}\n}'},
  {id:'speed-bumps',t:'Evaluating Driver Reactions to Speed Bumps and Potholes for Enhancing Autonomous Vehicle Performance',a:['Rishav Kumar','Devadas Kuna','D. Santhosh Reddy','Yuki Uetsuki','Sonkar Dinesh','P. Rajalakshmi'],v:'IEEE VTC 2024-Fall',cover:'Vehicle dynamics · speed bumps',img:'images/solio-poster.jpg',fit:'contain',
   links:[['IEEE','https://doi.org/10.1109/vtc2024-fall63153.2024.10757901']],
@@ -350,7 +350,7 @@ document.getElementById('pubList').innerHTML=PUBS.map((x,i)=>`<article class="pu
  <div class="pbody"><div class="ptags"><span class="venue">${esc(x.v)}</span>${x.patent?'<span class="ptag">Patent filed</span>':''}</div>
   <h3>${esc(x.t)}</h3>
   <p class="authors">${x.a.map(n=>/^Rishav Kumar/.test(n)?`<b>${esc(n)}</b>`:esc(n)).join(', ')}${x.note?` <i>(${esc(x.note)})</i>`:''}</p>
-  <div class="plinks">${x.links.map(([l,u])=>`<a ${ext(u)}>${esc(l)} ↗</a>`).join('')}<button type="button" class="bibbtn" aria-expanded="false" aria-controls="bib${i}">BibTeX</button></div>
+  <div class="plinks">${x.pdf?`<a class="pk" ${ext(x.pdf)} aria-label="PDF of ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5"/></svg>PDF</a>`:''}${x.code?`<a class="pk" ${ext(x.code)} aria-label="Code for ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>`:''}<button type="button" class="bibbtn pk" aria-expanded="false" aria-controls="bib${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z M10 12h5M10 16h5"/></svg>BibTeX</button>${x.links.map(([l,u])=>`<a ${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>
   <div class="bib" id="bib${i}" hidden><pre>${esc(x.bib)}</pre><button type="button" class="copy">Copy</button></div></div></article>`).join('');
 document.getElementById('pubList').addEventListener('click',e=>{
  const b=e.target.closest('.bibbtn');if(b){const box=document.getElementById(b.getAttribute('aria-controls'));box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);return}
@@ -1128,6 +1128,11 @@ footer .gantry .exit .ar{display:block;font:800 24px/1 "Plus Jakarta Sans",sans-
 .today h3{font:700 22px 'Plus Jakarta Sans',sans-serif;margin:0 0 8px}
 .today ul{margin:0 0 12px;padding-left:18px;color:var(--mute)}.today li{margin:4px 0}
 @media(max-width:640px){.today{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+.plinks .pk{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plinks .pk:hover{background:var(--hero);border-color:var(--hero);color:#fff}
+.plinks .pk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plinks .bibbtn[aria-expanded="true"]{background:var(--hero);border-color:var(--hero);color:#fff}
 
 /* ---- Story timeline (preview) ---- */
 #tl.story{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:40px;align-items:start}
