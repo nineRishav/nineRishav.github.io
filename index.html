@@ -16,16 +16,16 @@
 <meta property="og:title" content="Rishav Kumar | AI Research Engineer">
 <meta property="og:description" content="AI research engineer at TCS Research building computer vision for self-driving cars and robots that keep learning. First author at WACV 2027, 2 patents filed, creator of the DriveIndia dataset.">
 <meta property="og:url" content="https://ninerishav.github.io/">
-<meta property="og:image" content="https://ninerishav.github.io/images/anchor-poster.jpg">
-<meta property="og:image:width" content="1536">
-<meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Poster for ANCHOR, Rishav Kumar's paper accepted at WACV 2027">
+<meta property="og:image" content="https://ninerishav.github.io/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rishav Kumar, AI Research Engineer at TCS Research, with highlights: first author at WACV 2027, 2 patents filed, DriveIndia dataset">
 <meta property="og:site_name" content="Rishav Kumar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rishav Kumar | AI Research Engineer">
 <meta name="twitter:description" content="Computer vision for self-driving cars and robots that keep learning. First author at WACV 2027, 2 patents filed, creator of the DriveIndia dataset.">
-<meta name="twitter:image" content="https://ninerishav.github.io/images/anchor-poster.jpg">
-<meta name="twitter:image:alt" content="Poster for ANCHOR, Rishav Kumar's paper accepted at WACV 2027">
+<meta name="twitter:image" content="https://ninerishav.github.io/images/og-card.png">
+<meta name="twitter:image:alt" content="Rishav Kumar, AI Research Engineer at TCS Research, with highlights: first author at WACV 2027, 2 patents filed, DriveIndia dataset">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rishav Kumar","url":"https://ninerishav.github.io/","jobTitle":"AI Research Engineer","worksFor":{"@type":"Organization","name":"TCS Research"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"},{"@type":"CollegeOrUniversity","name":"O.P. Jindal University"}],"knowsAbout":["Computer vision","Continual learning","Open-set recognition","Autonomous driving datasets","UX design","Autonomous driving","Object detection"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/ninerishav/","https://github.com/nineRishav","https://medium.com/@ninerishav","https://ninerishav.github.io/ANCHOR/"],"image":"https://ninerishav.github.io/images/anchor-poster.jpg","award":"Research Excellence Award, IIT Hyderabad (2025)"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,11 +416,11 @@ nav a.cv:hover{text-decoration:none;background:var(--pin);color:#fff}
     <img class="byepic" src="images/gallery/kanyakumari.jpg" alt="Rishav by the sea at Kanyakumari" width="667" height="1000" loading="lazy">
   </div>
   <nav class="gantry" aria-label="Contact links">
-   <a class="exit" href="https://www.linkedin.com/in/ninerishav/" target="_blank" rel="noopener"><span class="no">EXIT 1</span><b>LinkedIn</b><small>↗ say hello</small></a>
-   <a class="exit" href="https://github.com/nineRishav" target="_blank" rel="noopener"><span class="no">EXIT 2</span><b>GitHub</b><small>↗ the code</small></a>
-   <a class="exit" href="resume.pdf" target="_blank" rel="noopener"><span class="no">EXIT 3</span><b>Resume</b><small>↓ PDF</small></a>
-   <a class="exit" href="https://medium.com/@ninerishav" target="_blank" rel="noopener"><span class="no">EXIT 4</span><b>Medium</b><small>↗ my writing</small></a>
-   <a class="exit" id="emailSign" href="mailto:ninerishav+portfolio@gmail.com"><span class="no">EXIT 5</span><b>Email</b><small><svg class="env" viewBox="0 0 16 12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="1.5"/><path d="M1.5 1.8 8 7l6.5-5.2"/></svg> write to me</small></a>
+   <a class="exit" href="https://www.linkedin.com/in/ninerishav/" target="_blank" rel="noopener"><span class="no">EXIT 1</span><span class="ar" aria-hidden="true">←</span><b>LinkedIn</b><small>say hello</small></a>
+   <a class="exit" href="https://github.com/nineRishav" target="_blank" rel="noopener"><span class="no">EXIT 2</span><span class="ar" aria-hidden="true">↖</span><b>GitHub</b><small>the code</small></a>
+   <a class="exit" href="resume.pdf" target="_blank" rel="noopener"><span class="no">EXIT 3</span><span class="ar" aria-hidden="true">↓</span><b>Resume</b><small>PDF</small></a>
+   <a class="exit" href="https://medium.com/@ninerishav" target="_blank" rel="noopener"><span class="no">EXIT 4</span><span class="ar" aria-hidden="true">↗</span><b>Medium</b><small>my writing</small></a>
+   <a class="exit" id="emailSign" href="mailto:ninerishav+portfolio@gmail.com"><span class="no">EXIT 5</span><span class="ar" aria-hidden="true">→</span><b>Email</b><small>write to me</small></a>
   </nav>
  </div>
  <div class="hwy" aria-hidden="true"><svg class="hcar" viewBox="0 -6 212 62"><path class="cbeam" d="M120 30 L210 8 L210 52 Z" fill="#7df9ff"/>
@@ -984,6 +984,14 @@ footer .gantry{background-position:left 14px top 4px,right 14px top 4px,left 5px
 
 footer .fine{padding:14px 0 2px!important}
 footer .fine.dis{padding:0 0 14px!important;margin-top:0!important}
+
+/* sign lights: small fixtures on the catwalk rail, shining up onto each sign */
+@media(min-width:761px){footer .gantry .exit::after{bottom:-11px;width:22px;height:5px;margin-left:-11px;border-radius:3px 3px 1px 1px;background:#d9dee7;box-shadow:0 -5px 12px 2px rgba(255,233,168,.75)}}
+@media(max-width:760px){footer .gantry .exit::after{bottom:-9px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:#d9dee7;box-shadow:0 -3px 8px 1px rgba(255,233,168,.7)}}
+
+footer .gantry .exit .ar{display:block;font:800 24px/1 "Plus Jakarta Sans",sans-serif;margin-bottom:2px}
+@media(min-width:761px){footer .gantry .exit{min-height:104px}}
+@media(max-width:760px){footer .gantry .exit .ar{font-size:14px;margin:2px 0 1px}}
 </style>
 <script>
 /* Give every image its real size before it loads, so the page does not jump while images arrive */
