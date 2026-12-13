@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishav Kumar | Story versions (preview)</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14171c;--mute:#5b626e;--line:#e3e6eb;--pin:#ff6a2b;--hero:#2350f0;--ai:#6b4cf0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Plus Jakarta Sans,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--hero)}
+.bar{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar b{font:700 16px Plus Jakarta Sans,sans-serif;margin-right:auto}
+.bar button{font:600 13px Plus Jakarta Sans,sans-serif;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:#fff;color:var(--hero);border-color:#fff}
+.bar button .rec{font-size:10px;font-weight:700;background:var(--pin);color:#fff;border-radius:999px;padding:1px 6px;margin-left:6px}
+.intro{max-width:880px;margin:0 auto;padding:26px 20px 6px}
+.intro h1{font:700 28px Plus Jakarta Sans,sans-serif;margin:0 0 6px}
+.intro p{color:var(--mute);margin:0 0 6px;font-size:15px}
+.draft{font-size:13px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;display:inline-block}
+.lnk{font-weight:600;text-decoration:none;border-bottom:1.5px solid #c9d4ff}
+.lnk:hover{border-color:var(--hero)}
+.cover{display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:linear-gradient(135deg,var(--ai),var(--hero));font:700 26px/1.2 Plus Jakarta Sans,sans-serif}
+.cover small{font:600 13px Plus Jakarta Sans,sans-serif;opacity:.85}
+.learned{font-style:italic}
+
+/* ---------- A magazine ---------- */
+.A{max-width:900px;margin:0 auto;padding:10px 20px 80px}
+.A .ch{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:38px 0;border-top:1px solid var(--line)}
+.A .kick{font:700 12px Plus Jakarta Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pin)}
+.A .yr{font:700 34px Plus Jakarta Sans,sans-serif;color:#d5d9e0;line-height:1;position:sticky;top:70px}
+.A h2{font:700 30px/1.2 Plus Jakarta Sans,sans-serif;margin:4px 0 14px}
+.A .story{font:19px/1.75 'Source Serif 4',Georgia,serif;color:#262a31;max-width:660px}
+.A .story p{margin:0 0 16px}
+.A .story p:first-child::first-letter{float:left;font:700 54px/0.9 Plus Jakarta Sans,sans-serif;color:var(--hero);margin:6px 8px 0 0}
+.A figure{margin:18px 0 22px;max-width:660px}
+.A figure img,.A figure .cover{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}
+.A figcaption{font:13px/1.45 Plus Jakarta Sans,sans-serif;color:var(--mute);margin-top:6px}
+.A .pull{font:italic 22px/1.45 'Source Serif 4',Georgia,serif;border-left:4px solid var(--pin);padding:2px 0 2px 16px;margin:20px 0}
+.A .facts{display:flex;gap:8px;flex-wrap:wrap}
+.A .facts span{font:600 12px Plus Jakarta Sans,sans-serif;background:#f2f4f7;border-radius:999px;padding:4px 10px;color:#3b414b}
+
+/* ---------- B scrollytelling (full page) ---------- */
+.B .scrolly{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.B .sticky{position:sticky;top:52px;height:calc(100vh - 52px);background:#0b0d11;overflow:hidden}
+.B .sticky .m{position:absolute;inset:0;opacity:0;transition:opacity .7s,transform 7s;transform:scale(1.05)}
+.B .sticky .m.on{opacity:1;transform:scale(1)}
+.B .sticky img.m{width:100%;height:100%;object-fit:cover}
+.B .sticky img.m.contain{object-fit:contain;background:#fff}
+.B .tagyr{position:absolute;left:20px;top:18px;background:var(--pin);color:#fff;font:700 16px Plus Jakarta Sans,sans-serif;padding:4px 14px;border-radius:999px;z-index:3}
+.B .prog{position:absolute;left:20px;right:20px;bottom:18px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);z-index:3}
+.B .prog i{display:block;height:100%;border-radius:2px;background:var(--pin);width:0;transition:width .5s}
+.B .steps{padding:0 44px}
+.B .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .4s;max-width:520px}
+.B .step.on{opacity:1}
+.B .step:first-child{min-height:60vh}
+.B .step:last-child{min-height:100vh}
+.B .k{font:700 12px Plus Jakarta Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pin)}
+.B h3{font:700 28px/1.25 Plus Jakarta Sans,sans-serif;margin:6px 0 12px}
+.B .step p{font-size:18px;line-height:1.7;color:#30353d;margin:0}
+.B .step .go{margin-top:14px;font-weight:600;font-size:14px}
+
+/* ---------- C story beats ---------- */
+.C{max-width:1000px;margin:0 auto;padding:10px 20px 80px}
+.C .ch{padding:34px 0;border-top:1px solid var(--line)}
+.C .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.C .yr{font:700 14px Plus Jakarta Sans,sans-serif;color:#fff;background:var(--hero);border-radius:999px;padding:2px 12px}
+.C h2{font:700 26px Plus Jakarta Sans,sans-serif;margin:0}
+.C .beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;counter-reset:b}
+.C .beat{background:#f7f8fa;border-radius:14px;padding:16px;position:relative}
+.C .beat::before{counter-increment:b;content:counter(b);position:absolute;top:-10px;left:14px;width:22px;height:22px;border-radius:50%;background:var(--pin);color:#fff;font:700 12px/22px Plus Jakarta Sans,sans-serif;text-align:center}
+.C .beat h4{font:700 12px Plus Jakarta Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 4px}
+.C .beat p{margin:0;font-size:15px;line-height:1.55}
+.C .learn{margin:14px 0 0;font-size:15px;color:#30353d}
+.C .learn b{color:var(--pin);font-style:normal}
+
+/* proof strip (C and D) */
+.proof{display:flex;gap:10px;margin-top:16px;overflow-x:auto;padding-bottom:6px}
+.proof a,.proof div{flex:0 0 200px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.proof a:hover{border-color:var(--ink)}
+.proof img,.proof .cover{width:100%;height:110px;object-fit:cover;display:block;font-size:15px;padding:12px}
+.proof img{padding:0}
+.proof img.contain{object-fit:contain;background:#fff}
+.proof span{display:block;padding:8px 10px;font:600 13px/1.35 Plus Jakarta Sans,sans-serif}
+
+/* ---------- D combined ---------- */
+.D .scrolly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.D .sticky{position:sticky;top:52px;height:calc(100vh - 52px);background:#0b0d11;overflow:hidden}
+.D .sticky .m{position:absolute;inset:0;opacity:0;transition:opacity .7s,transform 7s;transform:scale(1.05)}
+.D .sticky .m.on{opacity:1;transform:scale(1)}
+.D .sticky img.m{width:100%;height:100%;object-fit:cover}
+.D .sticky img.m.contain{object-fit:contain;background:#fff}
+.D .tagyr{position:absolute;left:20px;top:18px;background:var(--pin);color:#fff;font:700 16px Plus Jakarta Sans,sans-serif;padding:4px 14px;border-radius:999px;z-index:3}
+.D .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 20px 16px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:3}
+.D .chs{padding:0 40px}
+.D .ch{min-height:90vh;padding:60px 0;display:flex;flex-direction:column;justify-content:center;max-width:600px;opacity:.35;transition:opacity .4s}
+.D .ch.on{opacity:1}
+.D .ch:last-child{min-height:100vh}
+.D .kick{font:700 12px Plus Jakarta Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pin)}
+.D h2{font:700 30px/1.2 Plus Jakarta Sans,sans-serif;margin:4px 0 12px}
+.D .story{font:18px/1.7 'Source Serif 4',Georgia,serif;color:#262a31}
+.D .story p{margin:0 0 12px}
+.D .pts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.D .pts li{font-size:14px;color:#30353d;padding-left:18px;position:relative}
+.D .pts li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--pin)}
+.D .learn{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.D .learn b{color:var(--pin);font-style:normal}
+@media(max-width:820px){
+ .A .ch{grid-template-columns:minmax(0,1fr);gap:4px}.A .yr{position:static}
+ .B .scrolly,.D .scrolly{grid-template-columns:minmax(0,1fr)}
+ .B .sticky,.D .sticky{height:38vh;top:52px;z-index:5}
+ .B .steps,.D .chs{padding:0 20px}
+ .B .step,.D .ch{min-height:70vh}
+ .C .beats{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="Choose a version"><b><a href="../" style="color:#fff;text-decoration:none">Rishav Kumar</a> · story versions</b>
+ <button data-v="C">C · Story beats</button><button data-v="D">D · Combined<span class="rec">MY PICK</span></button>
+</div>
+<div class="intro" id="intro"></div>
+<main id="out"></main>
+<script>
+const P='../';
+/* One set of chapters, written once from facts already on the site and in the resume.
+   "learn" lines are suggestions for Rishav to rewrite in his own words. */
+const CH=[
+ {y:'2015',kick:'Chapter 1',t:'Starting out',
+  img:'images/op-jindal-campus.jpg',cap:'The OP Jindal University campus in Raigarh.',
+  A:['In 2015 I started my B.Tech in Computer Science at OP Jindal University in Raigarh, a university founded just a year earlier, which left plenty of room to start new things.',
+     'Over the next four years I founded and chaired the ACM Student Chapter, became president of the Social Empowerment Club, managed a 35-person solar car team, and was named one of the top 500 Reliance Jio Digital Champions in India. I graduated with distinction in 2019.'],
+  beats:['Joined OP Jindal University, Raigarh, for a B.Tech in Computer Science.','Started the ACM chapter, led the Social Empowerment Club and Team Solaric.','Graduated with distinction in 2019; one of the top 500 Jio Digital Champions.'],
+  learn:'A young campus is the best place to start something.',
+  proof:[{img:'images/op-jindal-campus.jpg',l:'OP Jindal University'}],
+  steps:[{h:'A new campus, a blank page',p:'In 2015 I started a B.Tech in Computer Science at OP Jindal University, Raigarh, founded just a year before.'}]},
+ {y:'2016',kick:'Chapter 2',t:'Learning together',
+  img:'images/gallery/iot-class.jpg',cap:'Teaching an IoT class through the ACM learning groups.',
+  A:['In my second year I founded the ACM Student Chapter. We ran O2C2, an online coding competition, and set up learning groups for Android, IoT, solar cars and machine learning, where I taught juniors Android app development, IoT and machine learning. Teaching others made the fundamentals stick.',
+     'Outside the lab, as president of the Social Empowerment Club, I spent Sundays teaching government school students and ran computer awareness classes for their teachers. I also took part in an IoT workshop training by Intel.'],
+  beats:['Second year of the B.Tech, with no ACM chapter on campus yet.','Founded the ACM chapter and its learning groups, taught Android, IoT and ML classes, and led the Social Empowerment Club.','Full classes of juniors, an IoT workshop training by Intel, the O2C2 coding contest, and Sunday classes for students and teachers.'],
+  learn:'If you can teach it, you understand it.',
+  proof:[{img:'images/gallery/iot-class.jpg',l:'IoT class'},{img:'images/gallery/iot-lab-group.jpg',l:'IoT workshop by Intel'},{img:'images/gallery/social-students.jpg',l:'Social Empowerment Club'}],
+  steps:[{h:'Starting a community',p:'I founded the ACM Student Chapter and its learning groups for Android, IoT, solar cars and ML, and led the Social Empowerment Club.'},
+         {img:'images/gallery/lab-teaching.jpg',h:'Learning by teaching',p:'I taught juniors Android, IoT and machine learning. Teaching others made the fundamentals stick.'}]},
+ {y:'2018',kick:'Chapter 3',t:'Shipping real things',
+  img:'images/gallery/ffs-hr-meet.jpg',cap:'Explaining Food for Survival, and how it earns revenue, to HR heads, CEOs and executives.',
+  A:['Hostel students near OP Jindal Industrial Park had no easy way to get food. So I built <a class="lnk" href="https://github.com/nineRishav/Food-for-Survival">Food for Survival</a>, an Android app and website on Google Cloud where students could buy and sell packaged food and order from nearby stores and dhabas, with a dashboard for sales and inventory. I pitched it to HR heads, CEOs and executives from different industries.',
+     'That summer I interned at REOFT Technologies in Indore, fabricating PCBs for smart homes, cutting memory use by 30% and writing a JSON parser for Arduino, and at Reliance Jio as a Digital Champion, advising small businesses on digital tools.',
+     'I also took on the biggest project of my B.Tech: managing Team Solaric, 35 people building an electric solar vehicle for ISIE\'s Electric Solar Vehicle Championship on a ₹6 lakh budget, across mechanical, electrical, media, sponsorship and finance.'],
+  pull:'"Coming together is a beginning. Keeping together is progress. Working together is success." (Henry Ford, quoted in our Team Solaric brochure)',
+  facts:['Internship: REOFT Technologies','Internship: Reliance Jio Digital Champions','Team of 35 · ₹6 lakh'],
+  beats:['Hostel students near OP Jindal Industrial Park had no easy way to get food.','Built Food for Survival on Google Cloud, did two internships, and managed Team Solaric.','Pitched the app to industry leaders; Solaric built and raced a solar vehicle at ESVC.'],
+  learn:'A product is only as good as the problem it solves.',
+  proof:[{img:'images/gallery/ffs-hr-meet.jpg',l:'Food for Survival ↗',url:'https://github.com/nineRishav/Food-for-Survival'},{img:'images/gallery/esvc-team-solaric.jpg',l:'ESVC, Team Solaric'},{img:'images/food-for-survival.jpg',l:'The live site'}],
+  steps:[{h:'Food was far from the hostels',p:'So I built Food for Survival, an app for students near OP Jindal Industrial Park, and pitched it to HR heads, CEOs and executives.'},
+         {img:'images/gallery/esvc-team-solaric.jpg',h:'35 people, one solar car',p:'I managed Team Solaric through ISIE\'s Electric Solar Vehicle Championship: mechanical, electrical, media, sponsorship and a ₹6 lakh budget.'}]},
+ {y:'2019',kick:'Chapter 4',t:'Design at Siemens',
+  img:'images/zomato-app-ux-redesign.jpg',cap:'Cover of my Zomato UX teardown, published in UX Planet.',
+  A:['In 2019 I joined Siemens\' User Experience Design team in Bengaluru for seven months. I built a mixed reality app for Microsoft HoloLens, designed an AR dashboard for interactive product manuals, and researched calm technology for sustainable buildings.',
+     'I kept writing about design: a piece on <a class="lnk" href="https://uxplanet.org/microsoft-user-experience-with-windows-10-9f54815b38ff">the Windows 10 experience</a>, and a <a class="lnk" href="https://uxplanet.org/zomato-app-ux-redesign-64237467b121">UX teardown of the Zomato app</a> built from Play Store reviews and tweets, both published in UX Planet.',
+     'Later that year I joined Wipro as a project engineer.'],
+  facts:['Siemens · 7 months','2 articles in UX Planet'],
+  beats:['Graduated in 2019 with a B.Tech in Computer Science.','UX research at Siemens (HoloLens, AR), two UX Planet articles, then Wipro.','Mixed reality and AR prototypes, a published Zomato teardown, and enterprise banking software.'],
+  learn:'Good technology starts with how people actually use it.',
+  proof:[{img:'images/zomato-app-ux-redesign.jpg',l:'Zomato UX redesign ↗',url:'https://uxplanet.org/zomato-app-ux-redesign-64237467b121'},{cover:'Windows 10 UX',l:'Windows 10 article ↗',url:'https://uxplanet.org/microsoft-user-experience-with-windows-10-9f54815b38ff'}],
+  steps:[{h:'Designing for people',p:'Seven months in Siemens\' UX team: a HoloLens mixed reality app, an AR dashboard, and research on calm technology. Then a Zomato teardown in UX Planet, and Wipro.'}]},
+ {y:'2020',kick:'Chapter 5',t:'Banking software, then GATE',
+  cover:'Wipro → GATE 2022',coverSub:'2020 to 2021',
+  A:['At Wipro in Bengaluru I built a Java and Spring Boot internet-banking module for US Bank that brought together four enterprise data streams, cutting customer service response time by 30%. I also worked on change management for Lloyds Banking Group\'s internet banking.',
+     'In 2021 I left Wipro to prepare for GATE. In GATE 2022 I scored in the 98.22 percentile, the top 1.78% of 77,257 Computer Science candidates, and in 2022 I started my M.Tech by research at IIT Hyderabad.'],
+  facts:['Wipro · US Bank, Lloyds','30% faster customer service','GATE 2022 · 98.22 percentile'],
+  beats:['Project engineer at Wipro, 2019 to 2021.','Built a banking module for US Bank, then left to prepare for GATE.','30% faster customer service; GATE 2022 in the 98.22 percentile.'],
+  learn:'Sometimes moving forward means stepping back to prepare.',
+  proof:[{cover:'Wipro',l:'Project engineer'},{cover:'GATE 2022',l:'98.22 percentile'}],
+  steps:[{h:'Banking software',p:'At Wipro I built a Spring Boot banking module for US Bank, cutting customer service response time by 30%.'},
+         {h:'A year for GATE',p:'In 2021 I prepared for GATE and scored in the 98.22 percentile, the top 1.78% of 77,257 candidates.'}]},
+ {y:'2022',kick:'Chapter 6',t:'Back to research',
+  img:'images/gallery/tihan-team.jpg',cap:'The TiHAN team.',
+  A:['After Siemens and Wipro, I wanted harder problems. I started an M.Tech by research in AI at IIT Hyderabad and joined <a class="lnk" href="https://tihan.iith.ac.in/">TiHAN</a>, the autonomous navigation hub, as a research assistant.',
+     'My work was perception: helping a car see traffic lights, signs and the chaos of Indian roads, and running Level 2 ADAS features live on a Jetson Orin through ROS. Along the way I designed the winning <a class="lnk" href="https://japandesk.iith.ac.in/">Japan Desk logo</a>: a Torii gate, the rising sun and IIT Hyderabad\'s tricolour book.'],
+  beats:['After Siemens and Wipro, I wanted harder problems.','Started an M.Tech by research in AI at IIT Hyderabad and joined TiHAN.','Perception R&D on a Jetson Orin, and the winning Japan Desk logo.'],
+  learn:'Research is most exciting when it has to work on a real road.',
+  proof:[{img:'images/gallery/tihan-team.jpg',l:'TiHAN ↗',url:'https://tihan.iith.ac.in/'},{img:'images/japan-desk.png',contain:true,l:'Japan Desk logo ↗',url:'https://japandesk.iith.ac.in/'},{img:'images/tihan.jpg',l:'TiHAN shuttle'}],
+  steps:[{h:'Harder problems at IIT Hyderabad',p:'I started an M.Tech by research in AI and joined TiHAN, the autonomous navigation hub.'},
+         {img:'images/japan-desk.png',contain:true,h:'A design detour',p:'A Torii gate, the rising sun and IITH\'s tricolour book: my winning logo for Japan Desk.'}]},
+ {y:'2023',kick:'Chapter 7',t:'Seeing more of the road',
+  img:'images/gallery/tihan-night-testing.jpg',cap:'Night testing on the TiHAN track.',
+  A:['In 2023 I started three research threads. The first fused colour and thermal cameras so a car can still find objects in the dark; it became part of my M.Tech thesis.',
+     'The second asked when explanations can be trusted. In <a class="lnk" href="https://arxiv.org/abs/2411.02833">Lost in Context</a> (ICVGIP 2024) we showed how context can mislead feature attribution methods. The third measured how drivers react to speed bumps and potholes, to improve how autonomous cars handle them (IEEE VTC 2024). The same year I started on the Suzuki autonomous car project.'],
+  beats:['A year into TiHAN, working on perception for autonomous cars.','Started RGB-thermal fusion, an explainability study, and a speed-bump study.','Part of my thesis, a paper at ICVGIP 2024 and one at IEEE VTC 2024.'],
+  learn:'A model that works is not the same as a model you can trust.',
+  proof:[{img:'images/lost-in-context.jpg',contain:true,l:'Lost in Context ↗',url:'https://arxiv.org/abs/2411.02833'},{img:'images/gallery/tihan-night-testing.jpg',l:'Night testing'}],
+  steps:[{h:'Seeing in the dark, and trusting what we see',p:'RGB-thermal fusion for night driving, a study of how context misleads explanations (ICVGIP 2024), and how drivers react to speed bumps (VTC 2024).'}]},
+ {y:'2024',kick:'Chapter 8',t:'An autonomous car for Indian roads',
+  img:'images/suzuki-project.jpg',cap:'The perception dashboard detecting a speed bump, with the test car on the right.',
+  A:['With Suzuki Motor Corporation, our TiHAN team built an autonomous car for Indian roads. I led perception: traffic light detection, speed-limit sign reading and forward collision warning, running live on the road.',
+     'The same year I became head placement coordinator for the AI department, working with 27+ recruiters to reach a 93.1% placement rate, and took part in the Mercedes Safe Road Hackathon.'],
+  facts:['With Suzuki Motor Corporation','93.1% placement rate','Mercedes Safe Road Hackathon'],
+  beats:['Leading perception on the Suzuki project at TiHAN.','Traffic lights, speed signs and collision warning, live; head placement coordinator.','An autonomous car demo on Indian roads, and 93.1% placements for the AI department.'],
+  learn:'Shipping on a real car means every edge case is your problem.',
+  proof:[{img:'images/suzuki-project.jpg',l:'Suzuki demo ↗',url:'https://lnkd.in/p/gDufPBnG'},{img:'images/gallery/ocs-day.jpg',l:'Career Services team'}],
+  steps:[{h:'A car that sees Indian roads',p:'With Suzuki, I led perception: traffic lights, speed-limit signs and forward collision warning, running live.'},
+         {img:'images/gallery/ocs-day.jpg',h:'93.1% placed',p:'As head placement coordinator I worked with 27+ recruiters for the AI department.'}]},
+ {y:'2025',kick:'Chapter 9',t:'M.Tech done',
+  img:'images/gallery/convocation-award.jpg',cap:'Receiving the Research Excellence Award at convocation, 2025.',
+  A:['In 2025 we released <a class="lnk" href="https://arxiv.org/abs/2507.19912">DriveIndia</a>: 67K images across 24 classes, collected over 3,400+ km of Indian roads, from city streets to rural highways in fog and rain. It was the core of my M.Tech thesis and was published at IEEE ITSC 2025.',
+     'I also finished traffic light detection that holds up in glare and shadow (95.8% mAP) on a Jetson Orin, graduated with the Research Excellence Award, and was featured in The Indian Express\'s Life in an IIT series.'],
+  facts:['DriveIndia · IEEE ITSC 2025','95.8% mAP','Research Excellence Award','The Indian Express'],
+  beats:['Final year of my M.Tech at IIT Hyderabad.','Released DriveIndia and finished traffic light detection on the Jetson Orin.','Graduated with the Research Excellence Award; featured in The Indian Express.'],
+  learn:'Good data is the most useful thing you can give a field.',
+  proof:[{img:'images/driveindia.jpg',l:'DriveIndia Dataset ↗',url:'https://arxiv.org/abs/2507.19912'},{img:'images/gallery/traffic-light-detection.webp',l:'Traffic light detection'},{img:'images/indian-express.jpg',l:'The Indian Express'}],
+  steps:[{img:'images/driveindia.jpg',h:'DriveIndia Dataset',p:'67K images, 24 classes, 3,400+ km of Indian roads. The core of my thesis, published at IEEE ITSC 2025.'},
+         {img:'images/gallery/convocation-award.jpg',h:'Graduation',p:'M.Tech by research in AI, with the Research Excellence Award, 2025.'}]},
+ {y:'2026',kick:'Chapter 10',t:'ANCHOR at WACV 2027',
+  img:'images/anchor-poster.jpg',contain:true,cap:'The ANCHOR poster for WACV 2027.',
+  A:['In 2025 I joined the CTO team at TCS Research in Bengaluru as an AI research engineer. My project, <a class="lnk" href="https://ninerishav.github.io/ANCHOR/">ANCHOR</a>, lets a home robot learn new objects over time, reject ones it was never taught and adapt to a new camera, without retraining and without forgetting.',
+     'In 2026 it was accepted at WACV 2027 with me as first author, and a patent has been filed.'],
+  facts:['WACV 2027 · first author','Patent filed'],
+  beats:['A home robot meets objects it was never trained on.','Built ANCHOR at TCS Research: continual, open-set learning without retraining.','Accepted at WACV 2027 as first author; patent filed.'],
+  learn:'Systems in the real world never stop meeting new things.',
+  proof:[{img:'images/anchor-poster.jpg',contain:true,l:'WACV 2027 poster'},{img:'images/anchor.jpg',l:'ANCHOR project ↗',url:'https://ninerishav.github.io/ANCHOR/'}],
+  steps:[{h:'Robots that keep learning',p:'At TCS Research, ANCHOR lets a home robot learn new objects without forgetting. Accepted at WACV 2027, first author, patent filed.'}]}
+];
+const fig=(x,cls='')=>x.img?`<img src="${P+x.img}" alt="" class="${cls}${x.contain?' contain':''}" loading="lazy">`:`<div class="cover ${cls}">${x.cover||''}<small>${x.coverSub||''}</small></div>`;
+const proofHTML=c=>`<div class="proof">${c.proof.map(p=>`${p.url?`<a href="${p.url}" target="_blank" rel="noopener">`:'<div>'}${fig(p)}<span>${p.l}</span>${p.url?'</a>':'</div>'}`).join('')}</div>`;
+const INTRO={
+ A:['A · Magazine chapters','Each year is a short first-person chapter: big photo, a pull quote, links inside the sentences, and small facts as chips. Year numbers stay pinned on the left as you read.'],
+ B:['B · Scrollytelling','A large photo stays pinned on the left and changes as each paragraph scrolls in. The year tag and the orange progress bar show where you are in the journey.'],
+ C:['C · Story beats','Each year follows three beats, Where I was → What I did → What came of it, plus one line on what you learned and a strip of proof you can open.'],
+ D:['D · Combined (my pick)','B\'s pinned photo for atmosphere, A\'s short first-person story for voice, and C\'s key points and proof strip for recruiters who skim.']
+};
+function render(v){
+ const out=document.getElementById('out');
+ document.getElementById('intro').innerHTML=`<h1>${INTRO[v][0]}</h1><p>${INTRO[v][1]}</p><p><span class="draft">Draft wording, built from facts on your site and resume. The italic "what I learned" lines are my suggestions to rewrite in your own words.</span></p>`;
+ if(v==='A'){out.className='A';out.innerHTML=CH.map(c=>`<article class="ch"><div><div class="kick">${c.kick}</div><div class="yr">${c.y}</div></div><div><h2>${c.t}</h2><div class="story">
+  <p>${c.A[0]}</p><figure>${fig(c)}${c.cap?`<figcaption>${c.cap}</figcaption>`:''}</figure>${c.A.slice(1).map(p=>`<p>${p}</p>`).join('')}${c.pull?`<div class="pull">${c.pull}</div>`:''}
+  <p class="learned">${c.learn}</p></div>${c.facts?`<div class="facts">${c.facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}</div></article>`).join('')}
+ if(v==='C'){out.className='C';out.innerHTML=CH.map(c=>`<article class="ch"><div class="top"><span class="yr">${c.y}</span><h2>${c.t}</h2></div>
+  <div class="beats">${['Where I was','What I did','What came of it'].map((h,i)=>`<div class="beat"><h4>${h}</h4><p>${c.beats[i]}</p></div>`).join('')}</div>
+  <p class="learn learned"><b>What I learned:</b> ${c.learn}</p>${proofHTML(c)}</article>`).join('')}
+ if(v==='B'){const steps=CH.flatMap(c=>c.steps.map((s,j)=>({...s,img:s.img||c.img,cover:c.cover,coverSub:c.coverSub,contain:s.contain,y:c.y,t:c.t,kick:c.kick})));
+  out.className='B';out.innerHTML=`<div class="scrolly"><div class="sticky"><span class="tagyr">2015</span>${steps.map((s,i)=>fig(s,'m'+(i?'':' on'))).join('')}<div class="prog"><i></i></div></div>
+  <div class="steps">${steps.map((s,i)=>`<div class="step${i?'':' on'}" data-i="${i}" data-y="${s.y}"><span class="k">${s.y} · ${s.t}</span><h3>${s.h}</h3><p>${s.p}</p></div>`).join('')}</div></div>`;
+  scrolly(out,steps.length)}
+ if(v==='D'){out.className='D';out.innerHTML=`<div class="scrolly"><div class="sticky"><span class="tagyr">2015</span>${CH.map((c,i)=>fig(c,'m'+(i?'':' on'))).join('')}<div class="cap">${CH[0].cap||''}</div></div>
+  <div class="chs">${CH.map((c,i)=>`<article class="ch${i?'':' on'}" data-i="${i}" data-y="${c.y}"><div class="kick">${c.kick} · ${c.y}</div><h2>${c.t}</h2>
+   <div class="story"><p>${c.A[0]}</p></div><ul class="pts">${c.beats.slice(1).map(b=>`<li>${b}</li>`).join('')}</ul>
+   <p class="learn learned"><b>What I learned:</b> ${c.learn}</p>${proofHTML(c)}</article>`).join('')}</div></div>`;
+  scrolly(out,CH.length,true)}
+ scrollTo(0,0);
+}
+let io;
+function scrolly(out,n,withCap){
+ io&&io.disconnect();
+ const ms=[...out.querySelectorAll('.sticky .m')],items=[...out.querySelectorAll('[data-i]')],tag=out.querySelector('.tagyr'),bar=out.querySelector('.prog i'),cap=out.querySelector('.sticky .cap');
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;
+  items.forEach(s=>s.classList.toggle('on',s===e.target));ms.forEach((m,k)=>m.classList.toggle('on',k===i));tag.textContent=e.target.dataset.y;
+  if(bar)bar.style.width=((i+1)/n*100)+'%';if(cap)cap.textContent=CH[i].cap||''}),{rootMargin:'-45% 0px -45% 0px'});
+ items.forEach(s=>io.observe(s));
+}
+const btns=[...document.querySelectorAll('.bar button')];
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.v);history.replaceState(null,'','#'+b.dataset.v)});
+const start=(location.hash||'#C').slice(1);(btns.find(b=>b.dataset.v===start)||btns[0]).click();
+</script>
+<script>document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('img,video'))e.preventDefault()});</script>
+<style>img,video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}</style>
+</body>
+</html>
