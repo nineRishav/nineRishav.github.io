@@ -860,14 +860,14 @@ if(road&&car&&pinsG){
   const clr=(x,y,hx,hy)=>{let m=1e9;for(const[qx,qy,rr]of RS){const dx=Math.max(Math.abs(qx-x)-hx,0),dy=Math.max(Math.abs(qy-y)-hy,0);m=Math.min(m,Math.hypot(dx,dy)-rr-3)}
    for(const o of OB){const dx=Math.max(Math.abs(o.x-x)-hx-o.hx,0),dy=Math.max(Math.abs(o.y-y)-hy-o.hy,0);m=Math.min(m,Math.hypot(dx,dy)-4)}return m};
   const spot=(p,n,side,base,hx,hy,dy0=0)=>{let best=null;
-   for(const sd of[side,-side])for(const mu of[1,1.35,1.75,2.2,2.8]){const o=base*mu;let x=p.x+n.x*o*sd,y=p.y+n.y*o*sd;
+   for(const mu of[1,1.12,1.25,1.4,1.6,1.85,2.2,2.8])for(const sd of[side,-side]){const o=base*mu;let x=p.x+n.x*o*sd,y=p.y+n.y*o*sd;
     x=Math.min(760-hx-2,Math.max(hx+2,x));y=Math.min(748-hy,Math.max(hy+4,y));const c=clr(x,y+dy0,hx,hy);
     if(!best||c>best.c)best={x,y,c};if(c>2)return{x,y,c}}
    return best};
   HERO.forEach(s=>{
    const p=at(s.f),n=nrm(s.f);
    const a=document.createElementNS(NS,'a');a.setAttribute('href','#y'+s.go);a.setAttribute('aria-label',`Go to ${s.y}`);a.setAttribute('class','hp');
-   const k=(.55+.45*Math.pow(s.f,1.1))*FM,sc=k*1.2,shx=28*sc,shy=22*sc,sdy=-9*sc;const sp=spot(p,n,-s.side,RW(s.f)/2+shx+6,shx,shy,sdy),ox=sp.x,oy=sp.y;OB.push({x:ox,y:oy+sdy,hx:shx,hy:shy});s.sx=ox;s.sy=oy+sdy;s.shx=shx;s.shy=shy;
+   const k=(.55+.45*Math.pow(s.f,1.1))*FM,sc=k*1.2,shx=28*sc,shy=22*sc,sdy=-9*sc;const sp=spot(p,n,-s.side,RW(s.f)/2+6+Math.abs(n.x)*shx+Math.abs(n.y)*(shy-sdy),shx,shy,sdy),ox=sp.x,oy=sp.y;OB.push({x:ox,y:oy+sdy,hx:shx,hy:shy});s.sx=ox;s.sy=oy+sdy;s.shx=shx;s.shy=shy;
    a.innerHTML=`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${sc.toFixed(3)})"><rect x="-1.5" y="-4" width="3" height="22" fill="#9aa3b2"/><rect class="pl" x="-27" y="-30" width="54" height="27" rx="4" stroke="#fff" stroke-width="2"/><text class="py" x="0" y="-11" text-anchor="middle">${s.y}</text></g>`;
    a.addEventListener('click',e=>{e.preventDefault();go(s.go)});
    pinsG.appendChild(a);s.pin=a;
