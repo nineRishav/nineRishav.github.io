@@ -264,6 +264,17 @@ button:focus-visible,.tick:focus-visible,.org:focus-visible{outline:3px solid va
    </div>
  </aside>
   <div class="track" id="tl"><!--pre--><!--/pre--></div>
+  <!-- "Today" stop: update the date and the lines by hand -->
+  <div class="today" id="today" aria-labelledby="todayH">
+   <div class="ty">Today<b>Dec 2026</b></div>
+   <div><h3 id="todayH">Where the road goes next</h3>
+    <ul>
+     <li>Working on <b>machine unlearning</b> and <b>continual learning</b> as an AI research engineer at TCS Research, Bengaluru.</li>
+     <li>ANCHOR, my first-author paper on robots that keep learning, is accepted at WACV 2027.</li>
+    </ul>
+    <a class="tojump" href="#contact">Want to talk about any of this? Take an exit below ↓</a>
+   </div>
+  </div>
  </div>
 </section>
 </main>
@@ -992,6 +1003,13 @@ footer .fine.dis{padding:0 0 14px!important;margin-top:0!important}
 footer .gantry .exit .ar{display:block;font:800 24px/1 "Plus Jakarta Sans",sans-serif;margin-bottom:2px}
 @media(min-width:761px){footer .gantry .exit{min-height:104px}}
 @media(max-width:760px){footer .gantry .exit .ar{font-size:14px;margin:2px 0 1px}}
+
+.today{grid-column:-2/-1;margin:34px 0 10px;border:2px dashed var(--hero);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;background:light-dark(#f6f8ff,#151b2e)}
+.today .ty{font-size:13px;font-weight:800;color:var(--hero);text-transform:uppercase;letter-spacing:.06em}
+.today .ty b{display:block;font-size:26px;letter-spacing:0;color:var(--ink);white-space:nowrap;text-transform:none}
+.today h3{font:700 22px 'Plus Jakarta Sans',sans-serif;margin:0 0 8px}
+.today ul{margin:0 0 12px;padding-left:18px;color:var(--mute)}.today li{margin:4px 0}
+@media(max-width:640px){.today{grid-template-columns:minmax(0,1fr);gap:8px}}
 </style>
 <script>
 /* Give every image its real size before it loads, so the page does not jump while images arrive */
