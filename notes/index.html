@@ -1,15 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notes · Rishav Kumar</title><meta name="description" content="Book summaries, essays and notes by Rishav Kumar.">
+<title>Writing · Rishav Kumar</title><meta name="description" content="Book notes, articles and money calculators by Rishav Kumar, including a 10-second game: how many months a year do you work for the government?">
 <link rel="canonical" href="https://ninerishav.github.io/notes/"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:title" content="Notes · Rishav Kumar"><meta property="og:description" content="Book summaries, essays and notes by Rishav Kumar."><meta property="og:url" content="https://ninerishav.github.io/notes/"><meta property="og:image" content="https://ninerishav.github.io/images/og-card.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Notes · Rishav Kumar" href="https://ninerishav.github.io/notes/feed.xml">
+<meta property="og:title" content="Writing · Rishav Kumar"><meta property="og:description" content="Book notes, articles and money calculators by Rishav Kumar, including a 10-second game: how many months a year do you work for the government?"><meta property="og:url" content="https://ninerishav.github.io/notes/"><meta property="og:image" content="https://ninerishav.github.io/images/og-card.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Writing · Rishav Kumar" href="https://ninerishav.github.io/notes/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--hero:#2350f0;--ink:#14171c;--mute:#5b626e;--line:#e3e6eb;--c:#2350f0}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
 .skip{position:absolute;left:12px;top:-60px;background:#fff;color:#14171c;padding:10px 16px;border-radius:10px;font-weight:700}.skip:focus{top:10px}
 nav{background:var(--hero);color:#fff}nav .w{max-width:1000px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:22px}
-nav b a{font-size:18px}nav b{margin-right:auto}nav a{color:#fff;text-decoration:none;font-weight:500}nav a[aria-current]{border-bottom:2px solid #ffd56b}
+nav b a{font-size:18px}nav a.rk{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--hero);font-weight:800;font-size:13.5px;letter-spacing:.02em}nav a.rk:hover{background:#ffd56b;color:#14171c}nav b{margin-right:auto}nav a{color:#fff;text-decoration:none;font-weight:500}nav a[aria-current]{border-bottom:2px solid #ffd56b}
+nav a{white-space:nowrap}@media(max-width:600px){nav .w{gap:16px;padding:12px 16px}nav b a{font-size:16px}nav a{font-size:14.5px}nav a[href$="#path"],nav a[href$="#pubs"]{display:none}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffd56b;outline-offset:2px}
 footer{background:var(--hero);color:#e4e9ff;font-size:13px;margin-top:40px}footer .w{max-width:1000px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;flex-wrap:wrap}footer a{color:#fff}
 .type{font-weight:700;border-radius:6px;padding:2px 9px;background:#f1f2f4;color:var(--ink);font-size:13px}
@@ -21,9 +22,9 @@ footer{background:var(--hero);color:#e4e9ff;font-size:13px;margin-top:40px}foote
 .cover b{font-weight:800;line-height:1.2}.cover small{font-size:11px;opacity:.9}
 img.cover{object-fit:cover;padding:0;width:100%}
 
-header{background:linear-gradient(180deg,#2350f0,#2c5bf3);color:#fff;position:relative;overflow:hidden}
+header{background:var(--hero);color:#fff;position:relative;overflow:hidden}
 header .w{max-width:1000px;margin:0 auto;padding:44px 22px 56px;position:relative;z-index:1}header h1{font-size:44px;margin:0 0 6px;letter-spacing:-.01em}header p{margin:0;color:#e4e9ff;font-size:18px;max-width:560px}
-header svg{position:absolute;right:0;bottom:0;width:560px;height:100%}
+header svg{position:absolute;right:0;bottom:0;height:100%;width:62%;max-width:640px}
 main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 .soon{margin-top:30px;border:2px dashed #e2c9a6;border-radius:16px;padding:16px 18px;background:#fffbf5}
 .soon .sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.soon .sh b{font-size:17px}
@@ -47,12 +48,205 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 .pin{font-size:12px;font-weight:700;color:#8a3b00}
 .post .cover{width:84px;padding:8px 6px 8px 12px}.post .cover b{font-size:11px}.post .cover small,.post .cover span{display:none}
 .empty{margin:40px 0;padding:34px;border:2px dashed var(--hero);border-radius:16px;background:#f6f8ff;text-align:center}.empty h2{margin:0 0 6px;font-size:24px}.empty p{margin:0 auto;color:var(--mute);max-width:520px}.empty a{color:var(--hero);font-weight:700}
-@media(max-width:820px){.soon .sg{grid-template-columns:1fr}.post{grid-template-columns:minmax(0,1fr) 64px}.date{display:none}.post .cover{width:64px}header h1{font-size:34px}header svg{opacity:.35}}
+@media(max-width:820px){.soon .sg{grid-template-columns:1fr}.post{grid-template-columns:minmax(0,1fr) 64px}.date{display:none}.post .cover{width:64px}}
+@media(max-width:700px){header .w{padding:24px 16px 34px}header h1{font-size:32px}header p{font-size:15px;max-width:230px}header svg{width:78%;opacity:.9}main{padding:0 16px 16px}}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.chips .sep{flex:0 0 1px;background:var(--line);margin:4px 2px}.chips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cg2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}@media(min-width:821px){.cg2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.k{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s}.k[hidden]{display:none}.k:hover{border-color:#14171c;box-shadow:0 8px 20px rgba(20,23,28,.08)}
+.k .vis{height:112px;display:grid;place-items:center;perspective:500px}
+.k .book3d{width:70px;height:100px;border-radius:3px 8px 8px 3px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;font-size:9px;font-weight:800;line-height:1.15;padding:8px 6px 8px 12px;display:flex;align-items:flex-end;position:relative;box-shadow:6px 6px 14px rgba(20,23,28,.25);transform:rotateY(-22deg);transition:transform .4s;overflow:hidden}.k .book3d::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:rgba(0,0,0,.25)}.k:hover .book3d{transform:rotateY(-4deg) translateY(-3px)}
+.k .tile{width:84px;height:84px;border-radius:20px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));display:grid;place-items:center}.k .tile svg{width:64px;height:58px}
+.k h3{font-size:16px;line-height:1.3;margin:0 0 4px}.k.ext h3::after{content:' ↗';color:var(--mute);font-size:.85em}.k p{margin:0 0 7px;color:var(--mute);font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.k .m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;row-gap:4px;font-size:12px;color:var(--mute)}
+.src{font-weight:700;border-radius:6px;padding:1px 7px;font-size:11.5px;white-space:nowrap}.src.li{background:#e8f0fb;color:#0a66c2}.src.md{background:#f1f2f4;color:#14171c}.src.site{background:#fff4e0;color:#9a4a00}
+
+.ic{width:100%;height:100%;display:block}
+.fin .coin{animation:ti-drop 2.4s cubic-bezier(.3,1.4,.5,1) infinite}.fin .c2{animation-delay:.25s}.fin .c3{animation-delay:.5s}
+@keyframes ti-drop{0%{transform:translateY(-40px);opacity:0}20%,80%{transform:none;opacity:1}100%{opacity:0}}
+.fin .arrow,.pen .line{stroke-dasharray:140;animation:ti-draw 2.6s ease-out infinite}@keyframes ti-draw{0%{stroke-dashoffset:140}55%,100%{stroke-dashoffset:0}}
+.pen .nib{animation:ti-write 2.6s ease-out infinite}@keyframes ti-write{0%{transform:translate(-50px,8px)}55%,100%{transform:none}}
+.ux .cur{animation:ti-cur 2.8s ease-in-out infinite}@keyframes ti-cur{0%{transform:translate(30px,40px)}45%,100%{transform:translate(0,0)}55%{transform:scale(.9)}}
+.ux .ripple{transform-origin:center;transform-box:fill-box;animation:ti-rip 2.8s ease-out infinite}@keyframes ti-rip{0%,50%{opacity:0;transform:scale(.3)}58%{opacity:.9}90%,100%{opacity:0;transform:scale(1.6)}}
+.ai .nd{animation:ti-glow 2s ease-in-out infinite}.ai .n2{animation-delay:.3s}.ai .n3{animation-delay:.6s}.ai .n4{animation-delay:.9s}@keyframes ti-glow{0%,100%{opacity:.35}50%{opacity:1}}
+.st .curve{stroke-dasharray:220;animation:ti-draw2 3s ease-out infinite}@keyframes ti-draw2{0%{stroke-dashoffset:220}60%,100%{stroke-dashoffset:0}}
+.st .bar{transform-origin:bottom;transform-box:fill-box;animation:ti-grow 3s ease-out infinite}.st .b2{animation-delay:.15s}.st .b3{animation-delay:.3s}.st .b4{animation-delay:.45s}@keyframes ti-grow{0%{transform:scaleY(0)}40%,100%{transform:scaleY(1)}}
+.po .ballot{animation:ti-vote 2.6s ease-in infinite}@keyframes ti-vote{0%{transform:translateY(-30px);opacity:0}30%{opacity:1}70%{transform:translateY(18px);opacity:1}80%,100%{transform:translateY(22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ic *{animation:none!important}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Main"><div class="w"><b><a href="../">Rishav Kumar</a></b><a href="../#path">The road</a><a href="../#pubs">Publications</a><a href="../notes/" aria-current="page">Notes</a><a href="../#contact">Contact</a></div></nav>
-<header><svg viewBox="0 0 560 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="470" cy="70" r="70" fill="#ffd56b" opacity=".18"/><circle cx="470" cy="70" r="30" fill="#ffd56b"/><path d="M0 170 Q120 130 260 150 T560 135 V220 H0Z" fill="#3a63f3"/><path d="M380 220 C380 180 300 170 320 150 S440 125 470 110" stroke="#191c22" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M380 220 C380 180 300 170 320 150 S440 125 470 110" stroke="#ffd56b" stroke-width="2" stroke-dasharray="8 7" fill="none"/></svg><div class="w"><h1>Notes from the road</h1><p>What I'm reading and learning: book summaries, essays and notes.</p></div></header><main id="main"><section class="soon live" aria-label="Calculators"><div class="sh"><b>🧮 Calculators</b></div><div class="sg"><a class="sc on" href="calculators/income-tax/"><i>🧾</i><div><b>Income tax →</b><span>How long do you work for the government? Your tax as a story: payday, the cut, and legal ways to keep more.</span></div></a><div class="sc"><i>🚗</i><div><b>Car loan vs lease</b><span>Total cost of buying on a loan compared with leasing the same car.</span><em>Coming soon</em></div></div><div class="sc"><i>💳</i><div><b>Credit card minimum-payment trap</b><span>How long a balance takes to clear, and the interest paid, if you only pay the minimum.</span><em>Coming soon</em></div></div></div></section><div class="filters"><div class="frow" data-f="topic"><span>Topic</span><button type="button" aria-pressed="true" data-v="">All</button><button type="button" aria-pressed="false" data-v="Finance" style="--c:#b45309"><i></i>Finance</button></div></div><p class="count" id="count"></p><a class="post" href="psychology-of-money/" data-type="book-deep" data-topic="Finance"><div class="date">Apr<b>01</b>2025</div><div><h2>The Psychology of Money</h2><p>Wealth is not about IQ or luck. It&#x27;s about humility, patience, and adapting to life&#x27;s surprises.</p><div class="meta"><span class="type book-deep">📚 Book summary</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span class="rt">· 5 min</span></div></div><div class="cover" style="--c:#b45309" aria-hidden="true"><span>Finance</span><b>The Psychology of Money</b><small>Morgan Housel</small></div></a></main><script>
-const st={type:'',topic:''};
-document.querySelectorAll('.frow').forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[r.dataset.f]=b.dataset.v;apply()}));
-function apply(){let n=0;document.querySelectorAll('.post').forEach(p=>{const ok=(!st.type||p.dataset.type===st.type)&&(!st.topic||p.dataset.topic.split('|').includes(st.topic));p.hidden=!ok;if(ok)n++});const c=document.getElementById('count');if(c)c.textContent=n+(n===1?' note':' notes')}
-apply();
+<nav aria-label="Main"><div class="w"><b><a class="rk" href="../" aria-label="Rishav Kumar, home" title="Rishav Kumar">RK</a></b><a href="../#path">The road</a><a href="../#pubs">Publications</a><a href="../notes/" aria-current="page">Writing</a><a href="../#contact">Contact</a></div></nav>
+<header><svg viewBox="0 0 600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="455" cy="92" r="62" fill="#fff" opacity=".12"/><circle cx="455" cy="92" r="34" fill="#ffd56b"/><path d="M0 210 Q150 160 300 185 T600 165 V300 H0Z" fill="#3a63f3"/><path d="M120 300 Q260 230 420 250 T600 225 V300Z" fill="#4b72f5"/><path d="M300 300 C300 255 230 238 262 212 S420 180 452 140" stroke="#191c22" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M300 300 C300 255 230 238 262 212 S420 180 452 140" stroke="#ffd56b" stroke-width="2.2" stroke-dasharray="9 8" fill="none"/><g transform="translate(372 166)"><rect x="-1.5" y="0" width="3" height="20" fill="#e6e9ef"/><rect x="-17" y="-14" width="34" height="15" rx="3" fill="#1f7a4d"/><text x="0" y="-3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui">2026</text></g><g transform="translate(226 236)"><rect x="-1.5" y="0" width="3" height="20" fill="#e6e9ef"/><rect x="-17" y="-14" width="34" height="15" rx="3" fill="#1f7a4d"/><text x="0" y="-3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui">2025</text></g><g transform="translate(278 210) rotate(-28)"><rect x="-11" y="-6" width="22" height="12" rx="4" fill="#ff6a2b"/><rect x="-4" y="-5" width="8" height="10" rx="2" fill="#ff8a55"/><circle cx="12" cy="-3.5" r="1.2" fill="#fff6c8"/><circle cx="12" cy="3.5" r="1.2" fill="#fff6c8"/></g></svg><div class="w"><h1>Writing</h1><p>Book notes, articles and money calculators.</p></div></header><main id="main">
+<style>
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 10px}.lbl h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0}.lbl small{font-size:12px;color:var(--mute)}
+.kick{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#c25e00;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 18px;font-size:15px;box-shadow:0 6px 16px rgba(194,94,0,.3);border:0;cursor:pointer;font-family:inherit}.cta:hover{background:#a64f00}
+.ghost{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfd4dc;border-radius:999px;padding:10px 16px;font:700 14px inherit;font-family:inherit;color:var(--ink);text-decoration:none;background:#fff;cursor:pointer}
+.row3{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* game */
+.game{border-radius:20px;padding:20px;background:radial-gradient(120% 140% at 100% 0,#fff3e3 0,#fff 55%);border:2px solid #ffcf99;box-shadow:0 10px 30px rgba(194,94,0,.12);scroll-margin-top:12px}
+.game .kick{color:#c25e00}.game h3{font-size:25px;line-height:1.2;margin:6px 0 4px}
+.steps{display:flex;gap:6px;margin:0 0 10px}.steps i{flex:1;height:4px;border-radius:2px;background:#ffe2c2}.steps i.on{background:#c25e00}
+.q{font-weight:800;font-size:15px;margin:14px 0 8px}
+.rng,.gbtn{display:grid;gap:7px}.rng{grid-template-columns:repeat(6,1fr)}.gbtn{grid-template-columns:repeat(5,1fr)}
+.rng button,.gbtn button{font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid #ffcf99;background:#fff;border-radius:12px;padding:10px 4px;cursor:pointer;color:var(--ink)}
+.rng button[aria-pressed=true]{background:#c25e00;border-color:#c25e00;color:#fff}.gbtn button[aria-pressed=true]{background:#14171c;border-color:#14171c;color:#fff}.gbtn button:disabled{opacity:.4;cursor:default}
+#gq2{opacity:.4}
+.rev{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}.rev.open{grid-template-rows:1fr}.rev>div{overflow:hidden}
+.revin{border-top:1px dashed #ffcf99;margin-top:16px;padding-top:14px}
+.verdict{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}.verdict.ok{background:#e6f4ec;color:#0f6b3c}.verdict.no{background:#fde7d2;color:#9a4a00}
+.big2{font-size:46px;font-weight:800;line-height:1;color:#c25e00;font-variant-numeric:tabular-nums}.big2 small{font-size:18px;color:var(--ink);margin-left:6px}
+.item{margin:14px 0 6px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#c25e00,#ff9933);color:#fff;transform:scale(.85) translateY(20px);opacity:0;transition:all .6s cubic-bezier(.3,1.5,.5,1) .5s}
+.rev.open .item{transform:none;opacity:1}
+.item .ph2{aspect-ratio:2.22/1;background:#f3ede4 50% 30%/cover;display:grid;place-items:center;font-size:64px}
+.item .ph2 span{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.item .it{padding:12px 14px}.item small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9}.item b{display:block;font-size:20px;line-height:1.25;margin:3px 0}.item p{margin:0;font-size:13px;color:#fff6ec}.item .cr{font-size:9.5px;opacity:.8;margin-top:4px}
+.est{font-size:10px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 6px;margin-left:4px}
+.sh1{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;border:0;font:800 15px 'Plus Jakarta Sans',system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(37,211,102,.35);text-decoration:none}
+.fine{font-size:11.5px;color:var(--mute);margin:12px 0 0}
+@media(min-width:701px){.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.item .ph2{aspect-ratio:auto;min-height:200px}.item .it{align-self:center;padding:16px 18px}}
+@media(max-width:700px){.game{padding:16px}.game h3{font-size:21px}.rng,.gbtn{grid-template-columns:repeat(3,1fr)}.big2{font-size:40px}}
+/* coming soon strip */
+.soon2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px}.soon2::-webkit-scrollbar{display:none}
+.soon2 div{flex:1 0 220px;border:1px dashed #e2c9a6;border-radius:12px;padding:9px 12px;font-size:13px;color:var(--mute);background:#fffbf5}.soon2 b{color:var(--ink);display:block;font-size:13.5px}.soon2 em{font-style:normal;font-size:10.5px;font-weight:800;color:#8a3b00;background:#fff1e0;border-radius:999px;padding:0 7px;margin-left:5px}
+/* friend challenge */
+.fb{display:none;border-radius:20px;background:#14171c;color:#fff;padding:18px;margin-top:22px}.fb.on{display:block}.fb .fk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#ffd56b}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}.vs div{border-radius:16px;padding:14px;text-align:center}.vs .fr{background:#2a2f3a}.vs .you{background:#c25e00;animation:pulse 1.6s ease-in-out infinite}
+.vs small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.8}.vs b{font-size:34px;font-weight:900;display:block;line-height:1.1}.vs span{font-size:12px;opacity:.85}.vs .x{font-weight:900;font-size:18px;color:#ffd56b}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(255,153,51,.25)}}
+.fb p{margin:0 0 10px;font-size:14px;color:#c8ccd4}.fb .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.fb .rg button{font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid #4a505c;background:transparent;color:#fff;border-radius:12px;padding:10px 4px;cursor:pointer}
+/* share fallback */
+.modal{position:fixed;inset:0;background:rgba(20,23,28,.6);display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
+.mbox{background:#fff;border-radius:20px;padding:16px;max-width:360px;width:100%;text-align:center}.mbox img{width:100%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.mbox h3{margin:0 0 10px;font-size:17px}.mbox .row3{justify-content:center}
+@media (prefers-reduced-motion:reduce){.rev,.item,.vs .you,.item .ph2 span{transition:none;animation:none}}
+</style>
+
+<section class="fb" id="fb" aria-label="Challenge from a friend">
+ <div class="fk">🏁 A FRIEND CHALLENGED YOU</div>
+ <div class="vs"><div class="fr"><small>YOUR FRIEND</small><b id="frn"></b><span id="fru"></span></div><span class="x">VS</span><div class="you"><small>YOU</small><b>?</b><span>pick your range</span></div></div>
+ <p>How many months a year do you work for the government? Guess, then see who pays more.</p>
+ <div class="rg" id="fbr"></div>
+</section>
+
+<div class="lbl"><h2>🧮 Calculators</h2></div>
+<section class="game" id="g" aria-label="Income tax game">
+ <div class="steps"><i class="on"></i><i id="s2"></i><i id="s3"></i></div>
+ <span class="kick">🧾 Income tax · 10-second game</span>
+ <h3>How many months a year do you work for the government?</h3>
+ <p class="q">1. Your salary range a year</p>
+ <div class="rng" id="gs"></div>
+ <p class="q" id="gq2">2. Guess, before you look</p>
+ <div class="gbtn" id="gg"><button data-b="0" disabled>None</button><button data-b="1" disabled>&lt; 1 month</button><button data-b="2" disabled>1–2 months</button><button data-b="3" disabled>2–3 months</button><button data-b="4" disabled>3+ months</button></div>
+ <div class="rev" id="rev"><div><div class="revin" id="revin"></div></div></div>
+ <p class="fine">New tax regime, tax year 2026-27, salary only, using the middle of the range you pick. A fun estimate, not tax advice: check your own case with a CA.</p>
+</section>
+<div class="soon2"><div><b>🚗 Car loan vs lease<em>Soon</em></b>Picked your car? How you pay for it can save you lakhs in tax.</div><div><b>💳 Credit card trap<em>Soon</em></b>“Minimum due” is the most expensive button in your banking app.</div></div>
+
+<div class="modal" id="modal" role="dialog" aria-label="Share"><div class="mbox"><h3>Challenge your friends</h3><img id="mimg" alt="Your share card"><div class="row3"><a class="sh1" id="mwa" target="_blank" rel="noopener">WhatsApp</a><a class="ghost" id="mdl" download="my-tax-year.png">⬇️ Save image</a><button class="ghost" id="mcp" type="button">🔗 Copy link</button></div><button class="ghost" type="button" id="mclose" style="margin-top:10px">Close</button></div></div>
+<div hidden id="pre"><img data-k="calculators/income-tax/cars/classic350.jpg" src="calculators/income-tax/cars/classic350.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/punch.jpg" src="calculators/income-tax/cars/punch.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/swift.jpg" src="calculators/income-tax/cars/swift.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/thar.jpg" src="calculators/income-tax/cars/thar.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/creta.jpg" src="calculators/income-tax/cars/creta.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/fortuner2.jpg" src="calculators/income-tax/cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/bmw3.jpg" src="calculators/income-tax/cars/bmw3.jpg" loading="lazy" alt=""></div>
+
+<script>
+const YEAR_ITEMS=[
+ {n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
+ {n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
+ {n:'Coach Tabby bag',pl:'Coach Tabby bags',p:40000,e:'👜',c:'bag',ok:0},
+ {n:'Dyson Airwrap',pl:'Dyson Airwraps',p:49900,e:'💇',c:'beauty',ok:1},
+ {n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
+ {n:'iPhone 17',pl:'iPhone 17s',p:82900,e:'📱',c:'gadget',ok:1},
+ {n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
+ {n:'family-of-4 week in Thailand',pl:'family-of-4 weeks in Thailand',p:152000,e:'🏝️',c:'trip',ok:0},
+ {img:'calculators/income-tax/cars/classic350.jpg',cr:"Billyinthedarbies, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2022Classic350.jpg",n:'Royal Enfield Classic 350',pl:'Royal Enfield Classic 350s',p:181118,e:'🏍️',c:'bike',ok:1},
+ {n:'Louis Vuitton Neverfull',pl:'Louis Vuitton Neverfulls',p:240000,e:'👜',c:'bag',ok:1},
+ {img:'calculators/income-tax/cars/punch.jpg',cr:"Athira Murali, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:2021_Tata_Punch_Creative_(India)_front_view_01.png",n:'Tata Punch',pl:'Tata Punches',p:575000,e:'🚙',c:'car',ok:1},
+ {img:'calculators/income-tax/cars/swift.jpg',cr:"RL GNZLZ, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:Suzuki_Swift_1.2_GLX_2025.jpg",n:'Maruti Swift',pl:'Maruti Swifts',p:579000,e:'🚗',c:'car',ok:1},
+ {n:'Rolex Oyster Perpetual',pl:'Rolex Oyster Perpetuals',p:652800,e:'⌚',c:'watch',ok:1},
+ {n:'family-of-4 week in Europe',pl:'family-of-4 weeks in Europe',p:744260,e:'✈️',c:'trip',ok:0},
+ {img:'calculators/income-tax/cars/thar.jpg',cr:"DjDavid1998, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg",n:'Mahindra Thar',pl:'Mahindra Thars',p:999000,e:'🚙',c:'car',ok:0},
+ {img:'calculators/income-tax/cars/creta.jpg',cr:"CARS WORLD Kannada, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",n:'Hyundai Creta',pl:'Hyundai Cretas',p:1079000,e:'🚙',c:'car',ok:0},
+ {img:'calculators/income-tax/cars/fortuner2.jpg',cr:"Andra Febrian, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_2.4_TRD_Sportivo_(Indonesia)_front_view.jpg",n:'Toyota Fortuner',pl:'Toyota Fortuners',p:3343000,e:'🚙',c:'car',ok:0},
+ {img:'calculators/income-tax/cars/bmw3.jpg',cr:"Jason Lawrence from New York, CC BY 2.0",pg:"https://commons.wikimedia.org/wiki/File:BMW_3-Series_(52823659926).jpg",n:'BMW 3 Series',pl:'BMW 3 Series',p:6100000,e:'🚘',c:'car',ok:1}];
+const MONTH_ITEMS=[
+ {n:'return flight to Goa',pl:'return flights to Goa',p:5259,e:'✈️',ok:0},
+ {n:'family-of-4 return flight to Goa',pl:'family-of-4 return flights to Goa',p:21036,e:'✈️',ok:0},
+ {n:'return flight to Dubai',pl:'return flights to Dubai',p:22000,e:'✈️',ok:0},
+ {n:'month of 2BHK rent in Bengaluru',pl:'months of 2BHK rent in Bengaluru',p:40900,e:'🏠',ok:0},
+ {n:'return flight to London',pl:'return flights to London',p:41278,e:'✈️',ok:0},
+ {n:'family-of-4 return flight to Singapore',pl:'family-of-4 return flights to Singapore',p:97792,e:'✈️',ok:0},
+ {n:'business-class flight to New York',pl:'business-class flights to New York',p:202054,e:'💺',ok:0},
+ {n:'family-of-4 Maldives holiday',pl:'family-of-4 Maldives holidays',p:275892,e:'🏝️',ok:0}];
+const SLABS=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+function slab(t){let tax=0,lo=0;for(const[hi,r]of SLABS){if(t>lo)tax+=(Math.min(t,hi)-lo)*r;lo=hi}return tax}
+function baseTax(t){return t<=1200000?0:Math.min(slab(t),t-1200000)}
+function withSurcharge(t){for(const[th,r,pr]of[[20000000,.25,.15],[10000000,.15,.10],[5000000,.10,0]])if(t>th)return Math.min(baseTax(t)*(1+r),baseTax(th)*(1+pr)+(t-th));return baseTax(t)}
+const taxOn=t=>withSurcharge(Math.max(0,t))*1.04;
+const taxableFrom=(sal,oth=0,nps=0)=>Math.max(0,sal-75000-nps)+oth;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const SITE='https://ninerishav.github.io',PAGE=SITE+'/notes/';
+const SRC=k=>(document.querySelector(`#pre img[data-k="${k}"]`)||{}).src||k;
+const R=[{l:'Up to ₹12 L',lo:3,hi:12,mid:10},{l:'₹12–15 L',lo:12,hi:15,mid:13.5},{l:'₹15–20 L',lo:15,hi:20,mid:17.5},{l:'₹20–30 L',lo:20,hi:30,mid:25},{l:'₹30–50 L',lo:30,hi:50,mid:40},{l:'₹50 L–1 Cr',lo:50,hi:100,mid:75}];
+const taxOf=s=>taxOn(taxableFrom(s));
+const daysAt=L=>{const s=L*1e5;return Math.round(taxOf(s)/s*365)};
+const MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const $=id=>document.getElementById(id);
+let cur=null,res=null;
+function fit(amt,list,used=[]){const pool=list.filter(i=>!used.includes(i.n));
+ const best=l=>{let b=null;for(const it of l){const k=Math.floor(amt/it.p);if(k<1||k>3)continue;const u=k*it.p/amt;if(!b||u>b.u+.02||(Math.abs(u-b.u)<=.02&&it.p>b.it.p))b={it,k,u}}return b};
+ return best(pool.filter(i=>i.ok))||best(pool)}
+const nm=r=>r.plain?r.it.n:r.k===1?(/^[aeiou]/i.test(r.it.n)?'an ':'a ')+r.it.n:r.k+' '+r.it.pl;
+/* step 1 and 2 */
+$('gs').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${r.l}</button>`).join('');
+function pickRange(i){cur=R[i];$('gs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));
+ $('gg').querySelectorAll('button').forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')});$('gq2').style.opacity=1;$('s2').className='on';$('s3').className='';$('rev').classList.remove('open')}
+$('gs').onclick=e=>{const b=e.target.closest('button');if(b)pickRange(+b.dataset.i)};
+$('gg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('gg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('s3').className='on';reveal(+b.dataset.b)};
+/* reveal */
+function reveal(g){const s=cur.mid*1e5,t=taxOf(s),m=t/s*12,d=Math.round(t/s*365),bk=m===0?0:m<1?1:m<2?2:m<3?3:4,ok=g===bk;
+ const txt=m===0?'0 days':m<1?d+' days':(Math.round(m*10)/10)+' months';res={txt,m,d,t};let item;
+ if(t>0){const f=fit(t,YEAR_ITEMS)||{it:YEAR_ITEMS[0],k:1},worth=f.k*f.it.p;res.item=f;
+  const pic=f.it.img?`<div class="ph2" style="background-image:url('${SRC(f.it.img)}')"></div>`:`<div class="ph2"><span>${f.it.e}</span></div>`;
+  item=`<div class="item">${pic}<div class="it"><small>Every year, you hand the government</small><b>${nm(f)}</b><p>worth ${inr(worth)}${f.it.ok?'':'<span class="est">estimate</span>'} · your tax ${inr(t)}</p>${f.it.cr?`<div class="cr">Photo: ${f.it.cr}</div>`:''}</div></div>`}
+ else item=`<div class="item"><div class="ph2"><span>🎉</span></div><div class="it"><small>Every year, you hand the government</small><b>nothing at all</b><p>Up to ₹12 L of taxable income (₹12.75 L salary) pays no income tax.</p></div></div>`;
+ $('revin').innerHTML=`<span class="verdict ${ok?'ok':'no'}">${ok?'✅ Spot on! Well guessed.':'❌ Not quite. Here’s the real number:'}</span><div class="big2"><span id="cnt">0</span><small>${m>=1?'months':'days'}</small></div><p style="margin:6px 0 0;font-size:14.5px">For ${cur.l} a year: ${daysAt(cur.lo)}–${daysAt(cur.hi)} days of every year go to income tax.</p>${item}<div class="row3"><button class="sh1" type="button" id="shb">📤 Challenge a friend</button><a class="cta" href="calculators/income-tax/">Try your exact salary &amp; save taxes →</a></div>`;
+ const rv=$('rev');rv.classList.remove('open');void rv.offsetWidth;rv.classList.add('open');
+ const target=m>=1?Math.round(m*10)/10:d,dec=m>=1,el=$('cnt');let st=null;
+ requestAnimationFrame(function step(ts){st=st||ts;const k=Math.min(1,(ts-st)/900),v=target*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(1):Math.round(v);if(k<1)requestAnimationFrame(step)});
+ $('shb').onclick=share}
+/* share card: the government months as rows, each with what that month's tax buys */
+function plan(){const T=res.t,m=res.m,full=Math.floor(m),f=m-full,used=[],rows=[],all=[...YEAR_ITEMS,...MONTH_ITEMS];
+ for(let i=0;i<full;i++){const r=fit(T/12,all,used);if(r){used.push(r.it.n);rows.push({mo:MN[i],sub:'',r})}}
+ const ed=new Date(2026,0,res.d||1);
+ if(res.d&&ed.getMonth()===full){const amt=T/12*f,r=fit(amt,all,used)||{it:{e:'🧾',n:inr(amt)+' in tax',p:amt,ok:1},k:1,plain:1};rows.push({mo:MN[full],sub:'1–'+ed.getDate(),r})}
+ return {rows,end:ed.toLocaleDateString('en-IN',{day:'numeric',month:'long'}),restFrom:res.d?MN[Math.min(11,ed.getMonth()+1)]:'JAN'}}
+function card(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),P=plan();
+ const g=x.createLinearGradient(0,0,700,1350);g.addColorStop(0,'#2350f0');g.addColorStop(1,'#1a3cc0');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='rgba(255,255,255,.8)';x.font='800 34px system-ui';x.fillText('HOW MUCH OF MY YEAR GOES TO TAX',70,110);
+ x.font='800 68px system-ui';let y=200;
+ if(res.d){x.fillStyle='#fff';x.fillText('I work ',70,y);let w=x.measureText('I work ').width;x.fillStyle='#ffd56b';const dt='1 Jan to '+P.end;
+  if(70+w+x.measureText(dt).width>1010){y+=80;w=0}x.fillText(dt,70+w,y);x.fillStyle='#fff';x.fillText('for the government.',70,y+82);y+=82}
+ else{x.fillStyle='#fff';x.fillText('I keep my whole year.',70,y);x.fillStyle='#ffd56b';x.fillText('0 days for the government 🎉',70,y+82);y+=82}
+ y+=50;const n=Math.max(1,P.rows.length),rh=P.rows.length?Math.min(210,Math.floor((1110-40-y-112)/n)):0;y+=Math.max(0,(1110-40-y-(P.rows.length*rh+96))/2);
+ for(const row of P.rows){const h=rh-16;x.fillStyle='#ff9933';x.beginPath();x.roundRect(60,y,960,h,28);x.fill();
+  x.fillStyle='#14171c';x.textAlign='center';x.font='900 40px system-ui';x.fillText(row.mo,140,y+h/2+(row.sub?0:14));if(row.sub){x.font='700 26px system-ui';x.fillText(row.sub,140,y+h/2+36)}
+  x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.roundRect(215,y+14,h-28,h-28,20);x.fill();
+  x.fillStyle='#000';x.font=(h-54)+'px system-ui';x.fillText(row.r.it.e,215+(h-28)/2,y+14+(h-28)/2+(h-54)*.36);
+  x.textAlign='left';x.fillStyle='#14171c';x.font='800 44px system-ui';x.fillText(nm(row.r),215+h,y+h/2-2);
+  x.font='700 30px system-ui';x.fillStyle='rgba(20,23,28,.75)';x.fillText(row.r.plain?`That’s it. The other ${365-res.d} days are yours 💚`:inr(row.r.k*row.r.it.p)+(row.r.it.ok?'':' (estimate)'),215+h,y+h/2+40);y+=rh}
+ x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.roundRect(60,y,960,96,24);x.fill();x.fillStyle='#fff';x.font='800 40px system-ui';x.fillText(P.restFrom+' → DEC',95,y+62);
+ x.textAlign='right';x.font='800 36px system-ui';x.fillText('mine 💚',985,y+60);x.textAlign='left';
+ x.fillStyle='#ffd56b';x.beginPath();x.roundRect(60,1110,960,180,32);x.fill();x.fillStyle='#14171c';x.font='800 42px system-ui';x.fillText('Your turn. Which month do you start',95,1180);x.fillText('earning for yourself? →',95,1232);
+ x.font='600 28px system-ui';x.fillStyle='rgba(20,23,28,.7)';x.fillText(SITE.replace('https://','')+'/notes · income tax game',95,1272);return c}
+async function share(){const c=card(),link=PAGE+'?vs='+encodeURIComponent(res.txt.replace(' ','-'))+'#g';
+ const text=res.d?`I work 1 Jan to ${plan().end} for the government 😅 Which month do you start earning for yourself? Guess in 10 seconds:`:`I keep my whole year, 0 days for the government 🎉 How about you? Guess in 10 seconds:`;
+ try{const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'my-tax-year.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+link});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const u=c.toDataURL('image/png');$('mimg').src=u;$('mdl').href=u;$('mwa').href='https://wa.me/?text='+encodeURIComponent(text+' '+link);
+ $('mcp').textContent='🔗 Copy link';$('mcp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('mcp').textContent='✅ Copied'};$('modal').classList.add('on')}
+$('mclose').onclick=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
+/* friend challenge: only the friend's result travels in the link */
+{const v=new URLSearchParams(location.search).get('vs')||'',mm=v.match(/^(\d{1,3}(?:\.\d)?)-(days|months)$/);
+ if(mm){$('frn').textContent=mm[1];$('fru').textContent=mm[2]+' a year';$('fbr').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}">${r.l}</button>`).join('');
+  $('fbr').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickRange(+b.dataset.i);$('g').scrollIntoView({behavior:'smooth'})};$('fb').classList.add('on')}}
+</script>
+<div class="lbl"><h2>📚 Read</h2><small id="count"></small></div><div class="chips"><button type="button" data-f="all" data-v="" aria-pressed="true">All</button><button type="button" data-f="src" data-v="site" aria-pressed="false">On this site</button><button type="button" data-f="src" data-v="li" aria-pressed="false">LinkedIn</button><button type="button" data-f="src" data-v="md" aria-pressed="false">Medium</button><span class="sep"></span><button type="button" data-f="topic" data-v="Finance" aria-pressed="false" style="--c:#b45309"><i></i>Finance</button><button type="button" data-f="topic" data-v="UX design" aria-pressed="false" style="--c:#2350f0"><i></i>UX design</button></div><div class="cg2"><a class="k" href="psychology-of-money/" style="--c:#b45309" data-src="site" data-topic="Finance"><div class="vis"><div class="book3d">The Psychology of Money</div></div><div class="bd"><h3>The Psychology of Money</h3><p>Wealth is not about IQ or luck. It&#x27;s about humility, patience, and adapting to life&#x27;s surprises.</p><div class="m"><span class="src site">On this site</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>📚 5 min</span></div></div></a><a class="k ext" href="https://lnkd.in/p/gB2UTXSU" target="_blank" rel="noopener" style="--c:#b45309" data-src="li" data-topic="Finance"><div class="vis"><div class="tile"><svg class="ic fin" viewBox="0 0 120 100" aria-hidden="true"><g fill="#ffd56b" stroke="#7a3d00" stroke-width="2"><ellipse class="coin c3" cx="38" cy="70" rx="18" ry="6"/><ellipse class="coin c2" cx="38" cy="60" rx="18" ry="6"/><ellipse class="coin" cx="38" cy="50" rx="18" ry="6"/></g><path class="arrow" d="M64 78 L80 62 L90 68 L108 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="bd"><h3>Snakes and ladders of financial freedom</h3><p>A board-game map of personal finance: money traps are the snakes, good habits are the ladders.</p><div class="m"><span class="src li">LinkedIn</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>2025</span></div></div></a><a class="k ext" href="https://lnkd.in/p/gbbuqmpv" target="_blank" rel="noopener" style="--c:#b45309" data-src="li" data-topic="Finance"><div class="vis"><div class="tile"><svg class="ic fin" viewBox="0 0 120 100" aria-hidden="true"><g fill="#ffd56b" stroke="#7a3d00" stroke-width="2"><ellipse class="coin c3" cx="38" cy="70" rx="18" ry="6"/><ellipse class="coin c2" cx="38" cy="60" rx="18" ry="6"/><ellipse class="coin" cx="38" cy="50" rx="18" ry="6"/></g><path class="arrow" d="M64 78 L80 62 L90 68 L108 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="bd"><h3>Credit card mastery: towards financial freedom</h3><p>How card debt compounds quietly, what India&#x27;s credit card data shows, and how to pay it down.</p><div class="m"><span class="src li">LinkedIn</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>2025</span></div></div></a><a class="k ext" href="https://uxplanet.org/zomato-app-ux-redesign-64237467b121" target="_blank" rel="noopener" style="--c:#2350f0" data-src="md" data-topic="UX design"><div class="vis"><div class="tile"><svg class="ic ux" viewBox="0 0 120 100" aria-hidden="true"><rect x="18" y="18" width="84" height="62" rx="8" fill="none" stroke="#fff" stroke-width="4"/><rect x="28" y="30" width="40" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="58" y="56" width="32" height="13" rx="6" fill="#ffd56b"/><circle class="ripple" cx="74" cy="62" r="9" fill="none" stroke="#fff" stroke-width="2"/><g class="cur"><path transform="translate(72 60)" d="M0 0 L0 18 L5 13 L9 21 L12 19 L8 12 L15 12Z" fill="#fff" stroke="#14171c" stroke-width="1.5"/></g></svg></div></div><div class="bd"><h3>Zomato app UX redesign</h3><p>A teardown of the Zomato app built from Play Store reviews, tweets and user feedback, with paper mockups.</p><div class="m"><span class="src md">Medium</span><span class="topic" style="--c:#2350f0"><i></i>UX design</span><span>2019</span></div></div></a><a class="k ext" href="https://uxplanet.org/microsoft-user-experience-with-windows-10-9f54815b38ff" target="_blank" rel="noopener" style="--c:#2350f0" data-src="md" data-topic="UX design"><div class="vis"><div class="tile"><svg class="ic ux" viewBox="0 0 120 100" aria-hidden="true"><rect x="18" y="18" width="84" height="62" rx="8" fill="none" stroke="#fff" stroke-width="4"/><rect x="28" y="30" width="40" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="58" y="56" width="32" height="13" rx="6" fill="#ffd56b"/><circle class="ripple" cx="74" cy="62" r="9" fill="none" stroke="#fff" stroke-width="2"/><g class="cur"><path transform="translate(72 60)" d="M0 0 L0 18 L5 13 L9 21 L12 19 L8 12 L15 12Z" fill="#fff" stroke="#14171c" stroke-width="1.5"/></g></svg></div></div><div class="bd"><h3>Why the user experience of Windows 10 is getting bad</h3><p>How Windows 10 could give a more consistent experience across Universal Windows Platform apps.</p><div class="m"><span class="src md">Medium</span><span class="topic" style="--c:#2350f0"><i></i>UX design</span><span>2019</span></div></div></a></div></main><script>
+{const bs=[...document.querySelectorAll('.chips button')],cards=[...document.querySelectorAll('.cg2 .k')],c=document.getElementById('count'),n=k=>c.textContent=k+(k===1?' piece':' pieces');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,v=b.dataset.v;let k=0;cards.forEach(p=>{const ok=f==='all'||(p.dataset[f]||'').split('|').includes(v);p.hidden=!ok;if(ok)k++});n(k)});n(cards.length)}
 </script><footer><div class="w"><span>Rishav Kumar · Bengaluru</span><a href="https://ninerishav.github.io/notes/feed.xml">RSS feed</a><a href="../">Back to portfolio</a></div></footer></body></html>
