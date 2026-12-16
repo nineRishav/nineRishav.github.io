@@ -42,6 +42,14 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Notes link: menu tag + card in Writing */
+.nb{display:inline-block;background:#ffd56b;color:#14171c;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ncard{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none;color:inherit;border:1px solid #e6e1d6;background:linear-gradient(135deg,#fffaf0,#fff);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.ncard:hover{border-color:#14171c}.ncard .ni{font-size:30px}.ncard b{display:block;font-size:17px}.ncard p{margin:3px 0 0;color:#5b616b;font-size:14px}.ncard .go{font-weight:700;white-space:nowrap}
+.ncard .ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ncard .ch span{font-size:12px;border:1px solid #e6e1d6;border-radius:999px;padding:2px 9px;background:#fff}
+@media(max-width:560px){.ncard{grid-template-columns:auto 1fr}.ncard .go{grid-column:2}}
+nav a[href="notes/"]{white-space:nowrap}@media(max-width:480px){nav .nb{display:none}nav a[href="notes/"]{position:relative}nav a[href="notes/"]::after{content:"";position:absolute;right:-6px;top:-2px;width:6px;height:6px;border-radius:50%;background:#ffd56b}}
 </style>
 <script data-goatcounter="https://ninerishav.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -57,7 +65,7 @@ nav a:hover{opacity:1;text-decoration:underline}
 @media(max-width:560px){nav .hide{display:none}}
 </style>
 <nav>
- <div class="rprog" aria-hidden="true"><i></i><b></b></div><div class="wrap"><b>Rishav Kumar</b><a href="#path">The road</a><a href="#pubs">Publications</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" data-goatcounter-click="resume-menu" data-goatcounter-title="Resume PDF (menu)" target="_blank" rel="noopener">Resume</a></div></nav>
+ <div class="rprog" aria-hidden="true"><i></i><b></b></div><div class="wrap"><b>Rishav Kumar</b><a href="#path">The road</a><a href="#pubs">Publications</a><a href="#writing">Writing</a><a href="notes/">Notes<span class="nb">NEW</span></a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" data-goatcounter-click="resume-menu" data-goatcounter-title="Resume PDF (menu)" target="_blank" rel="noopener">Resume</a></div></nav>
 
 <style>
 .hero{background:var(--hero);color:#fff;padding:40px 0 56px}
@@ -304,6 +312,7 @@ footer{padding:0;background:var(--bg)}
 </section>
 <section class="writing" id="writing" aria-labelledby="writeH">
  <div class="wrap shead"><h2 id="writeH">Writing</h2><p>Notes on AI, design and money, posted where people read them.</p></div>
+ <div class="wrap"><a class="ncard" href="notes/"><span class="ni" aria-hidden="true">📓</span><span><b>Notes, on this site</b><p>Book takeaways and money calculators. Latest: <i>The Psychology of Money</i>, chapter by chapter.</p><span class="ch"><span>📚 Book notes</span><span>🧾 Income tax calculator</span></span></span><span class="go">Read →</span></a></div>
  <div class="wrap"><div class="chips" id="wChips" role="group" aria-label="Filter by platform"></div><div class="wgrid" id="wList"></div></div>
 </section>
 <script>

@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long do you work for the government? · Income tax calculator · Rishav Kumar</title>
+<meta name="description" content="Set your salary and see your income tax under the new regime as a story: payday, the taxman's cut, the hours of your day, and legal ways to keep more.">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--hero:#2350f0;--ink:#14171c;--mute:#5b626e;--line:#e3e6eb;--saf:#ff9933;--safd:#c25e00;--grn:#138808;--grnl:#cfe8cc;--navy:#000080;--good:#0f7b46;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+nav{background:var(--hero);color:#fff}nav .w{max-width:1000px;margin:0 auto;padding:14px 22px;display:flex;gap:22px;align-items:center}nav b{margin-right:auto}nav a{color:#fff;text-decoration:none;font-weight:500}
+.tabs{max-width:900px;margin:22px auto 0;padding:0 22px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:none!important}
+.soon{font-size:12.5px;color:#8a8f98;font-style:italic}
+article{max-width:900px;margin:0 auto;padding:18px 22px 20px}article[hidden]{display:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;align-items:center;margin-bottom:6px}.type{font-weight:700;border-radius:6px;padding:2px 9px;background:#fff1e0;color:#8a3b00}.upd{color:var(--mute)}
+.new{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#5b21b6;background:#efe7ff;border-radius:999px;padding:1px 9px;cursor:help;white-space:nowrap}
+h1{font-size:32px;line-height:1.15;margin:0 0 6px}.lede{font-size:17px;color:#3a3f4a;margin:0 0 18px}
+.tri{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--saf) 33.3%,#fff 33.3% 66.6%,var(--grn) 66.6%);box-shadow:inset 0 0 0 1px #eee;margin:0 0 16px}
+.card{border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(20,23,28,.07);padding:20px 22px;margin-bottom:16px}
+.q{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.est{font-size:10.5px;font-weight:800;color:#8a3b00;background:#fff1e0;border-radius:4px;padding:0 5px;vertical-align:1px}
+.src{font-size:11.5px;color:var(--mute)}
+/* lakh dial */
+.lakh{display:flex;align-items:center;gap:10px}
+.lakh .pm{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:800 22px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;color:var(--ink);flex:0 0 40px}
+.lakh .pm:hover{border-color:var(--ink)}
+.lv{display:flex;align-items:baseline;gap:6px;font-weight:800}.lv span{font-size:26px}.lv input{font:800 34px 'Plus Jakarta Sans',system-ui,sans-serif;width:3.6ch;border:0;border-bottom:2px dashed #b9c3d6;background:transparent;text-align:center;color:inherit;-moz-appearance:textfield}
+.lv input::-webkit-inner-spin-button{display:none}.lv input:focus{outline:none;border-bottom-color:var(--hero)}.lv b{font-size:18px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--hero);margin:8px 0 2px}
+.rl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.echo{font-size:13px;font-weight:700;color:var(--hero);margin-top:2px}
+.sms{background:linear-gradient(135deg,#f3f6ff,#fff);border:1px solid #dfe6fb;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:52px 1fr;gap:14px;box-shadow:0 6px 18px rgba(35,80,240,.08)}
+.sms .top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.sms .lv{color:var(--good)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}details.more summary{cursor:pointer;font-weight:700;color:var(--hero);font-size:14px}
+.f{margin-top:12px}.f label{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px}.f small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.f input[type=number]{font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid #cfd4dc;border-radius:10px;padding:7px 10px;width:120px}
+.unit{display:flex;align-items:center;gap:8px;font-weight:700}
+.answer{background:#14171c;color:#fff;border-radius:20px;padding:18px 22px;margin-bottom:16px;position:relative;overflow:hidden}
+.answer::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--saf) 33.3%,#fff 33.3% 66.6%,var(--grn) 66.6%)}
+.answer .big{font-size:24px;font-weight:800;line-height:1.3}.answer .big em{font-style:normal;color:var(--saf)}
+.answer .sub{color:#c8ccd4;font-size:15px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.kpis div{background:#22262e;border-radius:12px;padding:10px 12px}.kpis small{display:block;font-size:11px;color:#a3aab6;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.kpis b{font-size:19px}
+.vis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vbox{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;background:linear-gradient(180deg,#fff,#fffaf3)}.vbox h3{margin:0 0 8px;font-size:15px}.vbox p{margin:8px 0 0;font-size:13.5px;color:#3a3f4a}.vbox p b{color:var(--safd)}
+.vbox svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;font-weight:700}
+.cal i{font-style:normal;color:var(--mute);font-size:10px}.cal span{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;background:var(--grnl);color:#0b5d07;position:relative}
+.cal span.off{background:#f1f2f4;color:#b0b5bf}.cal span.g{background:var(--saf);color:#3d1d00}.cal span.g::after{content:"₹";position:absolute;right:2px;top:0;font-size:8px;opacity:.8}.cal span.blank{background:none}
+.yr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.yr span{border-radius:8px;padding:8px 0;font-size:12px;font-weight:700;background:var(--grnl);color:#0b5d07;position:relative;overflow:hidden}
+.yr span b{position:absolute;top:0;bottom:0;left:0;background:var(--saf)}.yr span em{position:relative;font-style:normal}.yr span.full{color:#3d1d00}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:12px;margin-top:8px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{background:#f2fbf6;border:1px solid #cfe9db;border-radius:16px;padding:12px 16px;margin:16px 0;font-size:15px}.tip h3{margin:0 0 6px;font-size:15px;color:var(--good)}.tip ul{margin:0;padding-left:18px}.tip li{margin:3px 0}
+details.x{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}details.x>summary{cursor:pointer;list-style:none;padding:9px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+details.x>summary::-webkit-details-marker{display:none}details.x>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--mute)}details.x[open]>summary::after{content:"−"}
+details.x>div{padding:0 16px 14px;font-size:14.5px}details.x ol,details.x ul{margin:0;padding-left:20px}details.x li{margin:4px 0}details.x a{color:var(--hero)}
+details.x table{border-collapse:collapse;font-size:14px;margin:6px 0}details.x td,details.x th{padding:3px 16px 3px 0;text-align:left}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cons h4{margin:0 0 4px}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cars button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 8px 8px;cursor:pointer;font:700 13.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);text-align:left}
+.cars button svg{width:100%;height:58px;display:block}.cars button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.cars button[aria-pressed=true]{border-color:var(--hero);background:#f3f6ff}
+.fuel{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}.fuel svg{width:110px;height:auto}.fuel .kmv{font-size:20px;font-weight:800}
+.why{background:#f3f6ff;border-radius:16px;padding:14px 18px;margin-bottom:16px;font-size:15.5px}.why b{color:#1b3bb8}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}.versus>div{border-radius:16px;padding:14px 16px;border:2px solid var(--line)}.versus>div.win{border-color:var(--good);background:#f2fbf6}
+.versus h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between}.versus h3 em{font-style:normal;font-size:11px;background:var(--good);color:#fff;border-radius:999px;padding:1px 8px;display:none}.versus .win h3 em{display:inline}
+.versus table{width:100%;font-size:14px;border-collapse:collapse}.versus td{padding:4px 0;border-bottom:1px dashed #e6e8ec}.versus td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.versus tr.t td{border:0;font-weight:800;font-size:16px;padding-top:8px}
+.carbody{border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:16px;text-align:center;background:linear-gradient(180deg,#fff,#fff8ef)}
+.carbody svg{width:100%;max-width:660px;height:auto}.carbody .cap{font-size:19px;font-weight:800;margin:4px 0 0}.carbody .cap em{font-style:normal;color:var(--safd)}.carbody p{margin:4px 0 0;color:var(--mute);font-size:14px}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{font:600 11px 'Plus Jakarta Sans',system-ui,sans-serif;fill:#5b626e}
+.disc{max-width:900px;margin:10px auto 40px;padding:0 22px}.disc div{background:#fff8e6;border:1px solid #f1e2b8;border-radius:14px;padding:14px 18px;color:#5a4a14;font-size:13.5px}.disc h3{margin:0 0 6px;font-size:15px}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.in .f input[type=text]{width:100%;font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid #cfd4dc;border-radius:10px;padding:7px 10px}
+.hint{font-size:12.5px;font-weight:700;color:var(--hero);min-height:18px}.hint.err{color:var(--bad)}
+.kpis2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.kpis2 div{border-radius:12px;padding:10px 12px;background:#f6f8ff}.kpis2 div.dark{background:#14171c;color:#fff}.kpis2 small{display:block;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase}.kpis2 div.dark small{color:#a3aab6}.kpis2 b{font-size:20px}
+.alert{margin-top:12px;border-radius:12px;padding:12px 16px;background:#fdecec;color:#7a1610;font-size:15px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+@media(max-width:760px){.vis,.two,.cons,.versus,.in{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.cars{grid-template-columns:1fr 1fr}h1{font-size:26px}}
+.chap .line{font-size:18px;line-height:1.45;margin:0 0 12px}.chap .line b{color:var(--ink)}
+.kpis.light{margin:0 0 14px}.kpis.light div{background:#f6f8ff}.kpis.light small{color:var(--mute)}
+.vbox .say{font-size:14.5px;color:var(--ink)}.vbox .say b{color:var(--safd)}.fine{font-size:12px;color:var(--mute);margin:4px 0 0}
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.eq div{background:#fffaf3;border:1px solid #f1dcc0;border-radius:14px;padding:12px;text-align:center}.eq i{display:block;font-style:normal;font-size:30px}.eq b{display:block;font-size:14.5px;line-height:1.35;margin:4px 0}.eq small{font-size:11.5px;color:var(--mute)}
+.save{border-radius:16px;border:1px solid #cfe9db;background:#f2fbf6;padding:6px 16px}
+.save .it{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed #cfe9db;font-size:14.5px}.save .it:last-child{border:0}
+.save .it i{font-style:normal;font-size:22px}.save .it>div>b:first-child{display:block;font-size:15.5px}.save .it em{font-style:normal;font-weight:800;color:#0f6b3c;white-space:nowrap}.save a{color:var(--hero);font-weight:700}
+.cal{grid-template-columns:repeat(7,1fr)}
+.disc a{color:#5a4a14;font-weight:700}.disc .lu2{display:block;margin-top:6px;font-size:12px;opacity:.8}
+@media(max-width:760px){.eq{grid-template-columns:1fr 1fr}}
+.chap{position:relative;margin:0;padding:6px 0 26px 54px}
+.chap::before{content:"";position:absolute;left:19px;top:44px;bottom:0;border-left:2px dashed #e7cfae}
+.chap:last-of-type::before{display:none}
+.chap .cn{font:800 19px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);margin:6px 0 10px;display:block;position:relative}
+.chap .cn::after{display:none}
+.chap .cn span{position:absolute;left:-54px;top:-6px;width:40px;height:40px;border-radius:50%;background:#fff4e6;border:2px solid #f1dcc0;display:grid;place-items:center;font-size:19px}
+.phone{max-width:420px;background:#1c1f26;border-radius:22px;padding:10px;box-shadow:0 12px 30px rgba(20,23,28,.18)}
+.phone .bar{display:flex;justify-content:space-between;color:#c8ccd4;font-size:11px;font-weight:700;padding:2px 10px 8px}
+.phone .note{background:rgba(255,255,255,.95);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:34px 1fr;gap:10px;animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+.phone .note .ic{width:34px;height:34px;border-radius:9px;background:var(--hero);display:grid;place-items:center;color:#fff;font-weight:800}
+.phone .note b{display:block;font-size:13px}.phone .note p{margin:2px 0 0;font-size:14px;line-height:1.4;color:#14171c}.phone .note p em{font-style:normal;font-weight:800;color:var(--good)}
+.phone .note small{color:#7d838b;font-size:11px}
+.phone .fine2{color:#9aa0a6;font-size:11px;padding:8px 10px 2px}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.phone .note{opacity:0;transform:translateY(-14px);margin-bottom:8px;animation:none}
+.phone.play .note.n1{animation:drop .6s .15s forwards cubic-bezier(.3,1.4,.5,1)}
+.phone.play .note.n2{animation:drop .6s 1.3s forwards cubic-bezier(.3,1.4,.5,1)}
+.phone.play .note.n3{animation:drop .6s 2.5s forwards cubic-bezier(.3,1.4,.5,1)}
+.phone .note .ic.tx{background:#c25e00}.phone .note .ic.okc{background:#0f7b46}
+.phone .strike{font-weight:800;color:#9aa0a6;text-decoration:line-through}.phone .ok{font-weight:800;color:#0f7b46}.phone .cutamt{font-weight:800;color:#c25e00}
+.replay2{font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;background:transparent;color:#c8ccd4;border:1px solid #3a3f4a;border-radius:999px;padding:3px 10px;cursor:pointer;margin:2px 4px}
+.real{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.real div{border-radius:16px;padding:14px 16px;color:#fff;position:relative;overflow:hidden;min-height:110px}
+.real small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.real b{display:block;font-size:21px;line-height:1.25;margin:4px 70px 4px 0}.real p{margin:0;font-size:13px;opacity:.9}
+.real i{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:50px}.real .y{background:linear-gradient(135deg,#c25e00,#ff9933)}.real .m{background:linear-gradient(135deg,#1b3bb8,#2350f0)}
+.kpis.mini{grid-template-columns:1fr 1fr;max-width:420px}
+@media(max-width:760px){.real{grid-template-columns:1fr}}
+.real .y.ph{padding-right:46%}
+#real.hasimg .y{display:flex;flex-direction:column;padding-right:16px}#real.hasimg .y i{position:static;order:-1;margin:-14px -16px 12px;aspect-ratio:2.22/1;font-size:0;overflow:hidden}
+#real .y i img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}#real .y i img[src*="creta"]{object-position:50% 25%}
+#real .y .pc{display:block;margin-top:6px;font-size:9.5px;color:#fff;opacity:.8}#real .y .pc a{color:#fff}
+#real.hasimg .y b{margin-right:0}
+.eq i img{width:100%;height:84px;object-fit:cover;border-radius:10px;display:block}.eq i{font-size:30px}.pc2{font-size:10px;color:#8a8f97}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin:22px 0}
+.stage{position:sticky;top:14px;height:calc(100vh - 28px);max-height:700px;border-radius:20px;background:linear-gradient(180deg,#fffaf3,#f6f1e8);border:1px solid #efe3d1;overflow:hidden}
+.stage .m{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.stage .m.on{opacity:1;transform:none;pointer-events:auto}
+.stage .phone{margin:0 auto;width:100%;max-width:400px}
+.stage .vbox.big{background:#fff;max-width:420px;margin:0 auto;width:100%}.stage .vbox.big svg{max-width:280px}
+.stage .eq{grid-template-columns:1fr 1fr}.stage .save{background:#fff}
+.stage .real{grid-template-columns:1fr}
+.stage .real>div{border-radius:16px;padding:14px 16px;color:#fff;position:relative;overflow:hidden;min-height:120px}
+.stage .real .m2{background:linear-gradient(135deg,#1b3bb8,#2350f0)}.stage .real .m2 small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.stage .real .m2 b{display:block;font-size:21px;line-height:1.25;margin:4px 70px 4px 0}.stage .real .m2 p{margin:0;font-size:13px;opacity:.9}.stage .real .m2 i{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:50px}
+.stage .m[data-p="6"]{justify-content:flex-start;overflow-y:auto}.stage .save .it{font-size:13.5px;padding:7px 0;grid-template-columns:28px 1fr auto}.stage .save .it>div>b:first-child{font-size:14.5px}.stage .save .it i{font-size:18px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:#efe3d1}.prog i{display:block;height:100%;width:0;background:var(--saf);transition:width .4s}
+.steps{padding:0 4px}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}.step.on{opacity:1}
+.step:first-child{min-height:55vh}.step:last-child{min-height:85vh}
+.step .k{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--safd);margin:0 0 6px}
+.step h3{font-size:26px;line-height:1.3;margin:0 0 8px}.step h3 b{color:var(--safd)}.step p{margin:0;color:#3a3f4a;font-size:16px}
+@media(max-width:760px){.scrolly{grid-template-columns:1fr;gap:0}.stage{top:0;height:52vh;z-index:2;border-radius:0 0 18px 18px}.step{min-height:60vh}.step h3{font-size:21px}.stage .eq{grid-template-columns:1fr 1fr}}
+details.x{border:0;background:none;margin:0 0 4px}details.x>summary{padding:2px 0;font-size:12.5px;font-weight:600;color:#8a8f97;display:inline-flex;gap:6px}
+details.x>summary::after{content:"▸";margin-left:2px;font-size:11px;color:#8a8f97}details.x[open]>summary::after{content:"▾"}
+details.x>summary:hover{color:var(--ink)}details.x>div{margin-top:6px;background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.rank{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#5b21b6;background:#efe7ff;border-radius:999px;padding:2px 10px}.rank small{font-weight:600;color:#7c5cc4;margin-left:4px}
+</style></head><body>
+<nav><div class="w"><b><a href="../../../" style="color:#fff;text-decoration:none">Rishav Kumar</a></b><a href="../../">Notes</a><a href="../../../">Portfolio</a></div></nav>
+<div class="tabs" role="tablist" hidden><button role="tab" aria-selected="true" data-t="tax">🧾 Income tax</button><button role="tab" aria-selected="false" data-t="car">🚗 Car loan vs lease</button><button role="tab" aria-selected="false" data-t="cc">💳 Credit card trap</button></div>
+
+<!-- ======================================================= TAX -->
+<article id="tax">
+ <div class="meta"><span class="type">🧮 Calculator</span><span class="upd">Rules for tax year 2026-27 · Last updated <b class="lu"></b></span></div>
+ <h1>How long do you work for the government?</h1>
+ <p class="lede">Set your salary, then follow one rupee's journey: from payday, to the taxman, to what it could have been.</p>
+ <div class="tri"></div>
+ <div class="card">
+  <div class="sms"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2350f0"/><path d="M10 21 26 11l16 10z" fill="#fff"/><rect x="11" y="22" width="30" height="3" fill="#fff"/><rect x="13" y="26" width="4" height="12" fill="#fff"/><rect x="21" y="26" width="4" height="12" fill="#fff"/><rect x="29" y="26" width="4" height="12" fill="#fff"/><rect x="37" y="26" width="2" height="12" fill="#fff"/><rect x="10" y="39" width="32" height="4" rx="1" fill="#fff"/><text x="26" y="20" text-anchor="middle" font-size="8" font-weight="800" fill="#2350f0">₹</text></svg>
+   <div><div class="top"><span>Your Bank · Salary credit</span><span>Your salary a year, before tax</span></div>
+    <div class="lakh"><button type="button" class="pm" data-for="t_sal" data-d="-1" aria-label="1 lakh less">−</button><div class="lv"><span>₹</span><input id="t_sal" type="number" min="0" max="999" step="0.5" value="18" aria-label="Salary in lakh a year"><b>lakh</b></div><button type="button" class="pm" data-for="t_sal" data-d="1" aria-label="1 lakh more">+</button></div>
+    <input type="range" id="t_salr" min="3" max="100" step="0.5" value="18" aria-label="Salary slider in lakh"><div class="rl"><span>₹3 L</span><span>₹25 L</span><span>₹50 L</span><span>₹1 Cr</span></div>
+    <div class="echo" id="t_echo"></div><div class="rank" id="t_rank"></div></div></div>
+  <div class="two">
+   <div><p class="q">Your work week</p><div class="chips" id="t_week"><button type="button" aria-pressed="true" data-v="5">5 days</button><button type="button" aria-pressed="false" data-v="6">6 days</button></div></div>
+   <div><p class="q">Hours in office a day</p><div class="chips" id="t_hrs"><button type="button" aria-pressed="false" data-v="8">8 h</button><button type="button" aria-pressed="true" data-v="9">9 h</button><button type="button" aria-pressed="false" data-v="10">10 h</button><button type="button" aria-pressed="false" data-v="12">12 h</button></div></div>
+  </div>
+  <details class="more"><summary>More options (other income, employer NPS, basic pay)</summary>
+   <div class="two"><div class="f"><label for="t_oth">Other income a year</label><div class="unit"><input id="t_oth" type="number" min="0" step="0.1" value="0"> lakh</div><small>FD and savings interest, rent. Not capital gains.</small></div>
+   <div class="f"><label for="t_nps">Employer NPS you already get</label><div class="unit"><input id="t_nps" type="number" min="0" step="0.1" value="0"> lakh a year</div><small>Already deducted from taxable income.</small></div>
+   <div class="f"><label for="t_basic">Basic pay as % of salary <span class="est">estimate</span></label><div class="unit"><input id="t_basic" type="number" min="10" max="100" step="5" value="40"> %</div><small>Used only for the employer NPS idea. Check your payslip.</small></div></div>
+  </details>
+ </div>
+
+<section class="scrolly" id="story">
+  <div class="stage">
+   <div class="m" data-p="0"><div class="phone" id="s1"></div></div>
+   <div class="m" data-p="1"><div class="real" id="real"><div class="y"><small>Every year you hand the government</small><b id="r_year"></b><p id="r_yearp"></p><i id="r_yeari"></i><span class="pc" id="r_yearc"></span></div><div class="m2"><small>Every month, before your salary arrives</small><b id="r_mon"></b><p id="r_monp"></p><i>✈️</i></div></div>
+     <div class="kpis light mini"><div><small>Effective rate</small><b id="t_rate"></b></div><div><small>Top slab</small><b id="t_top"></b></div></div></div>
+   <div class="m" data-p="2"><div class="vbox big"><h3>⏰ Your office day</h3><svg id="v_clock" viewBox="0 0 200 200" role="img"></svg><p class="fine" id="v_clockf"></p></div></div>
+   <div class="m" data-p="3"><div class="vbox big"><h3>📅 Your week, every week</h3><div class="cal" id="v_cal"></div><p class="fine" id="v_calf"></p><div class="legend"><span><i style="background:var(--saf)"></i>government</span><span><i style="background:var(--grnl)"></i>you</span><span><i style="background:#f1f2f4"></i>off</span></div></div></div>
+   <div class="m" data-p="4"><div class="vbox big"><h3>🗓️ Your year</h3><div class="yr" id="v_yr"></div><p class="fine" id="v_yrf"></p></div></div>
+   <div class="m" data-p="5"><div class="eq" id="t_eq"></div></div>
+   <div class="m" data-p="6"><div class="save" id="t_save"></div><p class="fine" id="t_saveF"></p></div>
+   <div class="prog"><i id="progi"></i></div>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><p class="k">💸 Payday</p><h3>It's the last working day of the month.</h3><p>Your salary is on its way. Watch your phone.</p></div>
+   <div class="step" data-i="1"><p class="k">✂️ But the taxman got there first</p><h3 id="s2"></h3><p>Before a single rupee reaches you, TDS takes its share.</p></div>
+   <div class="step" data-i="2"><p class="k">⏰ Your office day</p><h3 id="v_clockp"></h3></div>
+   <div class="step" data-i="3"><p class="k">📅 Your week</p><h3 id="v_calp"></h3></div>
+   <div class="step" data-i="4"><p class="k">🗓️ Your year</p><h3 id="v_yrp"></h3></div>
+   <div class="step" data-i="5"><p class="k">🛍️ What that money could have been</p><h3 id="s3"></h3></div>
+   <div class="step" data-i="6"><p class="k">🛡️ How to keep more of it, legally</p><h3 id="t_saveL"></h3><p>Ranked by what they could save at your salary.</p></div>
+  </div>
+ </section>
+ <div class="tip"><h3>⚖️ Tipping points</h3><ul id="t_tip"></ul></div>
+ <details class="x"><summary>🧮 How it's calculated</summary><div><ol><li>Taxable income = salary − ₹75,000 standard deduction − employer NPS + other income.</li><li>New-regime slabs: nil up to ₹4 L; 5% to ₹8 L; 10% to ₹12 L; 15% to ₹16 L; 20% to ₹20 L; 25% to ₹24 L; 30% above. No tax up to ₹12 L taxable (rebate), with marginal relief just above it. Surcharge above ₹50 L, ₹1 Cr and ₹2 Cr, then 4% cess.</li><li>Government's share = tax ÷ total income, applied to your office hours (from 9 am), your work week and 12 months from 1 January (the tax year runs April to March, but most people picture a year from January). Phrases are rounded to the nearest everyday moment; exact figures are in small print.</li><li>"What that money could have been": tax ÷ price of each item. "Invested for 20 years" assumes one year's tax grows at 12% a year.</li><li>"How to keep more": employer NPS = 14% of basic pay, deducted before tax. Car lease = the car calculator's saving for its default car at your salary. Old regime: slabs nil to ₹2.5 L, 5% to ₹5 L, 20% to ₹10 L, 30% above, ₹50,000 standard deduction, rebate up to ₹5 L; the tipping point is the total deductions at which both regimes cost the same.</li></ol></div></details>
+ <details class="x"><summary>📚 Sources and estimates</summary><div><ol><li>Where you stand among filers: about 8.22 crore individual filers (FY 2025-26), share at or above each income, as compiled by <a href="https://itrstats.in/blog/how-rare-is-salary-india/" target="_blank" rel="noopener">ITR Stats</a> from the Income Tax e-filing portal <span class="est">approximate, secondary source</span>. Only people who file returns are counted, not all earners.</li><li>Slabs, rebate and rules: Income Tax Department, <a href="https://wm.incometaxindia.gov.in/w/computation-of-tax-for-individual-1" target="_blank" rel="noopener">Computation of tax for individuals</a> and <a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs" target="_blank" rel="noopener">ITR-2 FAQs</a>. Same rates for tax year 2026-27 and the ₹75,000 standard deduction: <span class="est">secondary sources</span> such as <a href="https://www.caclubindia.com/articles/new-tax-regime-fy-202627-complete-slab-rebate-marginal-relief-reference-56353.asp" target="_blank" rel="noopener">CAclubindia</a>.</li><li>Employer NPS deduction up to 14% of salary under the new regime: <a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1" target="_blank" rel="noopener">Income Tax portal, salaried individuals</a>. Basic pay at 40% of salary is an <span class="est">estimate</span>.</li><li><b>Prices of the things you could have bought</b> (ex-showroom or launch price; "estimate" where no official figure exists):
+ AirPods Pro 3 ₹25,900 <a href="https://www.fonearena.com/blog/463954/apple-airpods-pro-3-price-india-features.html" target="_blank" rel="noopener">FoneArena</a> ·
+ Dyson Airwrap i.d. ₹49,900 <a href="https://www.businesstoday.in/technology/news/story/dysons-new-airwrap-costs-rs57900-in-india-what-makes-this-hair-styler-different-570558-2026-12-01" target="_blank" rel="noopener">Business Today</a> ·
+ PS5 ₹69,990 <a href="https://www.smartprix.com/bytes/ps5-now-costs-%E2%82%B969990-in-india-and-the-timing-could-not-be-worse/" target="_blank" rel="noopener">Smartprix</a> ·
+ iPhone 17 ₹82,900 <a href="https://www.business-standard.com/technology/gadgets/apple-iphone-17-series-india-pricing-availability-details-specifications-125091000241_1.html" target="_blank" rel="noopener">Business Standard</a> ·
+ MacBook Air M4 ₹99,900 <a href="https://businesstoday.in/technology/news/story/apple-launches-macbook-air-with-m4-chip-at-a-reduced-price-of-rs99900-466865-2025-03-05" target="_blank" rel="noopener">Business Today</a> ·
+ Royal Enfield Classic 350 ₹1,81,118 <a href="https://www.bikedekho.com/news/royal-enfield-classic-350-hunter-350-bullet-350-and-more-prices-drop-after-gst-cut-compare-now-18451" target="_blank" rel="noopener">BikeDekho</a> ·
+ Louis Vuitton Neverfull Inside Out MM ₹2,40,000 <a href="https://in.louisvuitton.com/eng-in/products/neverfull-inside-out-mm-other-leathers-nvprod7270019v/M28376" target="_blank" rel="noopener">Louis Vuitton India</a> ·
+ Tata Punch ₹5.75 L <a href="https://www.carwale.com/tata-cars/punch/" target="_blank" rel="noopener">CarWale</a> ·
+ Maruti Swift ₹5.79 L <a href="https://www.autocarindia.com/car-news/maruti-suzuki-price-cuts-437189" target="_blank" rel="noopener">Autocar India</a> ·
+ Rolex Oyster Perpetual 41 ₹6,52,800 <a href="https://www.rolex.com/en-in/watches/oyster-perpetual/m134300-0010" target="_blank" rel="noopener">Rolex India</a> ·
+ Thar ~₹9.99 L, Creta ~₹10.79 L, Fortuner ~₹33.43 L <span class="est">listings</span> <a href="https://www.autocarindia.com/auto-features/midsize-and-large-cars-price-drop-under-new-gst-rate-calculated-437034" target="_blank" rel="noopener">Autocar India</a> ·
+ BMW 3 Series LWB ₹61 L <a href="https://www.autocarindia.com/car-news/mercedes-bmw-audi-car-prices-drop-by-up-to-rs-11-lakh-with-gst-reform-437098" target="_blank" rel="noopener">Autocar India</a> ·
+ Michael Kors tote ~₹35,000, Coach Tabby ~₹40,000 <span class="est">reseller estimates</span>.</li>
+<li><b>Trips, flights and rent</b> <span class="est">estimates; fares change daily</span>: return flights per person, Goa ~₹5,259 <a href="https://www.expedia.co.in/lp/flights/blr/goi/bengaluru-to-goa" target="_blank" rel="noopener">Expedia</a>, Dubai ~₹22,000 and Singapore ~₹24,448 and London ~₹41,278 <a href="https://www.skyscanner.co.in/routes/blr/sins/bengaluru-to-singapore.html" target="_blank" rel="noopener">Skyscanner</a>; business class to New York ~₹2,02,054 <a href="https://www.airindia.com/en-au/book-flights/bangalore-to-new-york-flights" target="_blank" rel="noopener">Air India</a>; family-of-4 trips = 4 × per-person package: Thailand ~₹38,000 <a href="https://traveltriangle.com/packages/7nights-8days-thailand-holiday?id=682&travelmonth=1" target="_blank" rel="noopener">TravelTriangle</a>, Europe 7 nights ₹1,86,065 and Maldives 4 nights ₹68,973 <a href="https://www.thomascook.in/holidays/international-tour-packages" target="_blank" rel="noopener">Thomas Cook</a>; 2BHK in Bengaluru ~₹40,900 a month <a href="https://tradebrains.in/money/3-it-cities-where-2-bhk-rents-rose-up-to-122-over-the-last-4-years-check-the-full-list-12535384" target="_blank" rel="noopener">Trade Brains</a>.</li>
+<li><b>Photos</b> (Wikimedia Commons, free licences; changes: resized and cropped): Tata Punch: “2021 Tata Punch Creative (India) front view 01.png” by Athira Murali, <a href="https://commons.wikimedia.org/wiki/File:2021_Tata_Punch_Creative_(India)_front_view_01.png" target="_blank" rel="noopener">CC BY 3.0</a> · Maruti Swift: “Suzuki Swift 1.2 GLX 2025.jpg” by RL GNZLZ, <a href="https://commons.wikimedia.org/wiki/File:Suzuki_Swift_1.2_GLX_2025.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Mahindra Thar: “Mahindra Thar Photoshoot at Perupalem Beach (West Godavari District, AP, India) Djdavid.jpg” by DjDavid1998, <a href="https://commons.wikimedia.org/wiki/File:Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Hyundai Creta: “2024 Hyundai Creta 1.5 MPi SX(O) (India) front view.png” by CARS WORLD Kannada, <a href="https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png" target="_blank" rel="noopener">CC BY 3.0</a> · Toyota Fortuner: “2021 Toyota Fortuner 2.4 TRD Sportivo (Indonesia) front view.jpg” by Andra Febrian, <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_2.4_TRD_Sportivo_(Indonesia)_front_view.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a> · BMW 3 Series: “BMW 3-Series (52823659926).jpg” by Jason Lawrence from New York, <a href="https://commons.wikimedia.org/wiki/File:BMW_3-Series_(52823659926).jpg" target="_blank" rel="noopener">CC BY 2.0</a> · Royal Enfield Classic 350: “2022Classic350.jpg” by Billyinthedarbies, <a href="https://commons.wikimedia.org/wiki/File:2022Classic350.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li><li>1BHK in central Bengaluru, about ₹30,900 a month: <a href="https://wise.com/in/cost-of-living/india/bangalore" target="_blank" rel="noopener">Wise cost of living</a> <span class="est">estimate</span>; rents vary a lot by area.</li><li>12% a year for 20 years is an <span class="est">assumption</span>, not a promise of returns.</li><li>Office day from 9 am is an <span class="est">assumption</span>. Colours follow the tricolour; the State Emblem is not used.</li></ol></div></details>
+</article>
+
+<!-- ======================================================= CAR -->
+<article id="car" hidden>
+ <div class="meta"><span class="type">🧮 Calculator</span><span class="upd">Rules for tax year 2026-27 · Last updated <b class="lu"></b></span><span class="new" title="From 1 April 2026 the taxable value of a company car went up (Income-tax Rules, 2026, Rule 15). See 'What changed' below.">🆕 2026 car rules</span></div>
+ <h1>Car loan or employer car lease?</h1>
+ <p class="lede">Pick a car and your salary. See which costs less, and how much of the car your tax saving pays for.</p>
+ <div class="tri"></div>
+ <div class="card">
+  <p class="q">Which car? <span class="src">(shapes like India's best-sellers; prices are examples)</span></p>
+  <div class="cars" id="c_type"></div>
+  <div class="two">
+   <div><p class="q">On-road price</p>
+    <div class="lakh"><button type="button" class="pm" data-for="c_price" data-d="-1" aria-label="1 lakh less">−</button><div class="lv"><span>₹</span><input id="c_price" type="number" min="1" max="500" step="0.5" value="9.5" aria-label="Car price in lakh"><b>lakh</b></div><button type="button" class="pm" data-for="c_price" data-d="1" aria-label="1 lakh more">+</button></div>
+    <input type="range" id="c_pricer" min="5" max="100" step="0.5" value="9.5" aria-label="Car price slider"><div class="rl"><span>₹5 L</span><span>₹50 L</span><span>₹1 Cr</span></div></div>
+   <div><p class="q">Your salary a year</p>
+    <div class="lakh"><button type="button" class="pm" data-for="c_sal" data-d="-1" aria-label="1 lakh less">−</button><div class="lv"><span>₹</span><input id="c_sal" type="number" min="0" max="999" step="0.5" value="24" aria-label="Salary in lakh a year"><b>lakh</b></div><button type="button" class="pm" data-for="c_sal" data-d="1" aria-label="1 lakh more">+</button></div>
+    <input type="range" id="c_salr" min="6" max="100" step="0.5" value="24" aria-label="Salary slider"><div class="rl"><span>₹6 L</span><span>₹50 L</span><span>₹1 Cr</span></div></div>
+  </div>
+  <div class="two">
+   <div><p class="q">How much you drive</p>
+    <div class="fuel"><svg viewBox="0 0 120 86" aria-hidden="true"><path d="M12 70a48 48 0 0 1 96 0" fill="none" stroke="#e5e7eb" stroke-width="12" stroke-linecap="round"/><path id="g_arc" d="M12 70a48 48 0 0 1 96 0" fill="none" stroke="#c25e00" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="25 100"/><line id="g_needle" x1="60" y1="70" x2="60" y2="30" stroke="#14171c" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="70" r="5" fill="#14171c"/><text x="12" y="84" font-size="9" fill="#5b626e" text-anchor="middle">200</text><text x="108" y="84" font-size="9" fill="#5b626e" text-anchor="middle">4,000</text><text x="60" y="56" font-size="13" text-anchor="middle">⛽</text></svg>
+     <div><span class="kmv" id="c_kmv"></span><input id="c_km" type="range" min="200" max="4000" step="100" value="1000" aria-label="Km a month"><div style="font-size:13px;color:var(--mute)" id="c_fuelm"></div></div></div></div>
+   <div><p class="q">Loan down payment</p><div class="chips" id="c_down"><button type="button" aria-pressed="false" data-v="0">0%</button><button type="button" aria-pressed="false" data-v="10">10%</button><button type="button" aria-pressed="true" data-v="20">20%</button><button type="button" aria-pressed="false" data-v="30">30%</button></div>
+    <small class="src">20% follows the common "20/4/10" rule; some banks fund up to 100% of on-road price.</small></div>
+  </div>
+  <details class="more"><summary>More options (years, lease quote, loan rate, fuel, driver)</summary>
+   <div class="two">
+    <div class="f"><label>Years</label><div class="chips" id="c_yrs"><button type="button" aria-pressed="false" data-v="3">3</button><button type="button" aria-pressed="true" data-v="4">4</button><button type="button" aria-pressed="false" data-v="5">5</button></div></div>
+    <div class="f"><label for="c_rate">Car loan rate (% a year)</label><input id="c_rate" type="number" min="0" step="0.05" value="8.75"><small>SBI's starting new-car rate (June 2026). Most banks: 7.4–9%.</small></div>
+    <div class="f"><label for="c_rent">Lease rental a month (₹ thousand)</label><div class="unit"><input id="c_rent" type="number" min="0" step="0.5" placeholder="auto"> k</div><small id="c_rentm"></small></div>
+    <div class="f"><label for="c_res">Buy-back at the end (% of price) <span class="est">estimate</span></label><input id="c_res" type="number" min="0" max="100" value="10"><small>From your lease quote; 0 if you return the car.</small></div>
+    <div class="f"><label for="c_mpg">Mileage (km per litre; electric: km per kWh) <span class="est">estimate</span></label><input id="c_mpg" type="number" min="1" step="0.5" value="18"></div>
+    <div class="f"><label for="c_fuel">Petrol ₹ a litre / electricity ₹ a kWh</label><input id="c_fuel" type="number" min="0" step="0.5" value="111"><small id="c_fuels"></small></div>
+    <div class="f"><label for="c_mnt">Servicing a year (₹ thousand) <span class="est">estimate</span></label><div class="unit"><input id="c_mnt" type="number" min="0" step="1" value="12"> k</div></div>
+    <div class="f"><label class="chk"><input id="c_drv" type="checkbox"> Employer also provides a driver</label><small>Adds ₹3,000 a month to the taxable value. <span class="new" title="Was ₹900 until March 2026">🆕 2026</span></small></div>
+   </div>
+  </details>
+ </div>
+ <div class="why" id="c_why"></div>
+ <div class="versus"><div id="c_L"><h3>🏦 Loan <em>Cheaper</em></h3><table><tbody id="c_lt"></tbody></table></div><div id="c_S"><h3>🧾 Employer lease <em>Cheaper</em></h3><table><tbody id="c_st"></tbody></table></div></div>
+ <div class="carbody"><svg id="c_body" viewBox="0 0 640 230" role="img"></svg><p class="cap" id="c_cap"></p><p id="c_capp"></p></div>
+ <div class="tip"><h3>⚖️ Tipping points</h3><ul id="c_tip"></ul>
+  <svg class="ch" id="c_sw" viewBox="0 0 760 170" role="img" aria-label="Which option is cheaper at each salary" style="margin-top:8px"></svg>
+  <div class="legend" style="justify-content:flex-start"><span><i style="background:#0f7b46"></i>lease cheaper by</span><span><i style="background:#b42318"></i>loan cheaper by</span><span>┆ your salary</span></div></div>
+ <details class="x"><summary>⚠️ Downsides of each</summary><div class="cons"><div><h4>🏦 Loan</h4><ul><li>Down payment up front.</li><li>Interest, insurance, servicing and fuel all come from after-tax pay.</li><li>You carry the resale risk.</li><li>The loan stays with you if you change jobs (also a plus).</li></ul></div><div><h4>🧾 Employer lease</h4><ul><li><b>Km limit:</b> leases set an agreed mileage; going over is charged per km at the end. Check your contract.</li><li><b>Tied to your job:</b> the lease is between your employer and the leasing company; leaving early can bring exit or transfer charges.</li><li>Not your car until you buy it back.</li><li>Only if your employer has a leasing tie-up.</li><li>Rentals cut take-home pay, and the benefit shrank in 2026.</li></ul></div></div></details>
+ <details class="x"><summary>🆕 What changed on 1 April 2026</summary><div>Under the new Income-tax Rules, 2026 (Rule 15), the taxable value of a company car used for both work and personal life went up:
+  <table><tr><th></th><th>Until March 2026</th><th>From April 2026</th></tr><tr><td>Up to 1.6 L or electric</td><td>₹1,800 / month</td><td><b>₹5,000 / month</b></td></tr><tr><td>Above 1.6 L</td><td>₹2,400 / month</td><td><b>₹7,000 / month</b></td></tr><tr><td>Driver provided</td><td>+₹900</td><td><b>+₹3,000</b></td></tr></table>
+  A higher taxable value means more tax, so a lease saves less than before. Fuel and servicing paid by the employer are covered by this fixed value.</div></details>
+ <details class="x"><summary>🧮 How it's calculated</summary><div><ol><li><b>Loan:</b> down payment + EMIs + insurance + servicing + fuel, all from take-home pay. You own the car at the end.</li><li><b>Lease:</b> rentals (which include insurance and servicing) and fuel come from pre-tax salary; the taxable value (₹5,000 or ₹7,000 a month, +₹3,000 with a driver) is added to your salary. Lease cost = rentals + fuel − tax saved + buy-back.</li><li><b>Tax saved</b> = tax on your salary − tax on (salary − rentals − fuel + taxable value), using the tax calculator's rules.</li><li><b>Insurance each year</b> = third-party premium (fixed by law, by engine size) + own-damage cover at 2.5% of the insured value, plus 18% GST. The insured value is 5% below the price in year 1, then 20%, 30%, 40%, 50% below.</li><li><b>Estimated rental</b> (if left empty) = the monthly payment that finances the car down to the buy-back price at the loan rate, plus insurance and servicing. Real quotes add GST and the lessor's margin.</li><li><b>Car picture:</b> the saffron part is tax saved ÷ car price, filled from the front.</li><li>Not included: money's time value, resale value, excess-km and exit charges.</li></ol></div></details>
+ <details class="x"><summary>📚 Sources and estimates</summary><div><ol><li>Car taxable values from 1 April 2026: <a href="https://wm.incometaxindia.gov.in/w/rule-15-23" target="_blank" rel="noopener">Rule 15, Income-tax Rules, 2026</a>; <a href="https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf" target="_blank" rel="noopener">notified rules, 20 March 2026</a>. Old values: <a href="https://www.zoho.eu/in/payroll/help/vehicle-perquisite.html" target="_blank" rel="noopener">Zoho Payroll</a>.</li><li>Loan rate 8.75%: SBI's starting new-car rate as reported in June 2026; market range 7.4–9%: <a href="https://www.zeebiz.com/personal-finance/news-car-loan-rates-april-2026-from-745-compare-sbi-hdfc-bank-icici-bank-pnb-emis-charges-394030" target="_blank" rel="noopener">Zee Business</a>, <a href="https://www.bankbazaar.com/sbi-car-loan-interest-rates.html" target="_blank" rel="noopener">BankBazaar</a>. Down payment 20% <span class="est">rule of thumb</span>; no source gives a typical figure.</li><li>Car shapes follow 2025's best-sellers by type: sedan (India's best-selling car), hatchback, compact SUV, large SUV and electric, per <a href="https://www.autocarindia.com/car-news/maruti-dzire-is-the-best-selling-car-in-india-in-438714" target="_blank" rel="noopener">Autocar India</a> and <a href="https://www.autocarpro.in/analysis-sales/indias-top-30-suvs-mpvs-in-cy2025-%e2%80%93-hyundai-creta-pips-tata-nexon-to-top-spot-130640" target="_blank" rel="noopener">Autocar Professional</a>. Prices shown are <span class="est">example on-road estimates</span>; use your quote.</li><li>Third-party premium ₹2,094 / ₹3,416 / ₹7,897 + 18% GST by engine size: Motor Vehicles (Third Party Insurance Base Premium and Liability) Rules, 2022, as listed by <a href="https://www.zurichkotak.com/knowledge-center/car-insurance/safeguarding-your-ride-understanding-third-party-car-insurance-price-list" target="_blank" rel="noopener">Zurich Kotak</a>. Electric cars use the smallest band <span class="est">estimate</span>.</li><li>Insured-value depreciation 5% / 20% / 30%: <a href="https://www.coverfox.com/car-insurance/articles/car-depreciation-rate-in-India" target="_blank" rel="noopener">Coverfox</a>, <a href="https://www.adityabirlacapital.com/abc-of-money/what-is-idv-in-car-insurance" target="_blank" rel="noopener">Aditya Birla Capital</a>; 40% and 50% <span class="est">commonly quoted</span>. Own-damage rate 2.5% <span class="est">estimate</span>.</li><li>Excess-km charges and the employer as contracting party: <a href="https://ayvens.com/en-in/services-and-faq/faq/q/end-of-contract" target="_blank" rel="noopener">Ayvens FAQ</a>. No standard km limit is published.</li><li>Petrol ₹111 a litre: Bengaluru, October 2026, <a href="https://www.businesstoday.in/fuel-price/petrol-price-in-bangalore-today" target="_blank" rel="noopener">Business Today</a> <span class="est">estimate</span>; updated by hand. Electricity ₹8 a kWh, mileage and servicing are <span class="est">estimates</span>.</li></ol></div></details>
+</article>
+
+<!-- ======================================================= CREDIT CARD -->
+<article id="cc" hidden>
+ <div class="meta"><span class="type">🧮 Calculator</span><span class="upd">Last updated <b class="lu"></b></span></div>
+ <h1>The credit card minimum-payment trap</h1>
+ <p class="lede">How long a card balance takes to clear, and what it costs, if you pay only the minimum due.</p>
+ <div class="card"><div class="in">
+  <div class="f"><label for="k_bal">Outstanding balance</label><input id="k_bal" type="text" inputmode="decimal" value="1 lakh"><div class="hint"></div></div>
+  <div class="f"><label for="k_fix">Compare with paying a fixed amount a month</label><input id="k_fix" type="text" inputmode="decimal" value="10k"><div class="hint"></div></div>
+ </div>
+ <details class="more"><summary>More options (rate, minimum due, GST, new spending)</summary><div class="in">
+  <div class="f"><label for="k_rate">Interest (% a month) <span class="est">typical</span></label><input id="k_rate" type="number" min="0" step="0.05" value="3.6"></div>
+  <div class="f"><label for="k_min">Minimum due (% of balance) <span class="est">typical</span></label><input id="k_min" type="number" min="1" step="0.5" value="5"></div>
+  <div class="f"><label class="chk"><input id="k_gst" type="checkbox" checked> Add 18% GST on interest</label></div>
+  <div class="f"><label class="chk"><input id="k_new" type="checkbox"> I keep spending on the card</label><input id="k_spend" type="text" inputmode="decimal" value="5k" hidden><div class="hint"></div></div>
+ </div></details></div>
+ <div class="kpis2"><div class="dark"><small>Paying only the minimum</small><b id="k_t1"></b></div><div><small>Interest + GST</small><b id="k_i1"></b></div><div><small>Paying fixed amount</small><b id="k_t2"></b></div><div><small>Interest + GST</small><b id="k_i2"></b></div></div>
+ <div class="alert" id="k_a"></div>
+ <div class="card" style="margin-top:16px"><svg class="ch" id="k_ch" viewBox="0 0 760 230" role="img" aria-label="Balance left over time"></svg><div class="legend"><span><i style="background:#b42318"></i>minimum only</span><span><i style="background:#0f7b46"></i>fixed amount</span></div></div>
+ <div class="tip"><h3>⚖️ Tipping points</h3><ul id="k_tip"></ul></div>
+ <details class="x"><summary>🧮 How it's calculated</summary><div><ol><li>Each month: interest = balance × monthly rate, plus 18% GST on it; both are added to the balance.</li><li>Minimum due = the minimum % of the new balance, or ₹200 if higher; that is paid.</li><li>Repeated until the balance is zero (stops at 50 years). Late fees and lost interest-free periods aren't included.</li></ol></div></details>
+ <details class="x"><summary>📚 Sources and estimates</summary><div><ol><li>3.6% a month and 5% minimum due are <span class="est">typical values</span>, not one bank's figures; check your card's key fact statement.</li><li>18% GST on card interest <span class="est">widely reported</span>; it's shown on your statement. ₹200 minimum floor <span class="est">example</span>.</li></ol></div></details>
+</article>
+
+<div id="pre" hidden><img data-k="punch" src="cars/punch.jpg" loading="lazy" alt=""><img data-k="swift" src="cars/swift.jpg" loading="lazy" alt=""><img data-k="thar" src="cars/thar.jpg" loading="lazy" alt=""><img data-k="creta" src="cars/creta.jpg" loading="lazy" alt=""><img data-k="fortuner2" src="cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="bmw3" src="cars/bmw3.jpg" loading="lazy" alt=""><img data-k="classic350" src="cars/classic350.jpg" loading="lazy" alt=""></div>
+<section class="disc"><div><h3>☕ A quick, honest note</h3>I'm an AI engineer, not a chartered accountant. Treat these numbers like a smart friend's back-of-the-napkin maths over chai: great for understanding your money, not for filing your return. Rules and prices change, so check <a href="https://www.incometax.gov.in" target="_blank" rel="noopener">incometax.gov.in</a> or a CA before you act. I can't take responsibility for decisions made using this page. And everything stays in your browser: I never see what you type. <span class="lu2">Last checked <b class="lu"></b>.</span></div></section>
+
+<script>
+/* ---------- values that change: update by hand with the date checked ---------- */
+const DATA={updated:'16 Dec 2026',petrol:111,power:8,cheapCar:350000,rent1bhk:30900,punch:575000,iphone:82900,ps5:69990,dubai:22000,
+ tp:{small:2094,mid:3416,big:7897},odRate:0.025,idvDep:[.05,.20,.30,.40,.50],
+ perq:{small:5000,big:7000,driver:3000}};
+/* car types: shapes like 2025's best-sellers; price = example on-road estimate (lakh) */
+const CARS=[
+ {k:'hatch',name:'Hatchback',price:9,cc:1197,mpg:20,col:'#c0392b',d:'M16 66 Q14 56 22 52 L46 47 Q56 46 66 34 Q76 24 96 22 L136 22 Q152 23 164 34 L176 46 Q184 50 184 58 L183 66 Z',w:'M72 35 Q80 27 96 26 L114 26 L114 44 L64 45 Z M118 26 L136 26 Q150 27 158 36 L166 44 L118 44 Z',wh:[52,152]},
+ {k:'sedan',name:'Sedan',price:9.5,cc:1197,mpg:20,col:'#7f8c8d',d:'M8 66 Q8 56 18 53 L54 48 Q64 44 76 32 Q86 25 104 24 L132 24 Q146 25 156 36 L164 44 L186 47 Q194 49 194 58 L193 66 Z',w:'M80 34 Q88 28 104 28 L118 28 L118 45 L70 46 Z M122 28 L132 28 Q144 29 152 38 L158 45 L122 45 Z',wh:[48,162]},
+ {k:'csuv',name:'Compact SUV',price:16,cc:1497,mpg:16,col:'#1f4e79',d:'M12 66 L12 50 Q12 42 22 41 L52 38 Q60 26 72 19 Q78 16 90 16 L154 16 Q164 17 172 28 L182 40 Q190 43 190 54 L190 66 Z',w:'M64 37 Q70 23 86 21 L118 21 L118 38 Z M122 21 L152 21 Q160 22 166 30 L172 38 L122 38 Z',wh:[50,158],rail:true},
+ {k:'lsuv',name:'Large SUV',price:22,cc:2184,mpg:13,col:'#2d2d2d',d:'M26 68 L26 36 Q26 27 36 26 L52 25 Q56 12 66 10 L150 10 Q160 11 163 20 L166 30 Q178 32 178 44 L178 68 Z',w:'M58 26 Q62 15 70 14 L100 14 L100 28 Z M104 14 L132 14 L132 28 L104 28 Z M136 14 L150 14 Q157 15 159 22 L161 28 L136 28 Z',wh:[58,148],rail:true,grille:true},
+ {k:'ev',name:'Electric',price:15,cc:0,mpg:7,col:'#6b4cf0',d:'M14 66 Q12 52 26 46 Q46 18 92 14 Q134 12 160 28 Q180 40 186 54 L185 66 Z',w:'M46 42 Q60 22 92 19 L108 19 L108 40 Z M112 19 Q136 19 154 32 L162 40 L112 40 Z',wh:[50,152],ev:true},
+ {k:'prem',name:'Premium sedan',price:65,cc:1999,mpg:13,col:'#0c1f3f',d:'M4 64 Q6 54 18 51 L58 46 Q72 42 86 30 Q98 22 118 21 L140 22 Q156 25 168 38 L190 42 Q198 45 198 54 L197 64 Z',w:'M90 32 Q100 25 118 25 L128 25 L128 42 L80 43 Z M132 25 L140 25 Q152 27 162 39 L132 42 Z',wh:[44,166]}];
+document.querySelectorAll('.lu').forEach(e=>e.textContent=DATA.updated);
+
+const $=id=>document.getElementById(id);
+const inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const short=x=>{const a=Math.abs(x),s=x<0?'−':'';return a>=1e7?s+'₹'+(+(a/1e7).toFixed(2))+' Cr':a>=1e5?s+'₹'+(+(a/1e5).toFixed(2))+' L':s+inr(a)};
+function parseAmt(s){s=String(s).toLowerCase().replace(/[₹,\s]/g,'').replace(/rs\.?/,'');if(s==='')return 0;
+ const m=s.match(/^(\d*\.?\d+)(crores?|cr|c|lakhs?|lacs?|lac|l|thousand|k)?$/);if(!m)return NaN;
+ const u=m[2]||'',mult=/^c/.test(u)?1e7:/^l/.test(u)?1e5:/^(k|t)/.test(u)?1e3:1;return +m[1]*mult}
+function amt(id){const e=$(id),x=parseAmt(e.value),h=e.parentElement.querySelector('.hint');
+ if(h){if(isNaN(x)){h.textContent='Try 1 lakh, 50k or 1.2 cr';h.className='hint err'}else{h.textContent='= '+inr(x);h.className='hint'}}return isNaN(x)?0:Math.max(0,x)}
+const num=id=>Math.max(0,+$(id).value||0);
+function chipGroup(id,cb){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b)})}
+const pressed=id=>$(id).querySelector('[aria-pressed=true]');
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('article').forEach(a=>a.hidden=a.id!==b.dataset.t)});
+/* lakh dials: number box + slider + ± buttons kept in sync */
+function lakhDial(id,cb){const n=$(id),r=$(id+'r');
+ n.addEventListener('input',()=>{r.value=n.value;cb()});r.addEventListener('input',()=>{n.value=r.value;cb()});
+ document.querySelectorAll(`.pm[data-for=${id}]`).forEach(b=>b.addEventListener('click',()=>{n.value=Math.max(0,(+n.value||0)+(+b.dataset.d));r.value=n.value;cb()}))}
+const L=id=>num(id)*1e5;
+
+/* ---------- tax: new regime, tax year 2026-27 ---------- */
+const SLABS=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+function slab(t){let tax=0,lo=0;for(const[hi,r]of SLABS){if(t>lo)tax+=(Math.min(t,hi)-lo)*r;lo=hi}return tax}
+function baseTax(t){return t<=1200000?0:Math.min(slab(t),t-1200000)}
+function withSurcharge(t){for(const[th,r,pr]of[[20000000,.25,.15],[10000000,.15,.10],[5000000,.10,0]])if(t>th)return Math.min(baseTax(t)*(1+r),baseTax(th)*(1+pr)+(t-th));return baseTax(t)}
+const taxOn=t=>withSurcharge(Math.max(0,t))*1.04;
+const taxableFrom=(sal,oth=0,nps=0)=>Math.max(0,sal-75000-nps)+oth;
+const RELIEF_END=1270588;
+lakhDial('t_sal',runTax);chipGroup('t_week',runTax);chipGroup('t_hrs',runTax);
+
+function clockSVG(share,hrs){const cx=100,cy=100,R=80,start=9,ang=h=>((h%12)/12)*2*Math.PI-Math.PI/2,pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+ const arc=(h1,h2,col,r)=>{let out='',a=h1;while(h2-a>1e-6){const b=Math.min(h2,a+6);const[x1,y1]=pt(ang(a),r),[x2,y2]=pt(ang(b),r);out+=`<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${col}"/>`;a=b}return out};
+ const H=Math.min(hrs,12),tEnd=start+H*share;
+ let s=`<circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff" stroke="#000080" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff"/>`+arc(start,start+H,'#cfe8cc',R)+arc(start,tEnd,'#ff9933',R);
+ // 24-spoke wheel motif in navy
+ for(let i=0;i<24;i++){const a=i/24*2*Math.PI;const[x1,y1]=pt(a,14),[x2,y2]=pt(a,R-22);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#000080" stroke-width="1" opacity=".35"/>`}
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R-22}" fill="none" stroke="#000080" stroke-width="1.2" opacity=".35"/>`;
+ for(let i=1;i<=12;i++){const[x,y]=pt(ang(i),R-11);s+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#000080">${i}</text>`}
+ const[hx,hy]=pt(ang(tEnd),R-36),[mx,my]=pt(((tEnd%1)*2*Math.PI)-Math.PI/2,R-16);
+ return s+`<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="#14171c" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="#14171c" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#000080"/>`}
+const ampm=h=>{const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return `${((H+11)%12)+1}:${String(M).padStart(2,'0')} ${H<12?'am':'pm'}`};
+const hmTxt=h=>{const t=Math.round(h*60);return (Math.floor(t/60)?Math.floor(t/60)+'h ':'')+String(t%60).padStart(2,'0')+'m'};
+
+['t_oth','t_nps','t_basic'].forEach(i=>$(i).addEventListener('input',runTax));
+/* old regime (for the "check the old regime" idea) */
+const OLD=[[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]];
+function oldTax(t){t=Math.max(0,t);let tax=0,lo=0;for(const[hi,r]of OLD){if(t>lo)tax+=(Math.min(t,hi)-lo)*r;lo=hi}if(t<=500000)tax=0;
+ for(const[th,r,pr]of[[20000000,.25,.15],[10000000,.15,.10],[5000000,.10,0]])if(t>th){const b=tax;const atTh=(function(x){let s=0,l=0;for(const[hi,rr]of OLD){if(x>l)s+=(Math.min(x,hi)-l)*rr;l=hi}return s})(th);return Math.min(b*(1+r),atTh*(1+pr)+(t-th))*1.04}
+ return tax*1.04}
+function dayPhrase(end){const m=(end-9)*60;return m<=0?'none of your day':end<9.5?'until your first coffee':end<10.25?'through your first coffee':end<11.1?'until your first chai break':end<12.2?'until late morning':end<13.6?'until lunch':end<15?'until mid-afternoon':'most of your day'}
+function weekPhrase(d){const h=Math.round(d*2)/2;if(h<=0)return'less than half a day each week';if(h===.5)return'about half a day every week (Monday morning)';if(h===1)return'about one day every week. Think: every Monday';if(h===1.5)return'a day and a half every week: Monday, and Tuesday morning';if(h===2)return'two days every week: Monday and Tuesday';if(h===2.5)return'two and a half days every week: Monday to Wednesday lunch';return `about ${h} days every week`}
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function yearPhrase(M){const h=Math.round(M*2)/2;if(h<=0)return'Barely a few days of January.';const w=Math.floor(h),half=h-w>0;
+ const list=w===0?'The first half of January':w===1?'January':w===2?'January and February':`January to ${MON[w-1]}`;
+ return `${list}${half&&w>0?' and half of '+MON[w]:''} ${(w>=2||(w===1&&half))?'are':'is'} the government's. Your year really starts ${half?'mid-':'in '}${MON[Math.min(11,w)]}.`}
+/* relatable things (price in ₹; ok = price from an official or dated source, est = estimate) */
+const YEAR_ITEMS=[
+ {n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
+ {n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
+ {n:'Coach Tabby bag',pl:'Coach Tabby bags',p:40000,e:'👜',c:'bag',ok:0},
+ {n:'Dyson Airwrap',pl:'Dyson Airwraps',p:49900,e:'💇',c:'beauty',ok:1},
+ {n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
+ {n:'iPhone 17',pl:'iPhone 17s',p:82900,e:'📱',c:'gadget',ok:1},
+ {n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
+ {n:'family-of-4 week in Thailand',pl:'family-of-4 weeks in Thailand',p:152000,e:'🏝️',c:'trip',ok:0},
+ {img:'cars/classic350.jpg',cr:"Billyinthedarbies, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2022Classic350.jpg",n:'Royal Enfield Classic 350',pl:'Royal Enfield Classic 350s',p:181118,e:'🏍️',c:'bike',ok:1},
+ {n:'Louis Vuitton Neverfull',pl:'Louis Vuitton Neverfulls',p:240000,e:'👜',c:'bag',ok:1},
+ {img:'cars/punch.jpg',cr:"Athira Murali, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:2021_Tata_Punch_Creative_(India)_front_view_01.png",n:'Tata Punch',pl:'Tata Punches',p:575000,e:'🚙',c:'car',ok:1},
+ {img:'cars/swift.jpg',cr:"RL GNZLZ, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:Suzuki_Swift_1.2_GLX_2025.jpg",n:'Maruti Swift',pl:'Maruti Swifts',p:579000,e:'🚗',c:'car',ok:1},
+ {n:'Rolex Oyster Perpetual',pl:'Rolex Oyster Perpetuals',p:652800,e:'⌚',c:'watch',ok:1},
+ {n:'family-of-4 week in Europe',pl:'family-of-4 weeks in Europe',p:744260,e:'✈️',c:'trip',ok:0},
+ {img:'cars/thar.jpg',cr:"DjDavid1998, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg",n:'Mahindra Thar',pl:'Mahindra Thars',p:999000,e:'🚙',c:'car',ok:0},
+ {img:'cars/creta.jpg',cr:"CARS WORLD Kannada, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",n:'Hyundai Creta',pl:'Hyundai Cretas',p:1079000,e:'🚙',c:'car',ok:0},
+ {img:'cars/fortuner2.jpg',cr:"Andra Febrian, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_2.4_TRD_Sportivo_(Indonesia)_front_view.jpg",n:'Toyota Fortuner',pl:'Toyota Fortuners',p:3343000,e:'🚙',c:'car',ok:0},
+ {img:'cars/bmw3.jpg',cr:"Jason Lawrence from New York, CC BY 2.0",pg:"https://commons.wikimedia.org/wiki/File:BMW_3-Series_(52823659926).jpg",n:'BMW 3 Series',pl:'BMW 3 Series',p:6100000,e:'🚘',c:'car',ok:1}];
+const MONTH_ITEMS=[
+ {n:'return flight to Goa',pl:'return flights to Goa',p:5259,e:'✈️',ok:0},
+ {n:'family-of-4 return flight to Goa',pl:'family-of-4 return flights to Goa',p:21036,e:'✈️',ok:0},
+ {n:'return flight to Dubai',pl:'return flights to Dubai',p:22000,e:'✈️',ok:0},
+ {n:'month of 2BHK rent in Bengaluru',pl:'months of 2BHK rent in Bengaluru',p:40900,e:'🏠',ok:0},
+ {n:'return flight to London',pl:'return flights to London',p:41278,e:'✈️',ok:0},
+ {n:'family-of-4 return flight to Singapore',pl:'family-of-4 return flights to Singapore',p:97792,e:'✈️',ok:0},
+ {n:'business-class flight to New York',pl:'business-class flights to New York',p:202054,e:'💺',ok:0},
+ {n:'family-of-4 Maldives holiday',pl:'family-of-4 Maldives holidays',p:275892,e:'🏝️',ok:0}];
+const SRC=k=>{const e=document.querySelector(`#pre img[data-k="${k}"]`);return e?e.src:`cars/${k}.jpg`};
+/* best fit: a whole number (1–3) of one item, using up as much of the amount as possible; ties go to the dearer item */
+function bestFit(amount,list,skip=[]){let best=null;for(const it of list){if(skip.includes(it.n))continue;const k=Math.floor(amount/it.p);if(k<1||k>3)continue;const used=k*it.p/amount;if(!best||used>best.used+.02||(Math.abs(used-best.used)<=.02&&it.p>best.it.p))best={it,k,used}}
+ if(!best){const big=[...list].filter(i=>!skip.includes(i.n)).sort((a,b)=>b.p-a.p)[0];const k=Math.floor(amount/big.p);if(k>=1)best={it:big,k};else{const cheap=[...list].sort((a,b)=>a.p-b.p)[0];return {it:cheap,k:0,pct:Math.round(amount/cheap.p*100)}}}return best}
+const say=f=>f.k===0?`${f.pct}% of ${/^[aeiou]/i.test(f.it.n)?'an':'a'} ${f.it.n}`:f.k===1?`${/^[aeiouAEIOU]/.test(f.it.n)?'an':'a'} ${f.it.n}`:`${f.k} ${f.it.pl}`;
+/* approximate share of India's income-tax filers at or above each income (₹ lakh → %), FY 2025-26, itrstats.in compilation of e-filing portal data */
+const FILERS=[[3,86.5],[5,66.4],[6,57],[8,38],[10,19.7],[12,19],[15,17.4],[20,15.1],[25,12.8],[30,10.6],[50,1.4],[75,.93],[100,.47],[500,.04],[1000,.015]];
+function topShare(l){if(l<=FILERS[0][0])return 100-((l/FILERS[0][0])*(100-FILERS[0][1]));for(let k=1;k<FILERS.length;k++){const[a,pa]=FILERS[k-1],[b,pb]=FILERS[k];if(l<=b){const t=(Math.log(l)-Math.log(a))/(Math.log(b)-Math.log(a));return Math.exp(Math.log(pa)+t*(Math.log(pb)-Math.log(pa)))}}return FILERS[FILERS.length-1][1]}
+let payT;function replayPay(){const p=$('s1');p.classList.remove('play');void p.offsetWidth;p.classList.add('play')}
+function runTax(){const sal=L('t_sal'),oth=L('t_oth'),nps=L('t_nps'),basic=num('t_basic')/100,week=+pressed('t_week').dataset.v,hrs=+pressed('t_hrs').dataset.v;
+ const txb=taxableFrom(sal,oth,nps),tax=taxOn(txb),inc=sal+oth,sh=inc?tax/inc:0,govH=hrs*sh,take=(inc-tax)/12;
+ $('t_echo').textContent=`= ${inr(sal)} a year`;{const top=topShare(sal/1e5),fmt=x=>x>=10?Math.round(x):x>=1?x.toFixed(1):x.toFixed(2);$('t_rank').innerHTML=sal<=0?'':top<=50?`👑 You're in the top ${fmt(top)}% of India's income-tax filers <small>(approx.)</small>`:`You earn more than about ${Math.round(100-top)}% of India's income-tax filers <small>(approx.)</small>`}
+ {const n=new Date(),ld=new Date(n.getFullYear(),n.getMonth()+1,0);while(ld.getDay()===0||(ld.getDay()===6&&week===5))ld.setDate(ld.getDate()-1);
+ const ds=ld.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'}).replace(/ /g,'-'),dn=ld.toLocaleDateString('en-IN',{weekday:'long'});
+ const gross=sal/12,tds=tax/12;
+ $('s1').innerHTML=`<div class="bar"><span>${dn}, ${ld.getDate()} ${ld.toLocaleDateString('en-IN',{month:'short'})} · 6:02 pm</span></div>
+  <div class="note n1"><div class="ic">₹</div><div><b>Your Bank <small>· now</small></b><p>Salary of <span class="${tax?'strike':'ok'}">Rs ${Math.round(gross).toLocaleString('en-IN')}</span> is on its way…</p></div></div>
+  ${tax?`<div class="note n2"><div class="ic tx">✂</div><div><b>Income Tax · TDS <small>· now</small></b><p>Rs <span class="cutamt">${Math.round(tds).toLocaleString('en-IN')}</span> deducted before it reached you.</p></div></div>`:''}
+  <div class="note n3"><div class="ic okc">✓</div><div><b>Your Bank <small>· now</small></b><p>Rs <em>${Math.round(take).toLocaleString('en-IN')}.00</em> credited to A/c XX4821 on ${ds}. Info: SALARY.</p></div></div>
+  <button type="button" class="replay2" onclick="replayPay()">↻ Replay</button>`;$('s1').classList.remove('play');clearTimeout(payT);payT=setTimeout(replayPay,350)}
+ const N=sh?Math.round(1/sh):0;
+ $('s2').innerHTML=tax?`<b>${short(tax)}</b> goes to tax: about <b>₹1 of every ₹${N}</b> you earn.`:`<b>Zero tax.</b> Your taxable income of ${short(txb)} is within the ₹12 lakh rebate limit. Every rupee is yours.`;
+ {if(!tax){$('r_year').textContent='nothing at all';$('r_yeari').textContent='🎉';$('r_yearc').innerHTML='';$('real').classList.remove('hasimg');$('r_yearp').textContent='Your taxable income is within the ₹12 lakh rebate limit.';$('r_mon').textContent='nothing';$('r_monp').textContent='No TDS on your salary.'}
+ else{const fy=bestFit(tax,YEAR_ITEMS);$('r_year').textContent=say(fy);$('r_yeari').innerHTML=fy.it.img?`<img src="${SRC(fy.it.img.slice(5,-4))}" alt="">`:fy.it.e;$('r_yearc').innerHTML=fy.it.img?`Photo: ${fy.it.cr} · <a href="${fy.it.pg}" target="_blank" rel="noopener">source</a>`:'';$('real').classList.toggle('hasimg',!!fy.it.img);$('r_yearp').textContent=`${short(tax)} a year · ${fy.it.n}: ${inr(fy.it.p)}${fy.it.ok?'':' (estimate)'}`;
+  const fm=bestFit(tax/12,MONTH_ITEMS);$('r_mon').textContent=say(fm);$('r_monp').textContent=`${inr(tax/12)} a month (TDS) · ${inr(fm.it.p)} each${fm.it.ok?'':' (estimate)'}`;window.__yearPick=fy.it.n}}
+ $('t_rate').textContent=(sh*100).toFixed(1)+'%';
+ $('t_top').textContent=txb<=1200000?'0% (rebate)':txb<RELIEF_END?'relief zone':Math.round(SLABS.find(([hi])=>txb<=hi)[1]*100)+'%';
+ // day
+ $('v_clock').innerHTML=clockSVG(sh,hrs);$('v_clock').setAttribute('aria-label',`Clock: ${hmTxt(govH)} of a ${hrs}-hour day for the government`);
+ $('v_clockp').innerHTML=tax?`You work for the government <b>${dayPhrase(9+govH)}</b>.`:'No government slice today.';
+ $('v_clockf').textContent=tax?`9:00 am to ${ampm(9+govH)} · ${hmTxt(govH)} of every ${hrs}-hour day`:'';
+ // week
+ const perWeek=sh*week,days=week===6?['M','T','W','T','F','S','S']:['M','T','W','T','F','S','S'];let left=perWeek,cal='';
+ for(let i=0;i<7;i++){const work=i<week;let cls=work?'':'off',st='';if(work&&left>0){const f=Math.min(1,left);if(f>=.999)cls='g';else st=` style="background:linear-gradient(90deg,#ff9933 ${f*100}%,#cfe8cc ${f*100}%)"`;left-=1}cal+=`<span class="${cls}"${st}>${days[i]}</span>`}
+ $('v_cal').innerHTML=cal;$('v_calp').innerHTML=tax?`The government gets <b>${weekPhrase(perWeek)}</b>.`:'No government days.';
+ $('v_calf').textContent=tax?`${perWeek.toFixed(1)} of your ${week} working days each week`:'';
+ // year
+ let gm=sh*12,yr='';['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach(n=>{const f=Math.max(0,Math.min(1,gm));gm-=1;yr+=`<span class="${f>=.999?'full':''}"><b style="width:${f*100}%"></b><em>${n}</em></span>`});$('v_yr').innerHTML=yr;
+ const fd=new Date(new Date().getFullYear(),0,1);fd.setDate(fd.getDate()+Math.round(sh*365));
+ $('v_yrp').innerHTML=tax?`<b>${yearPhrase(sh*12)}</b>`:'Nothing.';
+ $('v_yrf').textContent=tax?`${(sh*12).toFixed(1)} months · your Tax Freedom Day is ${fd.toLocaleDateString('en-IN',{day:'numeric',month:'long'})}`:'';
+ // what the tax could have been
+ const fv=tax*Math.pow(1.12,20);
+ $('s3').innerHTML=tax?`Your ${short(tax)} of tax every year could instead have been…`:'Nothing to convert: you pay no tax.';
+ let tiles=[];if(tax){const used=[window.__yearPick],cats=new Set([YEAR_ITEMS.find(i=>i.n===window.__yearPick)?.c]);
+  for(const c of ['beauty','bag','gadget','trip','bike','watch','car']){if(tiles.length>=3)break;if(cats.has(c))continue;const pool=YEAR_ITEMS.filter(i=>i.c===c);const f=bestFit(tax,pool);if(f&&f.used!==undefined){tiles.push([f.it.img?`<img src="${SRC(f.it.img.slice(5,-4))}" alt="">`:f.it.e,say(f),inr(f.it.p)+' each'+(f.it.ok?'':' (estimate)')+(f.it.img?`<br><span class="pc2">Photo: ${f.it.cr}</span>`:'')]);cats.add(c)}}
+  tiles.push(['📈',`${short(fv)} in 20 years, if one year's tax were invested`,'at an assumed 12% a year'])}
+ $('t_eq').innerHTML=tiles.map(([i,t,s])=>`<div><i>${i}</i><b>${t}</b><small>${s}</small></div>`).join('');
+ // legal ways to keep more
+ const npsAdd=Math.max(0,.14*basic*sal-nps),npsSave=tax-taxOn(taxableFrom(sal,oth,nps+npsAdd));
+ let carSave=0;try{const c=CARS[1],o={P:c.price*1e5,S:sal,yrs:4,res:10,rate:8.75,down:20,mnt:12000,perq:DATA.perq.small*12,R:null};o.ins=insurance(o.P,c.cc,4);o.fuelM=1000/c.mpg*DATA.petrol;carSave=car(o).lease.saveYr}catch(e){}
+ const D=bisect(d=>oldTax(sal+oth-50000-d)-tax,0,inc);
+ const zeroSal=1200000+75000+nps-oth, carLink=`<span class="soon">Car loan vs lease calculator: coming soon</span>`;
+ const I={
+  nps:{i:'🏦',t:'Employer NPS',d:`Ask HR to move up to 14% of your basic pay (about ${short(npsAdd)} a year) into NPS. It's taken out before tax; the money is locked for retirement.`,v:npsSave},
+  car:{i:'🚗',t:'Company car lease',d:`If your employer offers it, pay for a car from pre-tax salary (saving shown for a ₹9.5 L sedan). ${carLink}`,v:carSave},
+  harvest:{i:'📈',t:'Tax harvesting on equity',d:'If you hold equity mutual funds or shares, book up to ₹1.25 L of long-term gains each year: they are tax-free up to that limit.',v:Math.min(tax,125000*.125)},
+  old:{i:'⚖️',t:'Check the old regime',d:D!==null?`It only wins if your deductions (HRA, 80C, home-loan interest and others) add up to more than <b>${short(D)}</b> a year.`:'At this salary the old regime is unlikely to beat the new one.',v:null}};
+ let msg,ideas,fine='80C, HRA and home-loan interest don\'t reduce tax in the new regime; they only matter in the old one.';
+ if(!tax){msg=`<b>You pay no income tax.</b> Your job is to stay that way.`;
+  ideas=[{i:'🧾',t:'Watch your other income',d:`Your salary can rise by about <b>${short(Math.max(0,zeroSal-sal))}</b> before tax starts. FD and savings interest count towards that too.`,v:null},
+   {i:'📈',t:'Invest in equity for the long term',d:'Long-term gains on equity are tax-free up to ₹1.25 L a year, so they won\'t push you over the limit as easily as FD interest.',v:null},
+   {i:'🙋',t:'Check your TDS',d:'If your employer is deducting tax anyway, ask HR to update your declaration.',v:null}];fine='Below ₹12 lakh of taxable income, the rebate makes your tax zero.'}
+ else if(txb<RELIEF_END){const need=txb-1200000,basicNeed=need/.14,ok=.14*basic*sal>=need;
+  msg=`<b>Almost every rupee of your last raise went to tax.</b> One HR request can bring it back to zero.`;
+  ideas=[{i:'🏦',t:'Employer NPS can make your tax zero',d:`Move <b>${short(need)}</b> a year into employer NPS and your taxable income drops to ₹12 L. That needs a basic pay of at least <b>${short(basicNeed)}</b>${ok?' (yours looks enough)':' (check your payslip)'}.`,v:tax},I.car,I.old]}
+ else if(txb<=2400000){msg=`<b>Two levers, if your employer offers them.</b>`;ideas=[I.nps,I.car,I.old].sort((a,b)=>(b.v??-1)-(a.v??-1))}
+ else if(txb<=5000000){msg=`<b>Every ₹100 you move before tax saves you about ₹31.</b>`;ideas=[I.car,I.nps,I.harvest,I.old].sort((a,b)=>(b.v??-1)-(a.v??-1))}
+ else if(txb<=10000000){const over=txb-5000000;msg=over<npsAdd+(carSave?carSave*3:0)&&over<1500000?`<b>You're just above ₹50 L taxable.</b> Getting under it avoids the 10% surcharge.`:`<b>You pay a 10% surcharge on top.</b> Every ₹100 moved before tax saves about ₹34.`;
+  ideas=[I.nps,I.car,I.harvest,I.old].sort((a,b)=>(b.v??-1)-(a.v??-1))}
+ else{msg=`<b>Stay in the new regime:</b> its surcharge is capped at 25%, the old one goes higher.`;ideas=[I.nps,I.car,I.harvest,I.old].sort((a,b)=>(b.v??-1)-(a.v??-1))}
+ $('t_saveL').innerHTML=msg;$('t_saveF').textContent=fine;
+ $('t_save').innerHTML=ideas.map((x,k)=>`<div class="it"><i>${x.i}</i><div><b>${k+1}. ${x.t}</b>${x.d}</div><em>${x.v==null?'':x.v>0?'save ~'+short(x.v)+'/yr':''}</em></div>`).join('');
+ // tipping points
+ const zero=1200000+75000+nps-oth,tips=[];
+ if(zero>0){tips.push(`<b>Zero tax up to ${short(zero)}</b> a year.`);tips.push(`<b>Danger zone: ${short(zero)} to about ${short(zero+(RELIEF_END-1200000))}.</b> Here almost every extra rupee goes to tax, so a raise inside this band barely changes take-home pay.`)}else tips.push('With this other income, some tax is due at any salary.');
+ const nx=SLABS.find(([hi])=>txb<hi);if(txb>RELIEF_END&&nx&&nx[0]!==Infinity)tips.push(`<b>Next slab (${Math.round((nx[1]+.05)*100)}%)</b> starts ${short(nx[0]-txb)} higher.`);
+ if(txb>4500000)tips.push('<b>Surcharge</b> starts above taxable ₹50 L.');
+ $('t_tip').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('')}
+
+/* ---------- car ---------- */
+function carIcon(c){return `<svg viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="100" cy="70" rx="92" ry="4" fill="#e9ebef"/><path d="${c.d}" fill="${c.col}"/><path d="${c.w}" fill="#d6e2f0" stroke="#14171c" stroke-width=".6"/>${c.rail?`<path d="M${c.k==='lsuv'?'68 8 L150 8':'78 14 L152 14'}" stroke="#14171c" stroke-width="2.5" stroke-linecap="round"/>`:''}${c.grille?'<rect x="172" y="36" width="6" height="14" rx="1" fill="#888"/>':''}${c.ev?'<path d="M100 48l-5 8h6l-4 8 10-11h-6l4-5z" fill="#ffd56b"/>':''}<path d="M${c.wh[0]+30} 48 L${c.wh[1]-24} 48" stroke="#fff" stroke-width="1" opacity=".5"/>${c.wh.map(x=>`<circle cx="${x}" cy="64" r="11" fill="#14171c"/><circle cx="${x}" cy="64" r="5" fill="#c9ced8"/>`).join('')}</svg>`}
+$('c_type').innerHTML=CARS.map(c=>`<button type="button" data-k="${c.k}" aria-pressed="${c.k==='sedan'}">${carIcon(c)}${c.name}<small>~₹${c.price} L · ${c.cc?(c.cc>1600?'above':'up to')+' 1.6 L':'electric'}</small></button>`).join('');
+let cur=CARS[1];
+$('c_type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('c_type').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=CARS.find(c=>c.k===b.dataset.k);
+ $('c_price').value=cur.price;$('c_pricer').value=cur.price;$('c_mpg').value=cur.mpg;$('c_fuel').value=cur.cc?DATA.petrol:DATA.power;runCar()});
+function emi(P,annual,n){const r=annual/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n}
+function insurance(P,cc,yrs){const tp=cc<=1000?DATA.tp.small:cc<=1500?DATA.tp.mid:DATA.tp.big;let tot=0;for(let y=0;y<yrs;y++)tot+=(tp+P*(1-DATA.idvDep[Math.min(y,4)])*DATA.odRate)*1.18;return tot}
+function autoRent(o){const n=o.yrs*12,i=o.rate/1200,res=o.res/100*o.P,pv=o.P-res*Math.pow(1+i,-n);return (i?pv*i/(1-Math.pow(1+i,-n)):pv/n)+(o.ins+o.mnt*o.yrs)/n}
+function car(o){const n=o.yrs*12,down=o.down/100*o.P,e=emi(o.P-down,o.rate,n),interest=e*n-(o.P-down),fuel=o.fuelM*n,R=o.R!=null?o.R:autoRent(o);
+ const loan={down,e,emiTot:e*n,interest,ins:o.ins,mnt:o.mnt*o.yrs,fuel,tot:down+e*n+o.ins+o.mnt*o.yrs+fuel};
+ const yr=taxOn(taxableFrom(o.S))-taxOn(taxableFrom(Math.max(0,o.S-(R+o.fuelM)*12+o.perq)));
+ const res=o.res/100*o.P,lease={R,rent:R*n,fuel,saveYr:yr,saved:yr*o.yrs,res,tot:R*n+fuel-yr*o.yrs+res};return{loan,lease,n,diff:loan.tot-lease.tot}}
+function bisect(f,lo,hi){let a=f(lo),b=f(hi);if(Math.sign(a)===Math.sign(b))return null;for(let i=0;i<60;i++){const m=(lo+hi)/2,fm=f(m);if(Math.sign(fm)===Math.sign(a)){lo=m;a=fm}else hi=m}return(lo+hi)/2}
+lakhDial('c_price',runCar);lakhDial('c_sal',runCar);chipGroup('c_yrs',runCar);chipGroup('c_down',runCar);
+document.querySelectorAll('#car .more input').forEach(e=>e.addEventListener('input',runCar));$('c_km').addEventListener('input',runCar);
+
+/* result picture: a premium-sedan side view; the tax-saved share is filled in the tricolour from the front */
+const BODY='M30 168 Q28 150 44 144 L120 132 Q150 126 176 106 Q214 76 262 70 L344 68 Q386 70 418 96 L452 122 L548 130 Q604 136 610 160 L610 172 Q610 178 602 178 L566 178 A44 44 0 0 0 478 178 L214 178 A44 44 0 0 0 126 178 L40 178 Q30 178 30 168 Z';
+function carBody(frac){const f=Math.max(0,Math.min(1,frac)),x0=28,x1=612,cut=x1-(x1-x0)*f;
+ let s=`<defs><clipPath id="cb"><path d="${BODY}"/></clipPath><pattern id="rp" width="26" height="26" patternUnits="userSpaceOnUse"><text x="5" y="18" font-size="14" font-weight="800" fill="#fff" opacity=".55">₹</text></pattern></defs>`;
+ s+=`<ellipse cx="320" cy="200" rx="300" ry="8" fill="#ece7df"/><path d="${BODY}" fill="#eef0f3"/>`;
+ s+=`<g clip-path="url(#cb)"><rect x="${cut}" y="60" width="${x1-cut}" height="130" fill="#ff9933"/><rect x="${cut}" y="60" width="${x1-cut}" height="130" fill="url(#rp)"/></g>`;
+ s+=`<path d="${BODY}" fill="none" stroke="#14171c" stroke-width="3" stroke-linejoin="round"/>`;
+ // glasshouse, pillars, shoulder line, doors, handles, mirror, lights
+ s+=`<path d="M186 110 Q218 82 262 77 L300 76 L300 112 Z" fill="#cfdcec" stroke="#14171c" stroke-width="2" opacity=".92"/><path d="M310 76 L344 75 Q380 77 408 100 L420 112 L310 112 Z" fill="#cfdcec" stroke="#14171c" stroke-width="2" opacity=".92"/>`;
+ s+=`<path d="M60 142 Q300 126 600 146" fill="none" stroke="#14171c" stroke-width="1.4" opacity=".45"/><path d="M188 114 L186 176 M305 114 L305 176 M424 114 L430 160" stroke="#14171c" stroke-width="1.6" opacity=".5" fill="none"/>`;
+ s+=`<rect x="262" y="128" width="22" height="5" rx="2.5" fill="#14171c" opacity=".55"/><rect x="380" y="128" width="22" height="5" rx="2.5" fill="#14171c" opacity=".55"/><path d="M424 112 l16 -4 l4 8 l-16 2 z" fill="#14171c" opacity=".7"/>`;
+ s+=`<path d="M584 140 Q600 142 606 152 L584 152 Z" fill="#fff3c4" stroke="#14171c" stroke-width="1.5"/><path d="M34 150 Q36 142 50 141 L52 152 L34 154 Z" fill="#e0453a" stroke="#14171c" stroke-width="1.5"/>`;
+ [[170,178],[522,178]].forEach(([cx,cy])=>s+=`<circle cx="${cx}" cy="${cy}" r="36" fill="#14171c"/><circle cx="${cx}" cy="${cy}" r="22" fill="#9aa1ad"/><circle cx="${cx}" cy="${cy}" r="7" fill="#14171c"/>${[0,72,144,216,288].map(a=>`<line x1="${cx}" y1="${cy}" x2="${(cx+20*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(cy+20*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#14171c" stroke-width="3"/>`).join('')}`);
+ if(f>0){const lx=Math.min(x1-90,Math.max(x0+110,cut+(x1-cut)/2));s+=`<line x1="${cut}" y1="40" x2="${cut}" y2="186" stroke="#000080" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(${lx},26)"><rect x="-92" y="-17" width="184" height="30" rx="15" fill="#000080"/><text x="0" y="4" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">₹ paid by tax you save</text></g>`}
+ return s+`<text x="30" y="226" font-size="12" fill="#5b626e">◀ back</text><text x="610" y="226" text-anchor="end" font-size="12" fill="#5b626e">front ▶</text>`}
+const PARTS=[[0,.18,'boot'],[.18,.40,'rear doors'],[.40,.62,'front doors'],[.62,.82,'engine'],[.82,1.01,'bonnet']];
+
+function runCar(){const o={P:L('c_price'),S:L('c_sal'),yrs:+pressed('c_yrs').dataset.v,res:num('c_res'),rate:num('c_rate'),down:+pressed('c_down').dataset.v,mnt:num('c_mnt')*1000,
+  perq:((cur.cc>1600?DATA.perq.big:DATA.perq.small)+($('c_drv').checked?DATA.perq.driver:0))*12};
+ o.ins=insurance(o.P,cur.cc,o.yrs);
+ const km=num('c_km'),eff=num('c_mpg')||1,price=num('c_fuel');o.fuelM=km/eff*price;
+ $('c_kmv').textContent=km.toLocaleString('en-IN')+' km a month';$('c_fuelm').textContent=`≈ ${inr(o.fuelM)} of ${cur.cc?'petrol':'charging'} a month`;
+ $('c_fuels').textContent=cur.cc?'Petrol: Bengaluru price, October 2026. Update to today\'s rate.':'Electricity rate: estimate.';
+ const g=(km-200)/3800;$('g_arc').setAttribute('stroke-dasharray',`${Math.max(1,g*100)} 100`);const a=Math.PI*(1-g);$('g_needle').setAttribute('x2',(60+40*Math.cos(a)).toFixed(1));$('g_needle').setAttribute('y2',(70-40*Math.sin(a)).toFixed(1));
+ const rq=$('c_rent').value.trim();o.R=rq===''?null:+rq*1000;
+ $('c_rentm').textContent=rq===''?`Estimated: ${inr(autoRent(o))} a month (same finance rate, buy-back, insurance and servicing as the loan). Real quotes are usually higher; enter yours.`:'Your quote; usually includes insurance and servicing.';
+ const r=car(o),Lo=r.loan,S=r.lease,n=r.n,d=r.diff;
+ $('c_lt').innerHTML=`<tr><td>Down payment (${o.down}%)</td><td>${inr(Lo.down)}</td></tr><tr><td>EMI ${inr(Lo.e)} × ${n}</td><td>${inr(Lo.emiTot)}</td></tr><tr><td>of which interest (${o.rate}%)</td><td>${inr(Lo.interest)}</td></tr><tr><td>Insurance, ${o.yrs} years</td><td>${inr(Lo.ins)}</td></tr><tr><td>Servicing</td><td>${inr(Lo.mnt)}</td></tr><tr><td>Fuel</td><td>${inr(Lo.fuel)}</td></tr><tr class="t"><td>Total</td><td>${short(Lo.tot)}</td></tr>`;
+ $('c_st').innerHTML=`<tr><td>Rental ${inr(S.R)} × ${n}</td><td>${inr(S.rent)}</td></tr><tr><td>Fuel</td><td>${inr(S.fuel)}</td></tr><tr><td>Tax saved</td><td style="color:#0f7b46">− ${inr(S.saved)}</td></tr><tr><td>Buy-back</td><td>${inr(S.res)}</td></tr><tr class="t"><td>Total</td><td>${short(S.tot)}</td></tr>`;
+ $('c_L').classList.toggle('win',d<0);$('c_S').classList.toggle('win',d>0);
+ const txb=taxableFrom(o.S),mr=txb<=1200000?0:txb<RELIEF_END?1:SLABS.find(([hi])=>txb<=hi)[1]*1.04;
+ $('c_why').innerHTML=(d>=0?`<b>The lease wins by ${short(d)}</b> over ${o.yrs} years. `:`<b>The loan wins by ${short(-d)}</b> over ${o.yrs} years. `)+
+  (mr>0&&mr<1?`Why: rentals and fuel are paid before tax. Your top tax rate is about ${Math.round(mr*100)}%, so each ₹100 paid that way really costs about ₹${Math.round(100*(1-mr))}. That saves ${inr(S.saveYr)} a year, even after ₹${(o.perq/12).toLocaleString('en-IN')} a month is added to your taxable salary under the 2026 rule.`
+  :mr>=1?'Your income is in the marginal-relief band, where paying before tax saves almost a full rupee per rupee. Check the result carefully.'
+  :'Why: your taxable salary is within the ₹12 L zero-tax limit, so paying before tax saves nothing, and the loan finances less of the car.')+
+  ((S.R+o.fuelM)*12>0.5*o.S?` <br><b style="color:#b42318">⚠️ Check:</b> rental and fuel come to ${Math.round((S.R+o.fuelM)*12/o.S*100)}% of your salary. Employers usually limit how much of your pay can go to a lease, so this car may not be allowed at this salary.`:'');
+ const frac=S.saved/o.P,f=Math.min(1,frac),parts=PARTS.filter(p=>p[1]>1-f+.02).map(p=>p[2]).reverse();
+ $('c_body').innerHTML=carBody(S.saved>0?frac:0);
+ $('c_body').setAttribute('aria-label',`Car side view, ${Math.round(frac*100)}% filled saffron from the front: the share of the car's price paid by tax saved`);
+ $('c_cap').innerHTML=S.saved>0?`Your tax saving (${short(S.saved)}) pays for <em>${Math.round(frac*100)}% of the car</em>.`:'No tax saved, so none of this car is paid by tax savings.';
+ $('c_capp').textContent=S.saved>0?`That's roughly the ${parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]||'bonnet'}.`:'';
+ const Wd=760,H=170,B=22,T=8,pts=[];for(let s=600000;s<=6000000;s+=100000)pts.push([s,car({...o,S:s}).diff]);
+ const yl=Math.max(...pts.map(p=>Math.abs(p[1])),1),xs=s=>60+(s-600000)/5400000*(Wd-70),ys=v=>T+(H-B-T)/2-(v/yl)*((H-B-T)/2);let sv=`<line x1="60" x2="${Wd}" y1="${ys(0)}" y2="${ys(0)}" stroke="#8a93a3"/>`;
+ pts.forEach(([s,v])=>{const bw=(Wd-70)/pts.length*.8;sv+=`<rect x="${xs(s)-bw/2}" y="${Math.min(ys(0),ys(v))}" width="${bw}" height="${Math.abs(ys(v)-ys(0))}" fill="${v>=0?'#0f7b46':'#b42318'}"/>`});
+ [600000,1500000,2400000,3600000,4800000,6000000].forEach(s=>sv+=`<text x="${xs(s)}" y="${H-4}" text-anchor="middle">${short(s)}</text>`);
+ sv+=`<text x="56" y="${ys(yl)+8}" text-anchor="end">${short(yl)}</text><text x="56" y="${ys(-yl)}" text-anchor="end">−${short(yl)}</text>`;
+ if(o.S>=600000&&o.S<=6000000)sv+=`<line x1="${xs(o.S)}" x2="${xs(o.S)}" y1="${T}" y2="${H-B}" stroke="#14171c" stroke-width="2" stroke-dasharray="4 3"/><text x="${xs(o.S)+4}" y="${T+10}" style="fill:#14171c">you</text>`;
+ $('c_sw').innerHTML=sv;
+ const tips=[],bS=bisect(s=>car({...o,S:s}).diff,0,50000000);
+ tips.push(bS!==null?`<b>Salary tipping point: about ${short(bS)}.</b> Above it the lease is cheaper; below it the loan is.`:(d>0?'The lease is cheaper at every salary with these numbers.':'The loan is cheaper at every salary with these numbers.'));
+ const bR=bisect(R=>car({...o,R}).diff,0,o.P);if(bR!==null)tips.push(`<b>Rental tipping point: ${inr(bR)} a month.</b> A lease quote above this makes the loan cheaper (now: ${inr(S.R)}).`);
+ const bK=bisect(k=>car({...o,fuelM:k/eff*price}).diff,0,20000);if(bK!==null)tips.push(`<b>Driving tipping point: ${Math.round(bK).toLocaleString('en-IN')} km a month.</b>`);
+ $('c_tip').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('')}
+
+/* ---------- credit card ---------- */
+function ccSim(B,r,gst,mode,minPct,fixed,spend){let b=B,int=0,m=0;const path=[b];
+ while(b>0.5&&m<600){const i=b*r,g=gst?i*.18:0;int+=i+g;b+=i+g+spend;let pay=mode==='min'?Math.max(200,b*minPct):fixed;pay=Math.min(pay,b);
+  if(mode==='fix'&&fixed<=i+g+spend&&b>B)return{months:Infinity,int,path};b-=pay;m++;path.push(b)}
+ return{months:b>0.5?Infinity:m,int,path}}
+const yrs=m=>m===Infinity?'Never':m<12?m+' months':Math.floor(m/12)+' yr '+(m%12)+' mo';
+function runCC(){$('k_spend').hidden=!$('k_new').checked;const B=amt('k_bal'),r=num('k_rate')/100,mp=(num('k_min')||5)/100,F=amt('k_fix'),g=$('k_gst').checked,spend=$('k_new').checked?amt('k_spend'):0;
+ const a=ccSim(B,r,g,'min',mp,0,spend),b=ccSim(B,r,g,'fix',mp,F,spend);
+ $('k_t1').textContent=yrs(a.months);$('k_i1').textContent=a.months===Infinity?'Keeps growing':short(a.int);$('k_t2').textContent=yrs(b.months);$('k_i2').textContent=b.months===Infinity?'Keeps growing':short(b.int);
+ const re=r*(g?1.18:1);
+ $('k_a').innerHTML=a.months===Infinity?'Paying only the minimum, this balance is <b>never cleared</b>.':`Paying only the minimum, a ${short(B)} balance takes <b>${yrs(a.months)}</b> and costs <b>${short(a.int)}</b> in interest and GST, about ${Math.round(a.int/B*100)}% of what you owed. With GST the card costs about <b>${(re*1200).toFixed(0)}% a year</b>.`;
+ const pay=n=>re?B*re/(1-Math.pow(1+re,-n)):B/n;
+ $('k_tip').innerHTML=[`<b>Interest-only line: ${inr(B*re+spend)} a month.</b> Pay less and the balance never shrinks.`,`<b>Debt-free in 12 months:</b> pay about ${inr(pay(12)+spend)} a month (6 months: ${inr(pay(6)+spend)}; 24 months: ${inr(pay(24)+spend)}).`].map(t=>'<li>'+t+'</li>').join('');
+ const W=760,H=230,Lm=60,Bm=24,T=10,n=Math.min(600,Math.max(a.path.length,b.path.length)),mx=Math.max(B,...a.path.slice(0,n),...b.path.slice(0,n)),x=i=>Lm+(i/(n-1||1))*(W-Lm-8),y=v=>H-Bm-(v/mx)*(H-Bm-T);let s='';
+ for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${Lm}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text x="${Lm-6}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`}
+ const step=n>120?24:n>36?12:6;for(let i=0;i<n;i+=step)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${i<12?i+'m':Math.round(i/12)+'y'}</text>`;
+ const line=(p,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${p.slice(0,n).map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;$('k_ch').innerHTML=s+line(b.path,'#0f7b46')+line(a.path,'#b42318')}
+document.querySelectorAll('#cc input').forEach(e=>e.addEventListener('input',runCC));
+runTax();runCar();runCC();
+
+/* scroll story: the step in the middle of the screen picks the panel */
+(function(){const panels=[...document.querySelectorAll('.stage .m')],steps=[...document.querySelectorAll('.step')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;
+  steps.forEach(s=>s.classList.toggle('on',s===e.target));panels.forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
+  document.getElementById('progi').style.width=((i+1)/steps.length*100)+'%';if(i===0)replayPay()}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>io.observe(s));panels[0].classList.add('on');steps[0].classList.add('on')})();
+</script>
+</body></html>
