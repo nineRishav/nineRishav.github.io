@@ -108,6 +108,23 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 /* coming soon strip */
 .soon2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px}.soon2::-webkit-scrollbar{display:none}
 .soon2 div{flex:1 0 220px;border:1px dashed #e2c9a6;border-radius:12px;padding:9px 12px;font-size:13px;color:var(--mute);background:#fffbf5}.soon2 b{color:var(--ink);display:block;font-size:13.5px}.soon2 em{font-style:normal;font-size:10.5px;font-weight:800;color:#8a3b00;background:#fff1e0;border-radius:999px;padding:0 7px;margin-left:5px}
+/* reveal extras */
+.rt{margin:6px 0 0;font-size:14.5px}
+.rev.ok .verdict{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}.rev.no .verdict{animation:shake .5s}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:none}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.yr{margin:12px 0 2px}.yrbar{position:relative;display:grid;grid-template-columns:repeat(12,1fr);border-radius:10px;overflow:hidden;background:#e8f5ee;height:30px}
+.yrbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c25e00,#ff9933);transition:width 1.2s cubic-bezier(.3,.8,.3,1) .35s}
+.rev.open .yrbar i{width:var(--w)}.yrbar span{position:relative;font-size:10.5px;font-weight:800;color:rgba(20,23,28,.55);display:grid;place-items:center;border-left:1px solid rgba(255,255,255,.6)}
+.yrl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-top:5px;flex-wrap:wrap}
+.vsres{margin:10px 0 0;background:#14171c;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}.vsres b{color:#ffd56b}
+.item{transform:perspective(700px) rotateX(-35deg) translateY(30px)!important;opacity:0;transform-origin:top;transition:transform .8s cubic-bezier(.3,1.4,.5,1) .9s,opacity .4s .9s!important}
+.rev.open .item{transform:none!important;opacity:1}
+.ph2.photo{background:#fff;position:relative;overflow:hidden}.ph2 .kb{position:absolute;inset:0;background-size:cover;background-position:50% 35%;transform:scale(1.15);transition:transform 6s ease-out 1s}.ph2.fit .kb{background-size:contain;background-repeat:no-repeat;background-position:center;inset:8px}
+.rev.open .ph2 .kb{transform:scale(1)}
+.conf{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:5}.conf i{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0;animation:conf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 220px)) rotate(var(--r))}}
+.game{position:relative}
+@media (prefers-reduced-motion:reduce){.yrbar i,.item,.ph2 .kb{transition:none!important}.verdict{animation:none!important}}
 /* friend challenge */
 .fb{display:none;border-radius:20px;background:#14171c;color:#fff;padding:18px;margin-top:22px}.fb.on{display:block}.fb .fk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#ffd56b}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}.vs div{border-radius:16px;padding:14px;text-align:center}.vs .fr{background:#2a2f3a}.vs .you{background:#c25e00;animation:pulse 1.6s ease-in-out infinite}
@@ -122,7 +139,7 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 
 <section class="fb" id="fb" aria-label="Challenge from a friend">
  <div class="fk">🏁 A FRIEND CHALLENGED YOU</div>
- <div class="vs"><div class="fr"><small>YOUR FRIEND</small><b id="frn"></b><span id="fru"></span></div><span class="x">VS</span><div class="you"><small>YOU</small><b>?</b><span>pick your range</span></div></div>
+ <div class="vs"><div class="fr"><small>YOUR FRIEND</small><b id="frn"></b><span id="fru"></span></div><span class="x">VS</span><div class="you"><small>YOU</small><b id="youb">?</b><span id="youu">pick your range</span></div></div>
  <p>How many months a year do you work for the government? Guess, then see who pays more.</p>
  <div class="rg" id="fbr"></div>
 </section>
@@ -142,17 +159,17 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 <div class="soon2"><div><b>🚗 Car loan vs lease<em>Soon</em></b>Picked your car? How you pay for it can save you lakhs in tax.</div><div><b>💳 Credit card trap<em>Soon</em></b>“Minimum due” is the most expensive button in your banking app.</div></div>
 
 <div class="modal" id="modal" role="dialog" aria-label="Share"><div class="mbox"><h3>Challenge your friends</h3><img id="mimg" alt="Your share card"><div class="row3"><a class="sh1" id="mwa" target="_blank" rel="noopener">WhatsApp</a><a class="ghost" id="mdl" download="my-tax-year.png">⬇️ Save image</a><button class="ghost" id="mcp" type="button">🔗 Copy link</button></div><button class="ghost" type="button" id="mclose" style="margin-top:10px">Close</button></div></div>
-<div hidden id="pre"><img data-k="calculators/income-tax/cars/classic350.jpg" src="calculators/income-tax/cars/classic350.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/punch.jpg" src="calculators/income-tax/cars/punch.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/swift.jpg" src="calculators/income-tax/cars/swift.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/thar.jpg" src="calculators/income-tax/cars/thar.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/creta.jpg" src="calculators/income-tax/cars/creta.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/fortuner2.jpg" src="calculators/income-tax/cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/bmw3.jpg" src="calculators/income-tax/cars/bmw3.jpg" loading="lazy" alt=""></div>
+<div hidden id="pre"><img data-k="calculators/income-tax/cars/airpods-pro.jpg" src="calculators/income-tax/cars/airpods-pro.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/mk-tote.jpg" src="calculators/income-tax/cars/mk-tote.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/ps5.jpg" src="calculators/income-tax/cars/ps5.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/macbook-air.jpg" src="calculators/income-tax/cars/macbook-air.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/classic350.jpg" src="calculators/income-tax/cars/classic350.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/punch.jpg" src="calculators/income-tax/cars/punch.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/swift.jpg" src="calculators/income-tax/cars/swift.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/thar.jpg" src="calculators/income-tax/cars/thar.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/creta.jpg" src="calculators/income-tax/cars/creta.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/fortuner2.jpg" src="calculators/income-tax/cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/bmw3.jpg" src="calculators/income-tax/cars/bmw3.jpg" loading="lazy" alt=""></div>
 
 <script>
 const YEAR_ITEMS=[
- {n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
- {n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
+ {img:'calculators/income-tax/cars/airpods-pro.jpg',cr:"Auggie G, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg",fit:'contain',n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
+ {img:'calculators/income-tax/cars/mk-tote.jpg',cr:"SPERA.de, CC BY 2.0",pg:"https://commons.wikimedia.org/wiki/File:Michael_Kors_Camden_Shopper_30S4GMDE3L_Kalbsleder_schwarz_(1)_(16899321872).jpg",fit:'contain',n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
  {n:'Coach Tabby bag',pl:'Coach Tabby bags',p:40000,e:'👜',c:'bag',ok:0},
  {n:'Dyson Airwrap',pl:'Dyson Airwraps',p:49900,e:'💇',c:'beauty',ok:1},
- {n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
+ {img:'calculators/income-tax/cars/ps5.jpg',cr:"Osh33m, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",fit:'contain',n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
  {n:'iPhone 17',pl:'iPhone 17s',p:82900,e:'📱',c:'gadget',ok:1},
- {n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
+ {img:'calculators/income-tax/cars/macbook-air.jpg',cr:"AzureSaturn, CC0",pg:"https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
  {n:'family-of-4 week in Thailand',pl:'family-of-4 weeks in Thailand',p:152000,e:'🏝️',c:'trip',ok:0},
  {img:'calculators/income-tax/cars/classic350.jpg',cr:"Billyinthedarbies, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2022Classic350.jpg",n:'Royal Enfield Classic 350',pl:'Royal Enfield Classic 350s',p:181118,e:'🏍️',c:'bike',ok:1},
  {n:'Louis Vuitton Neverfull',pl:'Louis Vuitton Neverfulls',p:240000,e:'👜',c:'bag',ok:1},
@@ -199,22 +216,36 @@ function pickRange(i){cur=R[i];$('gs').querySelectorAll('button').forEach(x=>x.s
 $('gs').onclick=e=>{const b=e.target.closest('button');if(b)pickRange(+b.dataset.i)};
 $('gg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('gg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('s3').className='on';reveal(+b.dataset.b)};
 /* reveal */
+/* the year's item: best whole-unit fit, preferring one with a real photo when it fits nearly as well */
+function pickYear(t){const c=[];for(const it of YEAR_ITEMS){const k=Math.floor(t/it.p);if(k>=1&&k<=3)c.push({it,k,u:k*it.p/t})}
+ if(!c.length)return {it:[...YEAR_ITEMS].sort((a,b)=>b.p-a.p)[0],k:1};const okc=c.filter(x=>x.it.ok),pool=okc.length?okc:c;
+ const best=pool.reduce((a,b)=>b.u>a.u?b:a),ph=pool.filter(x=>x.it.img&&x.u>=best.u-.15).sort((a,b)=>b.u-a.u)[0];return ph||best}
+function confetti(box){const cols=['#ff9933','#2350f0','#0f7b46','#ffd56b','#c25e00'];let h='';
+ for(let i=0;i<22;i++){const x=(Math.random()*2-1)*160,y=-(60+Math.random()*120),r=Math.random()*540-270;h+=`<i style="--x:${x}px;--y:${y}px;--r:${r}deg;background:${cols[i%5]};animation-delay:${Math.random()*.15}s"></i>`}
+ const c=document.createElement('div');c.className='conf';c.innerHTML=h;box.appendChild(c);setTimeout(()=>c.remove(),1600)}
 function reveal(g){const s=cur.mid*1e5,t=taxOf(s),m=t/s*12,d=Math.round(t/s*365),bk=m===0?0:m<1?1:m<2?2:m<3?3:4,ok=g===bk;
- const txt=m===0?'0 days':m<1?d+' days':(Math.round(m*10)/10)+' months';res={txt,m,d,t};let item;
- if(t>0){const f=fit(t,YEAR_ITEMS)||{it:YEAR_ITEMS[0],k:1},worth=f.k*f.it.p;res.item=f;
-  const pic=f.it.img?`<div class="ph2" style="background-image:url('${SRC(f.it.img)}')"></div>`:`<div class="ph2"><span>${f.it.e}</span></div>`;
+ const txt=m===0?'0 days':m<1?d+' days':(Math.round(m*10)/10)+' months';res={txt,m,d,t,s};let item;
+ const end=new Date(2026,0,Math.max(1,d)).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ if(t>0){const f=pickYear(t),worth=f.k*f.it.p;res.item=f;
+  const pic=f.it.img?`<div class="ph2 photo${f.it.fit?' fit':''}"><div class="kb" style="background-image:url('${SRC(f.it.img)}')"></div></div>`:`<div class="ph2"><span>${f.it.e}</span></div>`;
   item=`<div class="item">${pic}<div class="it"><small>Every year, you hand the government</small><b>${nm(f)}</b><p>worth ${inr(worth)}${f.it.ok?'':'<span class="est">estimate</span>'} · your tax ${inr(t)}</p>${f.it.cr?`<div class="cr">Photo: ${f.it.cr}</div>`:''}</div></div>`}
- else item=`<div class="item"><div class="ph2"><span>🎉</span></div><div class="it"><small>Every year, you hand the government</small><b>nothing at all</b><p>Up to ₹12 L of taxable income (₹12.75 L salary) pays no income tax.</p></div></div>`;
- $('revin').innerHTML=`<span class="verdict ${ok?'ok':'no'}">${ok?'✅ Spot on! Well guessed.':'❌ Not quite. Here’s the real number:'}</span><div class="big2"><span id="cnt">0</span><small>${m>=1?'months':'days'}</small></div><p style="margin:6px 0 0;font-size:14.5px">For ${cur.l} a year: ${daysAt(cur.lo)}–${daysAt(cur.hi)} days of every year go to income tax.</p>${item}<div class="row3"><button class="sh1" type="button" id="shb">📤 Challenge a friend</button><a class="cta" href="calculators/income-tax/">Try your exact salary &amp; save taxes →</a></div>`;
- const rv=$('rev');rv.classList.remove('open');void rv.offsetWidth;rv.classList.add('open');
+ else item=`<div class="item"><div class="ph2"><span>🎉</span></div><div class="it"><small>Every year, you hand the government</small><b>nothing at all</b><p>A salary up to ₹12.75 L (₹12 L after the standard deduction) pays no income tax.</p></div></div>`;
+ const rangeTxt=m===0?`No income tax in this range. Your whole year is yours.`:`For a salary of ${cur.l.replace('Up to','up to')} a year, ${daysAt(cur.lo)}–${daysAt(cur.hi)} days of every year go to income tax.`;
+ const strip=`<div class="yr"><div class="yrbar"><i style="--w:${(d/365*100).toFixed(1)}%"></i>${MN.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="yrl"><span>${d?`🏛️ 1 Jan → ${end}: for the government`:''}</span><span>💚 ${d?'then':'all year'}: yours</span></div></div>`;
+ const fr=window.FRIEND;let vs='';
+ if(fr){const mine=m>=1?Math.round(m*10)/10*30.4:d,theirs=fr.u==='months'?fr.n*30.4:fr.n,diff=Math.round(Math.abs(theirs-mine));
+  vs=`<div class="vsres">${Math.abs(theirs-mine)<4?'🤝 You and your friend give the government about the same part of the year.':mine<theirs?`🏆 You keep about <b>${diff} more days</b> of your year than your friend.`:`😅 Your friend keeps about <b>${diff} more days</b> of their year than you.`}</div>`;$('youb').textContent=txt.split(' ')[0];$('youu').textContent=txt.split(' ')[1]+' a year'}
+ $('revin').innerHTML=`<span class="verdict ${ok?'ok':'no'}">${ok?'✅ Spot on! Well guessed.':'❌ Not quite. Here’s the real number:'}</span><div class="big2"><span id="cnt">0</span><small>${m>=1?'months':'days'}</small></div><p class="rt">${rangeTxt}</p>${strip}${vs}${item}<div class="row3"><button class="sh1" type="button" id="shb">📤 Challenge a friend</button><a class="cta" href="calculators/income-tax/">Try your exact salary &amp; save taxes →</a></div>`;
+ const rv=$('rev');rv.classList.remove('open','ok','no');void rv.offsetWidth;rv.classList.add('open',ok?'ok':'no');
  const target=m>=1?Math.round(m*10)/10:d,dec=m>=1,el=$('cnt');let st=null;
  requestAnimationFrame(function step(ts){st=st||ts;const k=Math.min(1,(ts-st)/900),v=target*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(1):Math.round(v);if(k<1)requestAnimationFrame(step)});
+ if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti($('g'));
  $('shb').onclick=share}
-/* share card: the government months as rows, each with what that month's tax buys */
+/* share card: the government months as rows, each with what that month's salary buys (all of it goes to tax) */
 function plan(){const T=res.t,m=res.m,full=Math.floor(m),f=m-full,used=[],rows=[],all=[...YEAR_ITEMS,...MONTH_ITEMS];
- for(let i=0;i<full;i++){const r=fit(T/12,all,used);if(r){used.push(r.it.n);rows.push({mo:MN[i],sub:'',r})}}
+ for(let i=0;i<full;i++){const r=fit(res.s/12,all,used);if(r){used.push(r.it.n);rows.push({mo:MN[i],sub:'',r})}}
  const ed=new Date(2026,0,res.d||1);
- if(res.d&&ed.getMonth()===full){const amt=T/12*f,r=fit(amt,all,used)||{it:{e:'🧾',n:inr(amt)+' in tax',p:amt,ok:1},k:1,plain:1};rows.push({mo:MN[full],sub:'1–'+ed.getDate(),r})}
+ if(res.d&&ed.getMonth()===full){const amt=res.s/12*f,r=fit(amt,all,used)||{it:{e:'🧾',n:inr(amt)+' in tax',p:amt,ok:1},k:1,plain:1};rows.push({mo:MN[full],sub:'1–'+ed.getDate(),r})}
  return {rows,end:ed.toLocaleDateString('en-IN',{day:'numeric',month:'long'}),restFrom:res.d?MN[Math.min(11,ed.getMonth()+1)]:'JAN'}}
 function card(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),P=plan();
  const g=x.createLinearGradient(0,0,700,1350);g.addColorStop(0,'#2350f0');g.addColorStop(1,'#1a3cc0');x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -234,7 +265,7 @@ function card(){const c=document.createElement('canvas');c.width=1080;c.height=1
  x.textAlign='right';x.font='800 36px system-ui';x.fillText('mine 💚',985,y+60);x.textAlign='left';
  x.fillStyle='#ffd56b';x.beginPath();x.roundRect(60,1110,960,180,32);x.fill();x.fillStyle='#14171c';x.font='800 42px system-ui';x.fillText('Your turn. Which month do you start',95,1180);x.fillText('earning for yourself? →',95,1232);
  x.font='600 28px system-ui';x.fillStyle='rgba(20,23,28,.7)';x.fillText(SITE.replace('https://','')+'/notes · income tax game',95,1272);return c}
-async function share(){const c=card(),link=PAGE+'?vs='+encodeURIComponent(res.txt.replace(' ','-'))+'#g';
+async function share(){const c=card(),link=PAGE+'?vs='+encodeURIComponent(res.txt.replace(' ','-'))+'#fb';
  const text=res.d?`I work 1 Jan to ${plan().end} for the government 😅 Which month do you start earning for yourself? Guess in 10 seconds:`:`I keep my whole year, 0 days for the government 🎉 How about you? Guess in 10 seconds:`;
  try{const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'my-tax-year.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+link});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -243,7 +274,7 @@ async function share(){const c=card(),link=PAGE+'?vs='+encodeURIComponent(res.tx
 $('mclose').onclick=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
 /* friend challenge: only the friend's result travels in the link */
 {const v=new URLSearchParams(location.search).get('vs')||'',mm=v.match(/^(\d{1,3}(?:\.\d)?)-(days|months)$/);
- if(mm){$('frn').textContent=mm[1];$('fru').textContent=mm[2]+' a year';$('fbr').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}">${r.l}</button>`).join('');
+ if(mm){window.FRIEND={n:+mm[1],u:mm[2]};$('frn').textContent=mm[1];$('fru').textContent=mm[2]+' a year';$('fbr').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}">${r.l}</button>`).join('');
   $('fbr').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickRange(+b.dataset.i);$('g').scrollIntoView({behavior:'smooth'})};$('fb').classList.add('on')}}
 </script>
 <div class="lbl"><h2>📚 Read</h2><small id="count"></small></div><div class="chips"><button type="button" data-f="all" data-v="" aria-pressed="true">All</button><button type="button" data-f="src" data-v="site" aria-pressed="false">On this site</button><button type="button" data-f="src" data-v="li" aria-pressed="false">LinkedIn</button><button type="button" data-f="src" data-v="md" aria-pressed="false">Medium</button><span class="sep"></span><button type="button" data-f="topic" data-v="Finance" aria-pressed="false" style="--c:#b45309"><i></i>Finance</button><button type="button" data-f="topic" data-v="UX design" aria-pressed="false" style="--c:#2350f0"><i></i>UX design</button></div><div class="cg2"><a class="k" href="psychology-of-money/" style="--c:#b45309" data-src="site" data-topic="Finance"><div class="vis"><div class="book3d">The Psychology of Money</div></div><div class="bd"><h3>The Psychology of Money</h3><p>Wealth is not about IQ or luck. It&#x27;s about humility, patience, and adapting to life&#x27;s surprises.</p><div class="m"><span class="src site">On this site</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>📚 5 min</span></div></div></a><a class="k ext" href="https://lnkd.in/p/gB2UTXSU" target="_blank" rel="noopener" style="--c:#b45309" data-src="li" data-topic="Finance"><div class="vis"><div class="tile"><svg class="ic fin" viewBox="0 0 120 100" aria-hidden="true"><g fill="#ffd56b" stroke="#7a3d00" stroke-width="2"><ellipse class="coin c3" cx="38" cy="70" rx="18" ry="6"/><ellipse class="coin c2" cx="38" cy="60" rx="18" ry="6"/><ellipse class="coin" cx="38" cy="50" rx="18" ry="6"/></g><path class="arrow" d="M64 78 L80 62 L90 68 L108 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="bd"><h3>Snakes and ladders of financial freedom</h3><p>A board-game map of personal finance: money traps are the snakes, good habits are the ladders.</p><div class="m"><span class="src li">LinkedIn</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>2025</span></div></div></a><a class="k ext" href="https://lnkd.in/p/gbbuqmpv" target="_blank" rel="noopener" style="--c:#b45309" data-src="li" data-topic="Finance"><div class="vis"><div class="tile"><svg class="ic fin" viewBox="0 0 120 100" aria-hidden="true"><g fill="#ffd56b" stroke="#7a3d00" stroke-width="2"><ellipse class="coin c3" cx="38" cy="70" rx="18" ry="6"/><ellipse class="coin c2" cx="38" cy="60" rx="18" ry="6"/><ellipse class="coin" cx="38" cy="50" rx="18" ry="6"/></g><path class="arrow" d="M64 78 L80 62 L90 68 L108 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="bd"><h3>Credit card mastery: towards financial freedom</h3><p>How card debt compounds quietly, what India&#x27;s credit card data shows, and how to pay it down.</p><div class="m"><span class="src li">LinkedIn</span><span class="topic" style="--c:#b45309"><i></i>Finance</span><span>2025</span></div></div></a><a class="k ext" href="https://uxplanet.org/zomato-app-ux-redesign-64237467b121" target="_blank" rel="noopener" style="--c:#2350f0" data-src="md" data-topic="UX design"><div class="vis"><div class="tile"><svg class="ic ux" viewBox="0 0 120 100" aria-hidden="true"><rect x="18" y="18" width="84" height="62" rx="8" fill="none" stroke="#fff" stroke-width="4"/><rect x="28" y="30" width="40" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="58" y="56" width="32" height="13" rx="6" fill="#ffd56b"/><circle class="ripple" cx="74" cy="62" r="9" fill="none" stroke="#fff" stroke-width="2"/><g class="cur"><path transform="translate(72 60)" d="M0 0 L0 18 L5 13 L9 21 L12 19 L8 12 L15 12Z" fill="#fff" stroke="#14171c" stroke-width="1.5"/></g></svg></div></div><div class="bd"><h3>Zomato app UX redesign</h3><p>A teardown of the Zomato app built from Play Store reviews, tweets and user feedback, with paper mockups.</p><div class="m"><span class="src md">Medium</span><span class="topic" style="--c:#2350f0"><i></i>UX design</span><span>2019</span></div></div></a><a class="k ext" href="https://uxplanet.org/microsoft-user-experience-with-windows-10-9f54815b38ff" target="_blank" rel="noopener" style="--c:#2350f0" data-src="md" data-topic="UX design"><div class="vis"><div class="tile"><svg class="ic ux" viewBox="0 0 120 100" aria-hidden="true"><rect x="18" y="18" width="84" height="62" rx="8" fill="none" stroke="#fff" stroke-width="4"/><rect x="28" y="30" width="40" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="58" y="56" width="32" height="13" rx="6" fill="#ffd56b"/><circle class="ripple" cx="74" cy="62" r="9" fill="none" stroke="#fff" stroke-width="2"/><g class="cur"><path transform="translate(72 60)" d="M0 0 L0 18 L5 13 L9 21 L12 19 L8 12 L15 12Z" fill="#fff" stroke="#14171c" stroke-width="1.5"/></g></svg></div></div><div class="bd"><h3>Why the user experience of Windows 10 is getting bad</h3><p>How Windows 10 could give a more consistent experience across Universal Windows Platform apps.</p><div class="m"><span class="src md">Medium</span><span class="topic" style="--c:#2350f0"><i></i>UX design</span><span>2019</span></div></div></a></div></main><script>
