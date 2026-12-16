@@ -71,7 +71,7 @@ nav a:hover{opacity:1;text-decoration:underline}
 @media(max-width:560px){nav .hide{display:none}}
 </style>
 <nav>
- <div class="rprog" aria-hidden="true"><i></i><b></b></div><div class="wrap"><b>Rishav Kumar</b><a href="#path">The road</a><a href="#pubs">Publications</a><a href="notes/">Writing<span class="nb">NEW</span></a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" data-goatcounter-click="resume-menu" data-goatcounter-title="Resume PDF (menu)" target="_blank" rel="noopener">Resume</a></div></nav>
+ <div class="rprog" aria-hidden="true"><i></i><b></b></div><div class="wrap"><b><span class="nm">Rishav Kumar</span><span class="rkb" aria-hidden="true">RK</span></b><a href="#path">The road</a><a href="#pubs">Publications</a><a href="notes/">Writing<span class="nb">NEW</span></a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" data-goatcounter-click="resume-menu" data-goatcounter-title="Resume PDF (menu)" target="_blank" rel="noopener">Resume</a></div></nav>
 
 <style>
 .hero{background:var(--hero);color:#fff;padding:40px 0 56px}
@@ -436,7 +436,7 @@ nav a.cv:hover{text-decoration:none;background:var(--pin);color:#fff}
 .wmeta{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-top:6px}
 @media(max-width:860px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}.pats,.wgrid{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:12px}nav a{font-size:13px}}
-@media(max-width:480px){nav a[href="#path"],nav a[href="#writing"],nav a[href="#pubs"]{display:none}nav b{white-space:nowrap;font-size:16px}nav .wrap{gap:10px}nav a.cv{padding:5px 11px}}
+.rkb{display:none}@media(max-width:480px){nav .nm{display:none}nav .rkb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--hero);font:800 13px "Plus Jakarta Sans",system-ui,sans-serif}nav .wrap>*{flex:0 0 auto}nav .wrap>a{padding:12px 0}nav a[href="#writing"],nav a[href="#path"]{display:none}nav b{white-space:nowrap;font-size:16px}nav .wrap{gap:10px}nav a.cv{padding:5px 11px}}
 </style>
 <footer id="contact">
  <div class="wrap">

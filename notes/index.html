@@ -10,7 +10,7 @@
 .skip{position:absolute;left:12px;top:-60px;background:#fff;color:#14171c;padding:10px 16px;border-radius:10px;font-weight:700}.skip:focus{top:10px}
 nav{background:var(--hero);color:#fff}nav .w{max-width:1000px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:22px}
 nav b a{font-size:18px}nav a.rk{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--hero);font-weight:800;font-size:13.5px;letter-spacing:.02em}nav a.rk:hover{background:#ffd56b;color:#14171c}nav b{margin-right:auto}nav a{color:#fff;text-decoration:none;font-weight:500}nav a[aria-current]{border-bottom:2px solid #ffd56b}
-nav a{white-space:nowrap}@media(max-width:600px){nav .w{gap:16px;padding:12px 16px}nav b a{font-size:16px}nav a{font-size:14.5px}nav a[href$="#path"],nav a[href$="#pubs"]{display:none}}
+nav a{white-space:nowrap;padding:8px 0}nav b a{padding:0}@media(max-width:600px){nav .w{gap:13px;padding:6px 14px;overflow-x:auto;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}nav b a{font-size:16px}nav a{font-size:14px;padding:12px 0}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffd56b;outline-offset:2px}
 footer{background:var(--hero);color:#e4e9ff;font-size:13px;margin-top:40px}footer .w{max-width:1000px;margin:0 auto;padding:18px 22px;display:flex;gap:18px;flex-wrap:wrap}footer a{color:#fff}
 .type{font-weight:700;border-radius:6px;padding:2px 9px;background:#f1f2f4;color:var(--ink);font-size:13px}
@@ -49,7 +49,7 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 .post .cover{width:84px;padding:8px 6px 8px 12px}.post .cover b{font-size:11px}.post .cover small,.post .cover span{display:none}
 .empty{margin:40px 0;padding:34px;border:2px dashed var(--hero);border-radius:16px;background:#f6f8ff;text-align:center}.empty h2{margin:0 0 6px;font-size:24px}.empty p{margin:0 auto;color:var(--mute);max-width:520px}.empty a{color:var(--hero);font-weight:700}
 @media(max-width:820px){.soon .sg{grid-template-columns:1fr}.post{grid-template-columns:minmax(0,1fr) 64px}.date{display:none}.post .cover{width:64px}}
-@media(max-width:700px){header .w{padding:24px 16px 34px}header h1{font-size:32px}header p{font-size:15px;max-width:230px}header svg{width:78%;opacity:.9}main{padding:0 16px 16px}}
+@media(max-width:700px){header .w{padding:24px 16px 34px}header h1{font-size:32px}header p{font-size:15px;max-width:200px}header svg{width:58%;opacity:.75}main{padding:0 16px 16px}}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:0 0 auto;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.chips .sep{flex:0 0 1px;background:var(--line);margin:4px 2px}.chips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .cg2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}@media(min-width:821px){.cg2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
@@ -112,9 +112,12 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 .rt{margin:6px 0 0;font-size:14.5px}
 .rev.ok .verdict{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}.rev.no .verdict{animation:shake .5s}
 @keyframes pop{0%{transform:scale(.4)}100%{transform:none}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.yr{margin:12px 0 2px}.yrbar{position:relative;display:grid;grid-template-columns:repeat(12,1fr);border-radius:10px;overflow:hidden;background:#e8f5ee;height:30px}
-.yrbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c25e00,#ff9933);transition:width 1.2s cubic-bezier(.3,.8,.3,1) .35s}
-.rev.open .yrbar i{width:var(--w)}.yrbar span{position:relative;font-size:10.5px;font-weight:800;color:rgba(20,23,28,.55);display:grid;place-items:center;border-left:1px solid rgba(255,255,255,.6)}
+.yr{margin:12px 0 2px}.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mt{position:relative;overflow:hidden;border-radius:10px;background:#e9f6ef;padding:7px 6px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .35s var(--dl),transform .35s var(--dl)}
+.rev.open .mt{opacity:1;transform:none}.mt b{display:block;font-size:13px;position:relative}.mt small{display:block;font-size:10px;font-weight:700;color:#0f6b3c;position:relative;white-space:nowrap}
+.mt.gov{background:linear-gradient(135deg,#c25e00,#ff9933)}.mt.gov b,.mt.gov small{color:#fff}.mt.part{background:linear-gradient(90deg,#ff9933 var(--p),#e9f6ef var(--p))}.mt.part small{color:#14171c}
+@media(min-width:701px){.cal{grid-template-columns:repeat(12,1fr)}}
+.item .ph2:not(.photo){aspect-ratio:auto;height:120px;font-size:56px;background:linear-gradient(135deg,#fff7ec,#ffe7cc)}@media(min-width:701px){.item .ph2:not(.photo){height:auto;min-height:150px}}
 .yrl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-top:5px;flex-wrap:wrap}
 .vsres{margin:10px 0 0;background:#14171c;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}.vsres b{color:#ffd56b}
 .item{transform:perspective(700px) rotateX(-35deg) translateY(30px)!important;opacity:0;transform-origin:top;transition:transform .8s cubic-bezier(.3,1.4,.5,1) .9s,opacity .4s .9s!important}
@@ -124,7 +127,7 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 .conf{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:5}.conf i{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0;animation:conf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 220px)) rotate(var(--r))}}
 .game{position:relative}
-@media (prefers-reduced-motion:reduce){.yrbar i,.item,.ph2 .kb{transition:none!important}.verdict{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mt,.item,.ph2 .kb{transition:none!important}.verdict{animation:none!important}}
 /* friend challenge */
 .fb{display:none;border-radius:20px;background:#14171c;color:#fff;padding:18px;margin-top:22px}.fb.on{display:block}.fb .fk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#ffd56b}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}.vs div{border-radius:16px;padding:14px;text-align:center}.vs .fr{background:#2a2f3a}.vs .you{background:#c25e00;animation:pulse 1.6s ease-in-out infinite}
@@ -132,7 +135,7 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 @keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(255,153,51,.25)}}
 .fb p{margin:0 0 10px;font-size:14px;color:#c8ccd4}.fb .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.fb .rg button{font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid #4a505c;background:transparent;color:#fff;border-radius:12px;padding:10px 4px;cursor:pointer}
 /* share fallback */
-.modal{position:fixed;inset:0;background:rgba(20,23,28,.6);display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
+dialog.modal{border:0;padding:0;background:transparent;max-width:min(360px,calc(100vw - 32px));width:100%}dialog.modal::backdrop{background:rgba(20,23,28,.6)}.mlink{width:100%;margin-top:10px;font:13px ui-monospace,Menlo,monospace;padding:8px;border:1px solid #cfd4dc;border-radius:10px;color:#3a3f4a}.mnote{font-size:12px;color:#5b626e;margin:6px 0 0;min-height:1em}
 .mbox{background:#fff;border-radius:20px;padding:16px;max-width:360px;width:100%;text-align:center}.mbox img{width:100%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.mbox h3{margin:0 0 10px;font-size:17px}.mbox .row3{justify-content:center}
 @media (prefers-reduced-motion:reduce){.rev,.item,.vs .you,.item .ph2 span{transition:none;animation:none}}
 </style>
@@ -158,18 +161,18 @@ main{max-width:1000px;margin:0 auto;padding:0 22px 20px}
 </section>
 <div class="soon2"><div><b>🚗 Car loan vs lease<em>Soon</em></b>Picked your car? How you pay for it can save you lakhs in tax.</div><div><b>💳 Credit card trap<em>Soon</em></b>“Minimum due” is the most expensive button in your banking app.</div></div>
 
-<div class="modal" id="modal" role="dialog" aria-label="Share"><div class="mbox"><h3>Challenge your friends</h3><img id="mimg" alt="Your share card"><div class="row3"><a class="sh1" id="mwa" target="_blank" rel="noopener">WhatsApp</a><a class="ghost" id="mdl" download="my-tax-year.png">⬇️ Save image</a><button class="ghost" id="mcp" type="button">🔗 Copy link</button></div><button class="ghost" type="button" id="mclose" style="margin-top:10px">Close</button></div></div>
-<div hidden id="pre"><img data-k="calculators/income-tax/cars/airpods-pro.jpg" src="calculators/income-tax/cars/airpods-pro.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/mk-tote.jpg" src="calculators/income-tax/cars/mk-tote.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/ps5.jpg" src="calculators/income-tax/cars/ps5.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/macbook-air.jpg" src="calculators/income-tax/cars/macbook-air.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/classic350.jpg" src="calculators/income-tax/cars/classic350.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/punch.jpg" src="calculators/income-tax/cars/punch.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/swift.jpg" src="calculators/income-tax/cars/swift.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/thar.jpg" src="calculators/income-tax/cars/thar.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/creta.jpg" src="calculators/income-tax/cars/creta.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/fortuner2.jpg" src="calculators/income-tax/cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/bmw3.jpg" src="calculators/income-tax/cars/bmw3.jpg" loading="lazy" alt=""></div>
+<dialog class="modal" id="modal" aria-label="Challenge your friends"><div class="mbox"><h3>Challenge your friends</h3><img id="mimg" alt="Your share card"><div class="row3"><a class="sh1" id="mwa" target="_blank" rel="noopener">WhatsApp</a><a class="ghost" id="mdl" download="my-tax-year.png">⬇️ Save image</a><button class="ghost" id="mcp" type="button">🔗 Copy link</button></div><input class="mlink" id="mlink" readonly aria-label="Challenge link"><p class="mnote" id="mnote" role="status"></p><button class="ghost" type="button" id="mclose" style="margin-top:6px">Close</button></div></dialog>
+<div hidden id="pre"><img data-k="calculators/income-tax/cars/classic350.jpg" src="calculators/income-tax/cars/classic350.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/punch.jpg" src="calculators/income-tax/cars/punch.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/swift.jpg" src="calculators/income-tax/cars/swift.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/thar.jpg" src="calculators/income-tax/cars/thar.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/creta.jpg" src="calculators/income-tax/cars/creta.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/fortuner2.jpg" src="calculators/income-tax/cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="calculators/income-tax/cars/bmw3.jpg" src="calculators/income-tax/cars/bmw3.jpg" loading="lazy" alt=""></div>
 
 <script>
 const YEAR_ITEMS=[
- {img:'calculators/income-tax/cars/airpods-pro.jpg',cr:"Auggie G, CC BY 3.0",pg:"https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg",fit:'contain',n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
- {img:'calculators/income-tax/cars/mk-tote.jpg',cr:"SPERA.de, CC BY 2.0",pg:"https://commons.wikimedia.org/wiki/File:Michael_Kors_Camden_Shopper_30S4GMDE3L_Kalbsleder_schwarz_(1)_(16899321872).jpg",fit:'contain',n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
+ {n:'pair of AirPods Pro 3',pl:'pairs of AirPods Pro 3',p:25900,e:'🎧',c:'gadget',ok:1},
+ {n:'Michael Kors tote',pl:'Michael Kors totes',p:35000,e:'👜',c:'bag',ok:0},
  {n:'Coach Tabby bag',pl:'Coach Tabby bags',p:40000,e:'👜',c:'bag',ok:0},
- {n:'Dyson Airwrap',pl:'Dyson Airwraps',p:49900,e:'💇',c:'beauty',ok:1},
- {img:'calculators/income-tax/cars/ps5.jpg',cr:"Osh33m, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg",fit:'contain',n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
+ {n:'Dyson Airwrap',pl:'Dyson Airwraps',p:57900,e:'💇',c:'beauty',ok:1},
+ {n:'PlayStation 5',pl:'PlayStation 5s',p:69990,e:'🎮',c:'gadget',ok:1},
  {n:'iPhone 17',pl:'iPhone 17s',p:82900,e:'📱',c:'gadget',ok:1},
- {img:'calculators/income-tax/cars/macbook-air.jpg',cr:"AzureSaturn, CC0",pg:"https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
+ {n:'MacBook Air',pl:'MacBook Airs',p:99900,e:'💻',c:'gadget',ok:1},
  {n:'family-of-4 week in Thailand',pl:'family-of-4 weeks in Thailand',p:152000,e:'🏝️',c:'trip',ok:0},
  {img:'calculators/income-tax/cars/classic350.jpg',cr:"Billyinthedarbies, CC BY-SA 4.0",pg:"https://commons.wikimedia.org/wiki/File:2022Classic350.jpg",n:'Royal Enfield Classic 350',pl:'Royal Enfield Classic 350s',p:181118,e:'🏍️',c:'bike',ok:1},
  {n:'Louis Vuitton Neverfull',pl:'Louis Vuitton Neverfulls',p:240000,e:'👜',c:'bag',ok:1},
@@ -231,7 +234,9 @@ function reveal(g){const s=cur.mid*1e5,t=taxOf(s),m=t/s*12,d=Math.round(t/s*365)
   item=`<div class="item">${pic}<div class="it"><small>Every year, you hand the government</small><b>${nm(f)}</b><p>worth ${inr(worth)}${f.it.ok?'':'<span class="est">estimate</span>'} · your tax ${inr(t)}</p>${f.it.cr?`<div class="cr">Photo: ${f.it.cr}</div>`:''}</div></div>`}
  else item=`<div class="item"><div class="ph2"><span>🎉</span></div><div class="it"><small>Every year, you hand the government</small><b>nothing at all</b><p>A salary up to ₹12.75 L (₹12 L after the standard deduction) pays no income tax.</p></div></div>`;
  const rangeTxt=m===0?`No income tax in this range. Your whole year is yours.`:`For a salary of ${cur.l.replace('Up to','up to')} a year, ${daysAt(cur.lo)}–${daysAt(cur.hi)} days of every year go to income tax.`;
- const strip=`<div class="yr"><div class="yrbar"><i style="--w:${(d/365*100).toFixed(1)}%"></i>${MN.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="yrl"><span>${d?`🏛️ 1 Jan → ${end}: for the government`:''}</span><span>💚 ${d?'then':'all year'}: yours</span></div></div>`;
+ const ML=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dim=[31,28,31,30,31,30,31,31,30,31,30,31];let left=d;
+ const tiles=ML.map((x,i)=>{const g=Math.max(0,Math.min(dim[i],left));left-=g;const pc=Math.round(g/dim[i]*100);return `<div class="mt${pc===100?' gov':pc?' part':''}" style="--p:${pc}%;--dl:${(.35+i*.08).toFixed(2)}s"><b>${x}</b><small>${pc===100?'🏛️ govt':pc?'to '+g+'th':'💚 you'}</small></div>`}).join('');
+ const strip=`<div class="yr"><div class="cal">${tiles}</div><div class="yrl"><span>${d?`🏛️ 1 Jan → ${end}: for the government`:''}</span><span>💚 ${d?'then':'all year'}: yours</span></div></div>`;
  const fr=window.FRIEND;let vs='';
  if(fr){const mine=m>=1?Math.round(m*10)/10*30.4:d,theirs=fr.u==='months'?fr.n*30.4:fr.n,diff=Math.round(Math.abs(theirs-mine));
   vs=`<div class="vsres">${Math.abs(theirs-mine)<4?'🤝 You and your friend give the government about the same part of the year.':mine<theirs?`🏆 You keep about <b>${diff} more days</b> of your year than your friend.`:`😅 Your friend keeps about <b>${diff} more days</b> of their year than you.`}</div>`;$('youb').textContent=txt.split(' ')[0];$('youu').textContent=txt.split(' ')[1]+' a year'}
@@ -270,8 +275,11 @@ async function share(){const c=card(),link=PAGE+'?vs='+encodeURIComponent(res.tx
  try{const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'my-tax-year.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+link});return}}catch(e){if(e&&e.name==='AbortError')return}
  const u=c.toDataURL('image/png');$('mimg').src=u;$('mdl').href=u;$('mwa').href='https://wa.me/?text='+encodeURIComponent(text+' '+link);
- $('mcp').textContent='🔗 Copy link';$('mcp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('mcp').textContent='✅ Copied'};$('modal').classList.add('on')}
-$('mclose').onclick=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
+ $('mlink').value=link;$('mnote').textContent='';$('mcp').textContent='🔗 Copy link';
+ $('mcp').onclick=()=>{const fail=()=>{$('mlink').select();$('mnote').textContent='Your browser blocked copying. The link is selected above: copy it from there.'};
+  if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>{$('mcp').textContent='✅ Copied';$('mnote').textContent='Link copied.'},fail);else fail()};
+ $('modal').showModal()}
+$('mclose').onclick=()=>$('modal').close();$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()};$('modal').addEventListener('close',()=>{const b=$('shb');if(b)b.focus()});
 /* friend challenge: only the friend's result travels in the link */
 {const v=new URLSearchParams(location.search).get('vs')||'',mm=v.match(/^(\d{1,3}(?:\.\d)?)-(days|months)$/);
  if(mm){window.FRIEND={n:+mm[1],u:mm[2]};$('frn').textContent=mm[1];$('fru').textContent=mm[2]+' a year';$('fbr').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}">${r.l}</button>`).join('');
