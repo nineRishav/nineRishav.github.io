@@ -119,12 +119,14 @@ footer{background:#2350f0;color:#e4e9ff;font-size:13px;margin-top:30px}footer .w
 </div>
 
 <details class="ft" id="ft"><summary>Fine-tune (optional)</summary><div class="grid2">
- <div class="f"><label for="km">Km a year</label><input id="km" type="number" value="12000"></div>
+ <div class="f"><label for="km">Km a year</label><input id="km" type="number" placeholder="e.g. 12000"><small>leave blank to skip fuel</small></div>
  <div class="f"><label for="mil">Mileage</label><input id="mil" type="number" step="0.5"><small id="milu">km per litre <span class="est">estimate</span></small></div>
  <div class="f"><label for="rate">Loan interest % a year</label><input id="rate" type="number" step="0.05" value="8.9"><small>SBI/HDFC 8.4–9.5%, Dec 2026</small></div>
  <div class="f"><label for="down">Down payment %</label><input id="down" type="number" value="20"><small>loan for 5 years</small></div>
  <div class="f"><label for="lq">Your lease quote, ₹ a month</label><input id="lq" type="number" placeholder="leave blank to estimate"><small>including GST</small></div>
  <div class="f"><label for="lt">Lease length, years</label><input id="lt" type="number" min="3" max="5" value="4"></div>
+ <div class="f"><label for="cap">Lease km limit a year</label><input id="cap" type="number" placeholder="from your lease"><small>needs km a year too</small></div>
+ <div class="f"><label for="xr">Extra km charge, ₹ per km</label><input id="xr" type="number" step="0.5" placeholder="from your lease"><small>including GST</small></div>
  <input id="evp" type="hidden">
 </div></details>
 
@@ -141,7 +143,7 @@ footer{background:#2350f0;color:#e4e9ff;font-size:13px;margin-top:30px}footer .w
 <script>
 const $=id=>document.getElementById(id);
 const L=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=100?s+'₹'+(a/100).toFixed(2)+' Cr':a>=1?s+'₹'+a.toFixed(a>=10?1:2)+' L':s+'₹'+Math.round(a*1e5).toLocaleString('en-IN')};
-const st={size:'big',fuel:'diesel',price:38,state:'KA',job:'big',slab:'0.3',H:5,km:12000,mil:null,rate:8.9,down:20,lq:null,lt:4,evp:null};
+const st={size:'big',fuel:'diesel',price:38,state:'KA',job:'big',slab:'0.3',H:5,km:null,mil:null,rate:8.9,down:20,lq:null,lt:4,evp:null};
 /* ---------- rules (sources in the footnote) ---------- */
 const slabs=(p,cuts,rates)=>{for(let i=0;i<cuts.length;i++)if(p<=cuts[i])return rates[i];return rates[rates.length-1]};
 const ROAD={
@@ -165,7 +167,7 @@ const idvFrac=y=>y<1?.95:y<2?.80:y<3?.70:y<4?.60:y<5?.50:Math.max(.30,.50-.04*(y
 /* ---------- one route over H years ---------- */
 function own(ex,g,f,isEV,H,startAge,tpYear,opts){/* running costs while you own it, years startAge..H */
  const F=fuelOf(st.state),u=isEV?F.power:F[f==='hybrid'?'petrol':f],mil=isEV?(st.mil&&st._milFor==='ev'?st.mil:MIL.ev):(st.mil||MIL[st.size][f]);
- const units=st.km/mil,fuel=units*u[0]/1e5,fuelTax=units*u[1]/1e5;let ins=0,insG=0;
+ const units=(st.km||0)/mil,fuel=units*u[0]/1e5,fuelTax=units*u[1]/1e5;let ins=0,insG=0;
  for(let y=Math.max(1,startAge);y<H;y++){const od=.025*ex*idvFrac(y),tp=(y>=3?tpYear:0);ins+=od+tp;insG+=(od+tp)*.18}
  return {fuel:fuel*(H-startAge),fuelTax:fuelTax*(H-startAge),ins:ins*1.18,insG}}
 function routes(){
@@ -193,15 +195,17 @@ function routes(){
   const perk=(isSmall||EVc?5000:7000)*12*lt/1e5*m,rentals=rent*n,takeHome=rentals*(1-m);
   let buyout=0,after={fuel:0,ins:0,insG:0,fuelTax:0},resale=0;
   if(H>lt){buyout=X*resaleFrac(lt);after=own(X,g,f,EVc,H,lt,EVc?tpY*.85:tpY);resale=X*resaleFrac(H)}
-  const cost=takeHome+perk+runL.fuel+buyout+after.fuel+after.ins-resale;
+  const over=st.km&&st.cap&&st.km>st.cap?(st.km-st.cap)*lt:0,xkm=over&&st.xr?over*st.xr/1e5:0;
+  const cost=takeHome+perk+runL.fuel+buyout+after.fuel+after.ins-resale+xkm;
   const gstR=rentals-rentals/(1+g);
   out.push({k:'lease',t:'Company car lease',net:cost,tax:gstR+co+runL.fuelTax+after.fuelTax+after.insG+perk,emi:rent,lease:1,
-   rows:[['Rental '+L(rent)+'/month × '+n+(st.lq?' (your quote)':' (estimate)'),rentals],['…paid before income tax, so it costs you',takeHome],['Tax on the ₹'+(isSmall||EVc?'5,000':'7,000')+'/month perk',perk],[EVc?'Charging':'Fuel',runL.fuel+after.fuel],...(H>lt?[['Buy it out after '+lt+' years',buyout],['Insurance after the lease',after.ins],['Car’s value after '+H+' years',-resale]]:[])],
+   rows:[['Rental '+L(rent)+'/month × '+n+(st.lq?' (your quote)':' (estimate)'),rentals],['…paid before income tax, so it costs you',takeHome],['Tax on the ₹'+(isSmall||EVc?'5,000':'7,000')+'/month perk',perk],[EVc?'Charging':'Fuel',runL.fuel+after.fuel],...(xkm?[['Extra '+over.toLocaleString('en-IN')+' km over the limit ('+lt+' years)',xkm]]:[]),...(H>lt?[['Buy it out after '+lt+' years',buyout],['Insurance after the lease',after.ins],['Car’s value after '+H+' years',-resale]]:[])],
    taxRows:[['GST on the rentals',gstR],['Road tax (company-owned'+(R.co?', higher':'')+')',co],['Tax on the perk',perk],[EVc?'Electricity duty':'Fuel tax',runL.fuelTax+after.fuelTax]],
-   how:'Ask HR for a car-lease policy and a quote, then enter it in Fine-tune.',cav:st.lq?'':'Rental is an estimate (10% financing + 1% margin, GST on the full rental). Enter a real quote.'})}
+   how:'Ask HR for a car-lease policy and a quote, then enter it in Fine-tune.',cav:[st.lq?'':'Rental is an estimate (10% financing + 1% margin, GST on the full rental). Enter a real quote.',!st.cap?'Leases set a yearly km limit and charge for extra km. Ask for both, then enter them in Fine-tune.':over&&!st.xr?'You’d drive '+over.toLocaleString('en-IN')+' km over the limit across the '+lt+'-year lease. Enter the extra km charge to count it.':over?'Includes '+L(xkm)+' for km over the limit.':'Within the lease km limit.'].filter(Boolean).join(' '),kmOver:xkm})}
  else no.push('Company lease: only for salaried employees.');
  // D: EV
  if(false){const e=buy('',st.evp,.05,true,false);out.push({k:'ev',t:'Buy the electric version',...e,how:'GST 5%. Road tax in '+R.n+': '+(e.taxRows[1][1]<.005?'zero':L(e.taxRows[1][1]))+'.'+(st.state==='TS'?' Telangana’s EV exemption ends 31 Dec 2026.':''),cav:'EV resale and mileage are estimates.'})}
+  if(!st.km)out.forEach(r=>{r.rows=r.rows.filter(x=>!/^(Fuel|Charging)/.test(x[0]));r.taxRows=r.taxRows.filter(x=>!/^(Fuel tax|Electricity duty)/.test(x[0]))});
   out.sort((a,b)=>a.net-b.net);
  // hero numbers (standard buy, upfront)
  const rt=road(X,f,false,EVc),ins1=(X*.025+(EVc?tp3*.85:tp3))*1.18,carTax=(X-pre)+rt+(ins1-ins1/1.18);
@@ -241,10 +245,10 @@ function rRace(c,best){const max=Math.max(...c.out.map(r=>r.net));if(!c.out.some
   return `<button class="lane${i===0?' top1':''}${r.k===SEL?' on':''}" data-k="${r.k}" aria-pressed="${r.k===SEL}"><div class="ln-top">${plateFor(r.k)}<span class="ln-n">${SHORT[r.k]}</span>${i===0?'<span class="flag">🏁 cheapest</span>':''}${sv?`<span class="save">saves ${L(sv)} vs ${r.k==='ev'?'the '+st.fuel+' car':'a normal'} loan</span>`:''}</div>
   <div class="track"><div class="fill${r.k==='ev'||st.fuel==='ev'?' ev':''}" style="width:${Math.max(24,r.net/max*100)}%">${segs(r)}${CAR}</div></div>
   <div class="ln-amt"><b>${L(r.net)}</b><span>${i?'+'+L(r.net-best.net)+' more':'≈ '+L(r.net/(12*st.H))+'/month'}</span></div>
-  <div class="ln-info"><span>${r.lease?'Rental':'EMI'} <b>${L(r.emi)}</b>/month</span><span>Tax inside <b>${L(r.tax)}</b> (${p}%)</span><span>${r.k==='ev'||st.fuel==='ev'?'Charging':'Fuel'} <b>${L((r.rows.find(x=>/^(Fuel|Charging)/.test(x[0]))||[0,0])[1])}</b></span></div>${taxLine(r)}</button>`}).join('');
+  <div class="ln-info"><span>${r.lease?'Rental':'EMI'} <b>${L(r.emi)}</b>/month</span><span>Tax inside <b>${L(r.tax)}</b> (${p}%)</span>${st.km?`<span>${st.fuel==='ev'?'Charging':'Fuel'} <b>${L((r.rows.find(x=>/^(Fuel|Charging)/.test(x[0]))||[0,0])[1])}</b></span>`:''}${r.kmOver?`<span>Extra km <b>${L(r.kmOver)}</b></span>`:''}</div>${taxLine(r)}</button>`}).join('');
 /*key*/ const key=false?`<i style="background:repeating-linear-gradient(135deg,#14171c 0 3px,#3a3f49 3px 6px);opacity:.55"></i>tax`:(TV==='total'?`<i style="background:#1b2a6b"></i>all tax`:`<i style="background:linear-gradient(90deg,#1b2a6b,#a9b8f3)"></i>each tax, biggest first`);
  const r=c.out.find(x=>x.k===SEL);
- return `<p class="sub" style="margin-top:6px">The shorter the road, the less you pay. The blue stretches are tax.</p><div class="keyrow"><span>${key}</span><span><i style="background:#dfe5fb;border:1px solid #c9d4fb"></i>everything else (car, interest, fuel, minus resale)</span></div><div class="race${ANIM?' anim':''}">${lanes}</div><p class="tapnote">Tap a road to see how it adds up.</p>${card(r,c.out.indexOf(r),best)}`}
+ return `<p class="sub" style="margin-top:6px">The shorter the road, the less you pay. The blue stretches are tax.${st.km?'':' Fuel isn’t counted: add your km a year in Fine-tune.'}</p><div class="keyrow"><span>${key}</span><span><i style="background:#dfe5fb;border:1px solid #c9d4fb"></i>everything else (car, interest${st.km?', fuel':''}, minus resale)</span></div><div class="race${ANIM?' anim':''}">${lanes}</div><p class="tapnote">Tap a road to see how it adds up.</p>${card(r,c.out.indexOf(r),best)}`}
 function rShare(c,best){return c.out.map((r,i)=>{const p=Math.round(r.tax/(r.net+Math.max(0,r.tax-r.net))*100),ot=Math.max(0,r.net-r.tax);
  return `<div class="sp${i===0?' best':''}"><div class="sp-h">${plateFor(r.k)}<b>${SHORT[r.k]}</b>${i===0?'<span class="flag">cheapest</span>':''}</div>
  <div class="sp-mid"><div class="net">${L(r.net)}<small>${i?'+'+L(r.net-best.net)+' more than the cheapest':'≈ '+L(r.net/(12*st.H))+' a month'}</small></div><div class="pct"><b>${Math.min(p,100)}%</b>is tax</div></div>
@@ -280,6 +284,6 @@ chips('size','size');chips('fuel','fuel');chips('state','state');chips('job','jo
 function sync(){$('mil').placeholder=st.fuel==='ev'?MIL.ev:MIL[st.size][st.fuel];$('milu').innerHTML=(st.fuel==='cng'?'km per kg':st.fuel==='ev'?'km per kWh':'km per litre')+' <span class="est">estimate</span>'}
 $('price').oninput=e=>{st.price=+e.target.value;$('pin').value=st.price;draw()};
 $('pin').oninput=e=>{const v=+e.target.value;if(v>=3){st.price=v;$('price').value=Math.min(150,v);draw()}};
-for(const [id,key] of [['km','km'],['mil','mil'],['rate','rate'],['down','down'],['lq','lq'],['lt','lt']])$(id).oninput=e=>{const v=e.target.value;st[key]=v===''?null:+v;if(key==='km'&&!v)st.km=12000;if(key==='lt')st.lt=Math.max(3,Math.min(5,st.lt||4));if(key==='rate'&&v==='')st.rate=8.9;if(key==='down'&&v==='')st.down=20;draw()};
+for(const [id,key] of [['km','km'],['mil','mil'],['rate','rate'],['down','down'],['lq','lq'],['lt','lt'],['cap','cap'],['xr','xr']])$(id).oninput=e=>{const v=e.target.value;st[key]=v===''?null:+v;if(key==='lt')st.lt=Math.max(3,Math.min(5,st.lt||4));if(key==='rate'&&v==='')st.rate=8.9;if(key==='down'&&v==='')st.down=20;draw()};
 sync();draw();
 </script></body></html>
