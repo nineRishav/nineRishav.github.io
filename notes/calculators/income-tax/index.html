@@ -161,7 +161,13 @@ details.x>summary:hover{color:var(--ink)}details.x>div{margin-top:6px;background
  .stage .save .it{grid-template-columns:24px minmax(0,1fr)}.stage .save .it em{grid-column:2;justify-self:start;margin-top:2px}}
 /* laptop: let the story pictures fill more of the panel */
 @media(min-width:761px){.stage .m{padding:30px}.stage .vbox{padding:20px}.stage .vbox svg{max-width:260px}.stage .vbox.big svg{max-width:340px}.stage .vbox h3{font-size:17px}.stage .vbox p{font-size:15px}}
-</style></head><body>
+</style><script data-goatcounter="https://ninerishav.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>/* GoatCounter: page views plus cookie-free click events; does nothing if blocked */
+window.gcEvent=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-gc],a');if(!el)return;const sl=x=>(x||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+ if(el.dataset.gc)return gcEvent(el.dataset.gc,el.dataset.gcT||el.textContent.trim().slice(0,80));
+ const h=el.getAttribute('href')||'';if(!/^https?:/.test(h))return;let host;try{host=new URL(h).hostname.replace(/^www\./,'')}catch(x){return}
+ if(host===location.hostname)return;gcEvent('out-'+sl(host)+'-'+sl(el.textContent),'Outbound: '+el.textContent.trim().slice(0,80)+' ('+host+')')},true);</script></head><body>
 <nav aria-label="Main"><div class="w"><b><a class="rk" href="../../../" aria-label="Rishav Kumar, home" title="Rishav Kumar">RK</a></b><a href="../../../#path">The road</a><a href="../../../#pubs">Publications</a><a href="../../" aria-current="page">Writing</a><a href="../../../#contact">Contact</a></div></nav>
 <div class="tabs" role="tablist" hidden><button role="tab" aria-selected="true" data-t="tax">🧾 Income tax</button><button role="tab" aria-selected="false" data-t="car">🚗 Car loan vs lease</button><button role="tab" aria-selected="false" data-t="cc">💳 Credit card trap</button></div>
 
@@ -306,6 +312,7 @@ details.x>summary:hover{color:var(--ink)}details.x>div{margin-top:6px;background
 
 <div id="pre" hidden><img data-k="punch" src="cars/punch.jpg" loading="lazy" alt=""><img data-k="swift" src="cars/swift.jpg" loading="lazy" alt=""><img data-k="thar" src="cars/thar.jpg" loading="lazy" alt=""><img data-k="creta" src="cars/creta.jpg" loading="lazy" alt=""><img data-k="fortuner2" src="cars/fortuner2.jpg" loading="lazy" alt=""><img data-k="bmw3" src="cars/bmw3.jpg" loading="lazy" alt=""><img data-k="classic350" src="cars/classic350.jpg" loading="lazy" alt=""></div>
 <section class="disc"><div><h3>☕ A quick, honest note</h3>I'm an AI engineer, not a chartered accountant. Treat these numbers like a smart friend's back-of-the-napkin maths over chai: great for understanding your money, not for filing your return. Rules and prices change, so check <a href="https://www.incometax.gov.in" target="_blank" rel="noopener">incometax.gov.in</a> or a CA before you act. I can't take responsibility for decisions made using this page. And everything stays in your browser: I never see what you type. <span class="lu2">Last checked <b class="lu"></b>.</span></div></section>
+<p class="fbk" style="text-align:center;margin:14px auto 0;font-size:13px;color:#5b626e">Found a mistake, or have an idea? <a data-gc="tax-feedback" style="font-weight:800;color:#14171c;text-decoration:none;border:1.5px solid #e3e6eb;border-radius:999px;padding:6px 12px;background:#fff;display:inline-block;margin-left:4px" href="mailto:ninerishav+portfolio@gmail.com?subject=Income%20tax%20calculator%20feedback&amp;body=What%20happened%20or%20what%20would%20help%3F%0A%0A%0A(Page%3A%20Income%20tax%20calculator)">✉️ Email me</a></p>
 
 <script>
 /* ---------- values that change: update by hand with the date checked ---------- */
@@ -468,7 +475,7 @@ function runTax(){const sal=L('t_sal'),oth=L('t_oth'),nps=L('t_nps'),basic=num('
  const npsAdd=Math.max(0,.14*basic*sal-nps),npsSave=tax-taxOn(taxableFrom(sal,oth,nps+npsAdd));
  let carSave=0;try{const c=CARS[1],o={P:c.price*1e5,S:sal,yrs:4,res:10,rate:8.75,down:20,mnt:12000,perq:DATA.perq.small*12,R:null};o.ins=insurance(o.P,c.cc,4);o.fuelM=1000/c.mpg*DATA.petrol;carSave=car(o).lease.saveYr}catch(e){}
  const D=bisect(d=>oldTax(sal+oth-50000-d)-tax,0,inc);
- const zeroSal=1200000+75000+nps-oth, carLink=`<span class="soon">Car loan vs lease calculator: coming soon</span>`;
+ const zeroSal=1200000+75000+nps-oth, carLink=`<a class="soon" href="../car/" data-gc="tax-to-car" style="text-decoration:none">Compare loan, lease, BH and EV for your car →</a>`;
  const I={
   nps:{i:'🏦',t:'Employer NPS',d:`Ask HR to move up to 14% of your basic pay (about ${short(npsAdd)} a year) into NPS. It's taken out before tax; the money is locked for retirement.`,v:npsSave},
   car:{i:'🚗',t:'Company car lease',d:`If your employer offers it, pay for a car from pre-tax salary (saving shown for a ₹9.5 L sedan). ${carLink}`,v:carSave},
@@ -594,4 +601,4 @@ runTax();runCar();runCC();
   document.getElementById('progi').style.width=((i+1)/steps.length*100)+'%';if(i===0)replayPay()}),{rootMargin:'-45% 0px -45% 0px'});
  steps.forEach(s=>io.observe(s));panels[0].classList.add('on');steps[0].classList.add('on')})();
 </script>
-</body></html>
+<script>document.addEventListener('input',()=>window.gcEvent&&gcEvent('tax-calc-used','Income tax calculator used'),{once:true})</script></body></html>
