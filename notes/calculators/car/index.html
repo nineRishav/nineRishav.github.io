@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loan, lease, BH number or EV: the cheapest legal way to own your next car · Rishav Kumar</title>
-<meta name="description" content="How much of your car’s price is tax? Road tax in 35 states, BH number, company lease and EV, compared in a minute.">
+<title>Car Road Tax, BH Series &amp; Lease vs Loan Calculator India · Rishav Kumar</title>
+<meta name="description" content="Road tax in 35 states, BH number, company lease, car loan and EV compared. See how much of your car’s price is tax and the cheapest legal route.">
 <link rel="canonical" href="https://ninerishav.github.io/notes/calculators/car/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ninerishav.github.io/notes/calculators/car/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rishav Kumar"><meta property="og:url" content="https://ninerishav.github.io/notes/calculators/car/">
 <meta property="og:title" content="Before you buy a car: the tax, and legal ways to pay less">
 <meta property="og:description" content="How much of your car’s price is tax? Road tax in 35 states, BH number, company lease and EV, compared in a minute.">
 <meta property="og:image" content="https://ninerishav.github.io/notes/calculators/car/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -45,7 +45,9 @@ details.no{margin-top:10px;font-size:13px;color:var(--mute)}details.no summary{c
 @media(max-width:420px){.hero .car{width:112px;right:-22px;top:30px}}
 /* ghost EV */
 .ghost{border:1.5px dashed #9fd3b4;background:#f3fbf6;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}.ghost b{display:block;font-size:14px}.ghost span.t{font-size:12.5px;color:#3a5a47}.evin{font:800 15px inherit;font-family:inherit;display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #9fd3b4;border-radius:10px;padding:5px 8px}.evin input{width:64px;border:0;font:800 16px inherit;font-family:inherit;outline:0}
-/* D1 race */.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 6px}.stx>div{background:#f6f7f9;border-radius:10px;padding:7px 9px;min-width:0}.lane.top1 .stx>div:first-child{background:#eef2ff}.stx small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.stx b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin:1px 0}.stx em{display:block;font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* D1 race */.eng[hidden],#engn[hidden]{display:none!important}.eng{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12.5px}.eng>span{font-weight:800;color:var(--mute);margin-right:2px}.eng button{font:700 12.5px inherit;font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;color:var(--ink)}.eng button small{font-weight:600;color:var(--mute);font-size:11px}.eng button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.eng button[aria-pressed=true] small{color:#c8ccd4}
+.est1{font-size:12px;font-weight:700;color:#5f6672;margin:6px 0 0}.disc2{text-align:center;font-size:12.5px;color:#5f6672;margin:16px auto 0;max-width:480px;line-height:1.5}
+.stx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 6px}.stx>div{background:#f6f7f9;border-radius:10px;padding:7px 9px;min-width:0}.lane.top1 .stx>div:first-child{background:#eef2ff}.stx small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.stx b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin:1px 0}.stx em{display:block;font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ln-top .more{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--mute)}.ln-tax .ti{color:var(--ink);font-weight:600;margin-right:4px}.xtra{font-size:11.5px;color:var(--mute);margin-top:4px}
 @media(max-width:480px){.stx{gap:4px}.stx>div{padding:6px 7px}.stx b{font-size:15px}.stx em{white-space:normal}.stx small{font-size:9.5px}}
 .deep{margin-top:22px}.deep h2{margin:0}.deep details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:0 14px}.deep summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:15px}.deep summary::-webkit-details-marker{display:none}.deep summary::after{content:'+';margin-left:auto;font:800 18px system-ui;color:var(--mute)}.deep details[open] summary::after{content:'–'}.deep summary small{color:var(--mute);font-size:12px;font-weight:600}.deep .di{font-size:20px}
@@ -177,7 +179,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-gc],a');i
 <p class="lead" id="tl">Answer five questions. See every tax, route by route, in about a minute.</p><p class="eg" style="margin:-6px 0 10px">Rules last checked: 21 Dec 2026 · sources at the bottom</p>
 
 <div class="card qs">
- <div><p class="q">1. Size of the car</p><div class="chips" id="size"><button data-v="small" aria-pressed="false">Small <small>(under 4 m, small engine)</small></button><button data-v="big" aria-pressed="true">Bigger SUV / sedan</button></div></div>
+ <div><p class="q">1. Size of the car</p><div class="chips" id="size"><button data-v="small" aria-pressed="false">Small <small>(under 4 m, small engine)</small></button><button data-v="big" aria-pressed="true">Bigger SUV / sedan</button></div><div class="eng" id="eng"><span>Engine</span><button type="button" data-v="s" aria-pressed="false">Up to 1.5 L <small>most cars</small></button><button type="button" data-v="l" aria-pressed="false">Above 1.6 L <small>e.g. Fortuner, XUV700 diesel</small></button></div><div class="eg" id="engn">Sets third-party insurance and, in a lease, the taxable perk value.</div></div>
  <div><p class="q">2. Fuel</p><div class="chips" id="fuel"><button data-v="petrol" aria-pressed="false">Petrol</button><button data-v="diesel" aria-pressed="true">Diesel</button><button data-v="cng" aria-pressed="false">CNG</button><button data-v="hybrid" aria-pressed="false">Hybrid</button><button data-v="ev" aria-pressed="false">Electric</button></div></div>
  <div><p class="q">3. Ex-showroom price</p><div class="price">₹<input type="number" id="pin" min="3" step="0.5" value="38" aria-label="Ex-showroom price in lakh"><label>lakh</label><span class="eg" id="peg"></span></div><input type="range" id="price" min="5" max="150" step="0.5" value="38" aria-label="Price slider"></div>
  <div><p class="q">4. Where will you register it? <span style="font-weight:600;color:#6b7280;font-size:12px">(road tax on this car · * estimate)</span></p><div class="chips" id="state"><button data-v="KA" aria-pressed="true">Karnataka</button><button data-v="MH" aria-pressed="false">Maharashtra</button><button data-v="DL" aria-pressed="false">Delhi</button><button data-v="TS" aria-pressed="false">Telangana</button><button data-v="TN" aria-pressed="false">Tamil Nadu</button><button data-v="HR" aria-pressed="false">Haryana</button><select id="more" class="more" aria-label="More states"><option value="">More states ▾</option><optgroup label="States"><option value="AP">Andhra Pradesh</option><option value="AR">Arunachal Pradesh</option><option value="AS">Assam</option><option value="BR">Bihar</option><option value="CG">Chhattisgarh</option><option value="GA">Goa</option><option value="GJ">Gujarat</option><option value="HP">Himachal Pradesh</option><option value="JH">Jharkhand</option><option value="KL">Kerala</option><option value="MP">Madhya Pradesh</option><option value="MN">Manipur</option><option value="ML">Meghalaya</option><option value="MZ">Mizoram</option><option value="NL">Nagaland</option><option value="OD">Odisha</option><option value="PB">Punjab</option><option value="RJ">Rajasthan</option><option value="SK">Sikkim</option><option value="TR">Tripura</option><option value="UP">Uttar Pradesh</option><option value="UK">Uttarakhand</option><option value="WB">West Bengal</option></optgroup><optgroup label="Union territories"><option value="AN">Andaman & Nicobar</option><option value="CH">Chandigarh</option><option value="DN">Dadra & Nagar Haveli and Daman & Diu</option><option value="JK">Jammu & Kashmir</option><option value="LA">Ladakh</option><option value="PY">Puducherry</option><option value="" disabled>Lakshadweep (no reliable data)</option></optgroup></select></div><div class="stn" id="stn" aria-live="polite"></div></div>
@@ -199,7 +201,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-gc],a');i
 <div class="card hero" id="hero"></div>
 
 <h2 id="ph"></h2><p class="sub">Everything you’d pay, minus what the car is worth at the end. In today’s rupees, from your take-home pay.</p>
-<div class="hzrow"><div class="hz chips" id="hz"><button data-v="5" aria-pressed="true">5 years</button><button data-v="10" aria-pressed="false">10 years</button></div><div class="tog" id="tv" role="group" aria-label="Show tax as"><button data-v="each" aria-pressed="true">Each tax</button><button data-v="total" aria-pressed="false">Total tax</button></div></div>
+<p class="est1">Estimate · FY 2026-27 rules · not tax advice</p><div class="hzrow"><div class="hz chips" id="hz"><button data-v="5" aria-pressed="true">5 years</button><button data-v="10" aria-pressed="false">10 years</button></div><div class="tog" id="tv" role="group" aria-label="Show tax as"><button data-v="each" aria-pressed="true">Each tax</button><button data-v="total" aria-pressed="false">Total tax</button></div></div>
 <div id="routes"></div>
 <section class="imap" id="imap"><div class="imh"><h2 style="margin:0">Same car, every state</h2><div class="tog" id="mv" role="group" aria-label="Map style"><button data-v="1" aria-pressed="true">Map</button><button data-v="2" aria-pressed="false">Ranked</button></div></div><p class="sub" id="msub"></p><div id="mapbox"></div><div class="mleg" id="mleg"></div></section>
 <section class="deep" id="deep"><h2>How each option works</h2><p class="sub">The fine print behind each route, and what to ask before you sign.</p>
@@ -211,7 +213,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-gc],a');i
 <details><summary><span class="di">🪪</span><b>BH (Bharat series) number</b><small>if you can move states</small></summary><ul>
 <li>Who can get it: central and state government staff, defence, PSUs, and private employees whose employer has offices in 4 or more states (with a Form 60 certificate from the employer). The car must be in your own name.</li>
 <li>You pay road tax two years at a time instead of 15 years upfront, and you don't re-register when you move states (Rule 51B, Central Motor Vehicles Rules).</li>
-<li>Watch out: a 2025 Kerala High Court ruling lets states charge their own rate on BH cars, so check your state's current practice.</li></ul></details>
+<li>Watch out: some states have questioned the BH tax rates, so check your state's current practice with the RTO before you apply.</li></ul></details>
 <details><summary><span class="di">🏢</span><b>Company car lease</b><small>if your employer offers it</small></summary><ul>
 <li>A leasing company owns the car. Your employer pays the rental out of your CTC before tax, so your taxable salary falls. This works in both the old and the new tax regime.</li>
 <li>You're taxed on a small fixed “perk” value instead: ₹5,000 a month for cars up to 1.6 L engines and EVs, ₹7,000 above that, plus ₹3,000 with a driver. These values apply from 1 April 2026 when the car is used for both work and personal trips and the company pays the running costs (Income-tax Rules 2026, Rule 15).</li>
@@ -224,19 +226,20 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-gc],a');i
 <div class="ck"><b>Before you book</b><ol>
 <li>Ask HR about a car-lease policy and whether you qualify for a BH number.</li>
 <li>Get two or three insurance quotes, and carry over the no-claim bonus from your current car.</li>
-<li>Give your PAN to the dealer so the 1% TCS (on cars above ₹10 L) shows in your tax statement (Form 26AS/AIS), then claim it back when you file your return.</li>
+<li>Give your PAN to the dealer so the 1% TCS (on cars above ₹10 L) shows in your tax statement (Form 26AS/AIS), then claim it as a credit in your return (section 394, Income-tax Act 2025; earlier section 206C(1F)).</li>
 <li>Buying electric? Check the end date of your state's road-tax waiver.</li></ol></div></section>
 <div id="sharebox"></div>
 <p class="fb"><span>Found a mistake, or have an idea?</span> <a class="fbb" data-gc="car-feedback" href="mailto:ninerishav+portfolio@gmail.com?subject=Car%20calculator%20feedback&amp;body=What%20happened%20or%20what%20would%20help%3F%0A%0A%0A(Page%3A%20Before%20you%20sign%20for%20a%20car%2C%20rules%20checked%2021%20Dec%202026)">✉️ Email me</a></p>
 <details class="no" id="no"><summary></summary><ul id="nol"></ul></details>
 <details class="srcs" id="srcs"><summary>Sources and assumptions<small>rules checked 21 Dec 2026</small></summary><div id="fine"></div></details>
+<p class="disc2">For information only, not financial, tax or legal advice. Not affiliated with any government body. Rates change; check with your RTO, dealer or CA.</p>
 <p class="byai" style="text-align:center;font-size:12px;color:#7a818d;margin:18px auto 0;max-width:460px;line-height:1.5">I built this tool with the help of AI. I use it myself before money decisions and thought others might find it useful too. — Rishav</p>
 </main>
 <footer><div class="w"><span>Rishav Kumar · Bengaluru</span><a href="../../">All writing</a><a href="../income-tax/">Income tax calculator</a><a href="../../../">Back to portfolio</a></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const L=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=100?s+'₹'+(a/100).toFixed(2)+' Cr':a>=1?s+'₹'+a.toFixed(a>=10?1:2)+' L':s+'₹'+Math.round(a*1e5).toLocaleString('en-IN')};
-const st={size:'big',fuel:'diesel',price:38,state:'KA',job:'big',slab:'0.3',H:5,km:null,mil:null,rate:8.9,down:20,lq:null,lt:4,evp:null};
+const st={eng:null,size:'big',fuel:'diesel',price:38,state:'KA',job:'big',slab:'0.3',H:5,km:null,mil:null,rate:8.9,down:20,lq:null,lt:4,evp:null};
 /* ---------- rules (sources in the footnote) ---------- */
 const slabs=(p,cuts,rates)=>{for(let i=0;i<cuts.length;i++)if(p<=cuts[i])return rates[i];return rates[rates.length-1]};
 const ROAD={
@@ -255,7 +258,7 @@ const ROAD={
  GA:{n:'Goa',ind:(p,f)=>slabs(p,[6,15,35],[.09,.11,.13,.14]),add:p=>p<=10?0:p<=20?.15:p<=40?.5:p<=60?1:1.25,co:null,ev:p=>0,est:1,note:'Plus a one-time <b>infrastructure cess</b>: ₹15,000 to ₹1.25 L by price (none under ₹10 L).',evn:'EVs: exempt per a 2018 notification; current status unconfirmed.'},
  GJ:{n:'Gujarat',ind:(p,f)=>.06,add:0,co:(p,f)=>.12,ev:p=>.01,est:1,note:'Company-owned cars pay <b>double</b> (12%).',evn:'EVs: 1%, but sources disagree on whether this lapsed on 31 Mar 2026.'},
  HP:{n:'Himachal Pradesh',ind:(p,f)=>slabs(p,[15],[.06,.07]),add:0,co:null,ev:p=>0,est:1,evn:'EVs: exempt (end date unconfirmed).'},
- KL:{n:'Kerala',ind:(p,f)=>slabs(p,[5,10,15,20],[.10,.13,.15,.17,.22]),add:.002,co:null,ev:p=>slabs(p,[10,20,40],[.03,.05,.10,.15]),est:1,note:'Plus a ₹200 one-time cess.',evn:'EVs: 3–15% by price from the June 2026 budget (press reports).'},
+ KL:{n:'Kerala',ind:(p,f)=>slabs(p,[5,10,15,20],[.10,.13,.15,.17,.22]),add:.002,co:null,ev:p=>slabs(p,[10,20,40],[.03,.05,.10,.15]),est:1,note:'Plus a ₹200 one-time cess.',evn:'EVs: 3–15% by price from the June 2026 budget (press reports, not yet the official notification).'},
  MP:{n:'Madhya Pradesh',ind:(p,f)=>f==='diesel'?slabs(p,[10,20],[.10,.12,.16]):slabs(p,[10,20],[.08,.10,.14]),add:0,co:null,ev:p=>.04,est:1,weak:1,note:'Diesel cars pay 2% more.',evn:'EVs: 4%; the full exemption for cars up to ₹20 L ended 26 Mar 2026.'},
  MN:{n:'Manipur',exG:1,ind:(p,f)=>slabs(p,[3,6,10,15,20,25,35,45],[.06,.07,.08,.09,.10,.12,.14,.15,.16]),add:0,co:null,ev:p=>.04,est:1,weak:1,note:'Charged on the price before GST (revision from 1 Jul 2025).',evn:'EVs: 4% of the price before GST.'},
  ML:{n:'Meghalaya',ind:(p,f)=>slabs(p,[3,15,20],[.04,.06,.08,.10]),add:0,co:null,ev:p=>0,est:1,note:'Covers <b>10 years</b>, not 15; then a fee every 5 years.',evn:'EVs: exempt under the Meghalaya EV Policy 2026.'},
@@ -268,7 +271,7 @@ const ROAD={
  TR:{n:'Tripura',ind:(p,f)=>slabs(p,[6,10],[.06,.07,.08]),add:0,co:null,ev:p=>slabs(p,[6,10],[.06,.07,.08])*.75,note:'Official department table.',evn:'EVs: 25% off until 31 May 2027.'},
  UP:{n:'Uttar Pradesh',ind:(p,f)=>slabs(p,[10],[.09,.11]),add:0,co:null,ev:p=>0,est:1,note:'Per the 21 Apr 2025 notification.',evn:'EVs: exempt until 13 Oct 2027.'},
  UK:{n:'Uttarakhand',ind:(p,f)=>slabs(p,[10],[.06,.08]),add:0,co:null,ev:p=>0,est:1,evn:'EVs: exempt.'},
- WB:{n:'West Bengal',ind:(p,f)=>.10,min:()=>st.size==='small'?.55:.8,add:0,co:null,ev:p=>.10,est:1,weak:1,note:'10% or a <b>minimum by engine size</b> (₹40,000 to ₹1 L), whichever is higher.',evn:'EVs: the exemption ran to 31 Mar 2025; whether it was extended is unclear.'},
+ WB:{n:'West Bengal',ind:(p,f)=>.10,min:()=>eng()==='s'?.55:.8,add:0,co:null,ev:p=>.10,est:1,weak:1,note:'10% or a <b>minimum by engine size</b>, whichever is higher: ₹55,000 up to 1.5 L, ₹80,000 above (₹40,000 to ₹1 L across all sizes).',evn:'EVs: the exemption ran to 31 Mar 2025; whether it was extended is unclear.'},
  CH:{n:'Chandigarh',exG:1,ind:(p,f)=>slabs(p,[15],[.10,.12]),add:0,co:null,ev:p=>0,note:'On the price before GST; 2% more if bought outside Chandigarh.',evn:'EVs and hybrids: exempt until 17 Mar 2028.'},
  JK:{n:'Jammu & Kashmir',ind:(p,f)=>.09,add:0,co:null,ev:p=>p<=30?0:.09,est:1,evn:'EVs: exempt up to ₹30 L (cap disputed).'},
  LA:{n:'Ladakh',exG:1,ind:(p,f)=>slabs(p,[10],[.06,.09]),add:0,co:null,ev:p=>0,est:1,note:'On the price before GST.',evn:'EVs: exempt (single source).'},
@@ -297,10 +300,10 @@ function own(ex,g,f,isEV,H,startAge,tpYear,opts){/* running costs while you own 
  return {fuel:fuel*(H-startAge),fuelTax:fuelTax*(H-startAge),ins:ins*1.18,insG}}
 function routes(){
  const isSmall=st.size==='small',f=st.fuel,EVc=f==='ev',X=st.price,g=EVc?.05:isSmall?.18:.40,pre=X/(1+g),m=sl(),H=st.H,R=ROAD[st.state];
- const tp3=isSmall?.1064:.24596,tpY=isSmall?.03416:.07897;
+ const tp3=eng()==='s'?.1064:.24596,tpY=eng()==='s'?.03416:.07897;
  const out=[],no=[];
  function buy(name,ex,gr,isEV,bh){const pr=ex/(1+gr),gst=ex-pr;let rt=road(ex,f,false,isEV),rtNote='';
-  if(bh){const r=(pr>20?.12:pr>10?.10:.08)+(isEV?-.02:f==='diesel'?.02:0),two=r*pr*1.25*2/15,n=Math.ceil(H/2);rt=two*n;rtNote=`${L(two)} every 2 years (${n} payments)`}
+  if(bh){const r=(pr>20?.12:pr>10?.10:.08)+(isEV?-.02:f==='diesel'?.02:0),two=r*pr*1.25*2/15,n=Math.ceil(H/2);rt=two*n;rtNote=`${L(two)} every 2 years (${n} payments, covering ${2*n} years)`}
   const ins1=(ex*.025*.95+(isEV?tp3*.85:tp3))*1.18,insG1=ins1-ins1/1.18;
   const fixed=REG+hsrp(),onroad=ex+(bh?rt/Math.ceil(H/2):rt)+ins1+fixed;const loan=onroad*(1-st.down/100),down=onroad-loan,r=st.rate/1200,n=60,emi=pmt(r,n,loan),paid=emi*Math.min(n,12*H)+(H*12<n?0:0);
   const run=own(ex,gr,f,isEV,H,0,isEV?tpY*.85:tpY),resale=ex*resaleFrac(H);
@@ -311,20 +314,20 @@ function routes(){
  out.push({k:'buy',t:'Buy it on a loan',...buy('',X,g,EVc,false),how:'Standard '+R.n+' registration. Paying cash instead? Your cost drops by the loan interest.'});
  // B: BH
  const bhOK=st.job==='gov'||st.job==='big';
- if(bhOK){const b=buy('',X,g,EVc,true);out.push({k:'bh',t:'Buy it with a BH number',...b,how:'Tell the dealer “BH registration”. '+(st.job==='gov'?'Show your official ID.':'Ask HR for a Form 60 certificate.')+' Road tax: '+b.rtNote+'.',cav:'A 2025 Kerala High Court ruling lets states charge their own rate on BH cars.'})}
+ if(bhOK){const b=buy('',X,g,EVc,true);out.push({k:'bh',t:'Buy it with a BH number',...b,how:'Tell the dealer “BH registration”. '+(st.job==='gov'?'Show your official ID.':'Ask HR for a Form 60 certificate.')+' Road tax: '+b.rtNote+'.',cav:'Some states have questioned BH tax rates; confirm with your RTO before you apply.'})}
  else no.push(st.job==='self'?'BH number: for employees only.':'BH number: your employer needs offices in 4+ states.');
  // C: lease
  if(st.job!=='self'){const lt=Math.min(st.lt,H),co=road(X,f,true,EVc),ins1=(X*.025*.95+(EVc?tp3*.85:tp3))*1.18;
   const runL=own(X,g,f,EVc,lt,0,EVc?tpY*.85:tpY);
-  const cost0=pre+co+ins1+runL.ins+REG+hsrp(),resid=X*resaleFrac(lt)/(1+g),r=.10/12,n=lt*12;let rentPre=pmt(r,n,cost0,resid)*1.01;let rent=rentPre*(1+g);if(st.lq){rent=st.lq/1e5;rentPre=rent/(1+g)}
-  const perk=(isSmall||EVc?5000:7000)*12*lt/1e5*m,rentals=rent*n,takeHome=rentals*(1-m);
+  const cost0=pre+co+ins1+runL.ins+REG+hsrp(),resid=X*resaleFrac(lt),r=.10/12,n=lt*12;let rentPre=pmt(r,n,cost0,resid)*1.01;let rent=rentPre*(1+g);if(st.lq){rent=st.lq/1e5;rentPre=rent/(1+g)}
+  const perk=(eng()==='s'||EVc?5000:7000)*12*lt/1e5*m,rentals=rent*n,takeHome=rentals*(1-m);
   let buyout=0,after={fuel:0,ins:0,insG:0,fuelTax:0},resale=0;
   if(H>lt){buyout=X*resaleFrac(lt);after=own(X,g,f,EVc,H,lt,EVc?tpY*.85:tpY);resale=X*resaleFrac(H)}
   const over=st.km&&st.cap&&st.km>st.cap?(st.km-st.cap)*lt:0,xkm=over&&st.xr?over*st.xr/1e5:0;
   const cost=takeHome+perk+runL.fuel*(1-m)+buyout+after.fuel+after.ins-resale+xkm;
   const gstR=rentals-rentals/(1+g);
   out.push({k:'lease',t:'Company car lease',net:cost,tax:gstR+co+runL.fuelTax+after.fuelTax+after.insG+perk,emi:rent,lease:1,
-   rows:[['Rental '+L(rent)+'/month × '+n+(st.lq?' (your quote)':' (estimate)'),rentals],['…paid before income tax, so it costs you',takeHome],['Tax on the ₹'+(isSmall||EVc?'5,000':'7,000')+'/month perk',perk],[(EVc?'Charging':'Fuel')+' (paid by the company from your pre-tax salary during the lease)',runL.fuel*(1-m)+after.fuel],...(xkm?[['Extra '+over.toLocaleString('en-IN')+' km over the limit ('+lt+' years)',xkm]]:[]),...(H>lt?[['Buy it out after '+lt+' years',buyout],['Insurance after the lease',after.ins],['Car’s value after '+H+' years',-resale]]:[])],
+   rows:[['Rental '+L(rent)+'/month × '+n+(st.lq?' (your quote)':' (estimate)'),rentals],['…paid before income tax, so it costs you',takeHome],['Tax on the ₹'+(eng()==='s'||EVc?'5,000':'7,000')+'/month perk',perk],[(EVc?'Charging':'Fuel')+' (paid by the company from your pre-tax salary during the lease)',runL.fuel*(1-m)+after.fuel],...(xkm?[['Extra '+over.toLocaleString('en-IN')+' km over the limit ('+lt+' years)',xkm]]:[]),...(H>lt?[['Buy it out after '+lt+' years',buyout],['Insurance after the lease',after.ins],['Car’s value after '+H+' years',-resale]]:[])],
    taxRows:[['GST on the rentals',gstR],['Road tax (company-owned'+(R.co?', higher':'')+')',co],['Tax on the perk',perk],[EVc?'Electricity duty':'Fuel tax',runL.fuelTax+after.fuelTax]],
    how:'Ask HR for a car-lease policy and a quote, then enter it in Fine-tune.',cav:[st.lq?'':'Rental is an estimate (10% financing + 1% margin, GST on the full rental). Enter a real quote.',!st.cap?'Leases set a yearly km limit and charge for extra km. Ask for both, then enter them in Fine-tune.':over&&!st.xr?'You’d drive '+over.toLocaleString('en-IN')+' km over the limit across the '+lt+'-year lease. Enter the extra km charge to count it.':over?'Includes '+L(xkm)+' for km over the limit.':'Within the lease km limit.'].filter(Boolean).join(' '),kmOver:xkm})}
  else no.push('Company lease: only for salaried employees.');
@@ -340,7 +343,7 @@ function stateNote(){const f=st.fuel,ev=f==='ev',X=st.price,R=ROAD[st.state],t=r
  if(ev){const r=R.ev(X);L1.push(r?`Electric cars pay <b>${pc(r)}</b> here at this price.`:'Electric cars pay <b>no road tax</b> here at this price.')}
  else L1.push(`Base rate for this car: <b>${pc((R.base||R.ind)(X,f))}</b> of the ${R.exG?'price before GST':'ex-showroom price'}, paid once.`);
  if(k==='KA'){if(!ev)L1.push('Plus an <b>11% cess on that tax</b> and a fixed <b>₹1,000 cess</b>.');else L1.push('EV rates from the 2026 amendment (Act 29 of 2026). Whether the 11% cess also applies to EVs is not confirmed.');src='Karnataka Motor Vehicles Taxation Act schedule'}
- if(k==='MH'){if(!ev)L1.push('Plus a <b>2% road safety cess</b> on the tax.','The tax is <b>capped at ₹30 L</b>; company-owned cars pay <b>double the rate</b>, up to 20%.');else L1.push('EVs are exempt from road tax under the state EV policy.');src='Road safety cess: notification MVR-0716/CR-324/TR-2, from 24 Oct 2016'}
+ if(k==='MH'){if(!ev)L1.push('Plus a <b>2% road safety cess</b> on the tax.','The tax is <b>capped at ₹30 L</b>, with the 2% cess on top; company-owned cars pay <b>double the rate</b>, up to 20%.');else L1.push('EVs are exempt from road tax under the state EV policy.');src='Road safety cess: notification MVR-0716/CR-324/TR-2, from 24 Oct 2016'}
  if(k==='DL'){if(!ev)L1.push(f==='diesel'?'Diesel cars pay <b>25% more</b> than petrol.':'Diesel cars would pay 25% more.');else L1.push('EVs are free up to ₹30 L until Mar 2030; above that, the full rate.');src='Rates from secondary sources *'}
  if(k==='TS'){if(!ev)L1.push('Plus a fixed <b>₹5,000 road safety cess</b> (from 1 Mar 2026).','Company-owned cars pay a <b>higher rate</b>.');else L1.push(new Date()<new Date(2027,0,1)?'The EV waiver <b>ends 31 Dec 2026</b>. Register before then, or pay the normal rate.':'The EV waiver ended on 31 Dec 2026; EVs pay the normal rate.');src='Telangana life tax schedule (GO 53, Aug 2025)'}
  if(k==='TN'){if(ev)L1.push('EVs are exempt until 31 Dec 2027.');src='Tamil Nadu Motor Vehicles Taxation (Amendment) Act 2023'}
@@ -367,7 +370,7 @@ const dhome=r=>r.lease?{a:0,s:'No down payment. Rentals come out of your salary.
 function card(r,i,best){return `<div class="rt${i===0?' best':''}"><div class="top"><h3>${r.t}${i===0?'<span class="tag">cheapest</span>':''}</h3></div>${bhEx(r)}
   <div class="two"><div><small>To drive it home</small><b>${L(dhome(r).a)}</b><span>${dhome(r).s}</span></div><div><small>Over ${st.H} years</small><b>${L(r.net)}</b><span>≈ ${L(r.net/(12*st.H))}/month${st.km?` · ${L(r.net/(st.km*st.H))} per km`:''}</span></div></div>
   <div class="line">${r.lease?'Rental':'EMI'} ${L(r.emi)}/month · tax inside: ${L(r.tax)}</div>${i>0?`<div class="vs">${L(r.net-best.net)} more than the cheapest</div>`:''}
-  ${brk(r)}${r.tcs?`<div class="vs" style="margin-top:6px">ℹ︎ TCS: the dealer collects ${L(r.tcs)} (1% of the price, on cars above ₹10 L). You get it back when you file your income tax return, so it isn’t counted here.</div>`:''}${howCav(r)}</div>`}
+  ${brk(r)}${r.tcs?`<div class="vs" style="margin-top:6px">ℹ︎ TCS: the dealer collects ${L(r.tcs)} (1% of the price, on cars above ₹10 L). Claim it as a tax credit (or refund) when you file your return, so it isn’t counted here.</div>`:''}${howCav(r)}</div>`}
 const EVTXT='Electric cars pay 5% GST and lower or no road tax. Enter the EV model’s ex-showroom price to compare.';
 const evIn=()=>`<label class="evin">₹<input type="number" step="0.5" min="3" inputmode="decimal" placeholder="e.g. 22" aria-label="Electric version price in lakh" onchange="setEV(this.value)">lakh</label>`;
 const evGhost=()=>'';const _old=()=>`<div class="ghost"><div><b>⚡ Is there an electric version?</b><span class="t">${EVTXT}</span></div>${evIn()}</div>`;
@@ -453,14 +456,15 @@ function draw(){const c=routes(),pc=Math.round(c.carTax/c.on*100);stateTags();st
 <li>Loan rate: SBI and HDFC, Dec 2026. Fuel: ${st.state in FUEL?R.n+' prices':'Bengaluru prices as an estimate'}, 11 Dec 2026; fuel taxes per PPAC.</li>
 <li>Car value after 1, 3 and 5 years: Autocar–Spinny Used Car Study 2026.</li><li>State map: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a> (CC BY 4.0), simplified.</li></ul>
 <h4>Estimates</h4><ul><li>Own-damage insurance at 2.5% of IDV (real quotes vary by insurer, city and add-ons such as zero-depreciation), mileage, the lease rental, and the car’s value after 5 years.</li></ul>
-<h4>Not counted</h4><ul><li>Inflation, the interest your money could earn, and TCS (you get it back).</li></ul>
+<h4>Not counted</h4><ul><li>Inflation, the interest your money could earn, and TCS (claimed as a credit in your return).</li></ul>
 <p class="ca">Not tax advice: check your own case with a CA.</p>`}
 /* ---------- inputs ---------- */
 function chips(id,key,num){$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[key]=num?+b.dataset.v:b.dataset.v;sync();draw()}}
 $('more').onchange=e=>{const v=e.target.value;if(!v)return;st.state=v;document.querySelectorAll('#state button').forEach(x=>x.setAttribute('aria-pressed','false'));draw()};
 $('state').addEventListener('click',e=>{if(e.target.closest('button'))$('more').value=''});
 chips('size','size');chips('fuel','fuel');chips('state','state');chips('job','job');chips('slab','slab');chips('hz','H',1);$('hz').addEventListener('click',()=>{ANIM=true;draw()});
-function sync(){$('mil').placeholder=st.fuel==='ev'?MIL.ev:MIL[st.size][st.fuel];$('milu').innerHTML=(st.fuel==='cng'?'km per kg':st.fuel==='ev'?'km per kWh':'km per litre')+' <span class="est">estimate</span>'}
+const eng=()=>st.eng||(st.size==='small'?'s':(st.price>=25?'l':'s'));
+function sync(){$('eng').hidden=st.fuel==='ev';$('engn').hidden=st.fuel==='ev';$('eng').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===eng()));$('mil').placeholder=st.fuel==='ev'?MIL.ev:MIL[st.size][st.fuel];$('milu').innerHTML=(st.fuel==='cng'?'km per kg':st.fuel==='ev'?'km per kWh':'km per litre')+' <span class="est">estimate</span>'}
 $('price').oninput=e=>{st.price=+e.target.value;$('pin').value=st.price;draw()};
 $('pin').oninput=e=>{const v=+e.target.value;if(v>=3){st.price=v;$('price').value=Math.min(150,v);draw()}};
 for(const [id,key] of [['km','km'],['mil','mil'],['rate','rate'],['down','down'],['lq','lq'],['lt','lt'],['cap','cap'],['xr','xr']])$(id).oninput=e=>{const v=e.target.value;st[key]=v===''?null:+v;if(key==='lt')st.lt=Math.max(3,Math.min(5,st.lt||4));if(key==='rate'&&v==='')st.rate=8.9;if(key==='down'&&v==='')st.down=20;draw()};
@@ -482,7 +486,7 @@ function tipHtml(k,dv){const R=ROAD[k];if(!R)return `<b>${k==='LD'?'Lakshadweep'
 function drawMap(){const d=mapData(),vals=Object.values(d),lo=Math.min(...vals),hi=Math.max(...vals),bin=v=>hi===lo?2:Math.min(4,Math.floor((v-lo)/(hi-lo)*5));
  const n=Object.keys(d).length,rows=Object.entries(d).sort((a,b)=>a[1]-b[1]),cheap=rows[0],dear=rows[rows.length-1];
  $('msub').innerHTML=MV==='1'?`Road tax and registration on this ${st.fuel==='ev'?'electric ':''}car in each state.`:`Road tax and registration on this car, compared with ${ROAD[st.state].n}.`;
- if(MV==='1'){$('mapbox').innerHTML=`<div class="rmap"><svg viewBox="0 0 ${MAPW} ${MAPH}" role="img" aria-label="Map of India by state, shaded by road tax on this car">${Object.entries(MP).map(([k,pth])=>`<path d="${pth}" data-k="${k}" class="${k===st.state?'sel':''}${k in d?'':' na'}" style="fill:${k in d?BLUES[bin(d[k])]:'#eef0f4'}"><title>${ROAD[k]?ROAD[k].n+': '+L(d[k]):'Lakshadweep: no data'}</title></path>`).join('')}</svg><div class="tip" id="tip" hidden></div><div class="mcred">Map: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a>, CC BY 4.0</div></div>`;
+ if(MV==='1'){$('mapbox').innerHTML=`<div class="rmap"><svg viewBox="0 0 ${MAPW} ${MAPH}" role="img" aria-label="Map of India by state, shaded by road tax on this car">${Object.entries(MP).map(([k,pth])=>`<path d="${pth}" data-k="${k}" class="${k===st.state?'sel':''}${k in d?'':' na'}" style="fill:${k in d?BLUES[bin(d[k])]:'#eef0f4'}"><title>${ROAD[k]?ROAD[k].n+': '+L(d[k]):'Lakshadweep: no data'}</title></path>`).join('')}</svg><div class="tip" id="tip" hidden></div><div class="mcred">State boundaries are indicative, not authoritative. Map: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a>, CC BY 4.0</div></div>`;
   $('mleg').innerHTML=`<span>Cheaper</span>${BLUES.map(c=>`<i style="background:${c}"></i>`).join('')}<span>Costlier</span><span style="margin-left:8px"><i style="background:#eef0f4"></i> no data</span><span style="margin-left:8px">Hover or tap a state for details.</span>`;
   const svg=$('mapbox').querySelector('svg'),tip=$('tip'),box=$('mapbox').querySelector('.rmap');
   const show=(k,ev)=>{tip.innerHTML=tipHtml(k,d[k]);tip.hidden=false;const r=box.getBoundingClientRect();let x=(ev.clientX||r.left+r.width/2)-r.left+12,y=(ev.clientY||r.top+40)-r.top+12;x=Math.min(x,r.width-tip.offsetWidth-6);tip.style.left=Math.max(4,x)+'px';tip.style.top=y+'px'};
@@ -524,5 +528,7 @@ renderShare();
  $('mapbox').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&ROAD[b.dataset.k])once('car-map-state','State picked from map')});
  $('srcs').addEventListener('toggle',()=>{if($('srcs').open)once('car-sources-open','Sources opened')});
  $('sharebox').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;window.gcEvent&&gcEvent(b.dataset.a==='n'?'car-share-native':'car-share-copy','Car share')});}
+$('eng').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.eng=b.dataset.v;sync();draw()};
+$('price').addEventListener('input',sync);$('pin').addEventListener('input',sync);
 sync();draw();
 </script></body></html>
