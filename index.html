@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="oyt7-09mb7ZLGc9huhWDUokcOUQlHI2K3NkekYGMjv4" />
-<title>Rishav Kumar | AI Research Engineer, Computer Vision and UX</title>
+<title>Rishav Kumar | Applied AI and Computer Vision Engineer</title>
 <meta name="description" content="Rishav Kumar is an AI research engineer at TCS Research, Bengaluru, working on continual and open-set learning for computer vision. IIT Hyderabad M.Tech by research in AI, former UX design intern at Siemens, author of DriveIndia and ANCHOR (WACV 2027).">
 <meta name="author" content="Rishav Kumar">
 <link rel="canonical" href="https://ninerishav.github.io/">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#2350f0">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Rishav Kumar | AI Research Engineer">
+<meta property="og:title" content="Rishav Kumar | Applied AI and Computer Vision Engineer">
 <meta property="og:description" content="AI research engineer at TCS Research building computer vision for self-driving cars and robots that keep learning. First author at WACV 2027, 2 patents filed, creator of the DriveIndia dataset.">
 <meta property="og:url" content="https://ninerishav.github.io/">
 <meta property="og:image" content="https://ninerishav.github.io/images/og-card.png">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Rishav Kumar, AI Research Engineer at TCS Research, with highlights: first author at WACV 2027, 2 patents filed, DriveIndia dataset">
 <meta property="og:site_name" content="Rishav Kumar">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rishav Kumar | AI Research Engineer">
+<meta name="twitter:title" content="Rishav Kumar | Applied AI and Computer Vision Engineer">
 <meta name="twitter:description" content="Computer vision for self-driving cars and robots that keep learning. First author at WACV 2027, 2 patents filed, creator of the DriveIndia dataset.">
 <meta name="twitter:image" content="https://ninerishav.github.io/images/og-card.png">
 <meta name="twitter:image:alt" content="Rishav Kumar, AI Research Engineer at TCS Research, with highlights: first author at WACV 2027, 2 patents filed, DriveIndia dataset">
@@ -56,6 +56,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .ncard .ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ncard .ch span{font-size:12px;border:1px solid #e6e1d6;border-radius:999px;padding:2px 9px;background:#fff}
 @media(max-width:560px){.ncard{grid-template-columns:auto 1fr}.ncard .go{grid-column:2}}
 nav a[href="notes/"]{white-space:nowrap}@media(max-width:480px){nav .nb{display:none}nav a[href="notes/"]{position:relative}nav a[href="notes/"]::after{content:"";position:absolute;right:-6px;top:-2px;width:6px;height:6px;border-radius:50%;background:#ffd56b}}
+.pub .pctx{margin:4px 0 6px;font-size:14.5px;line-height:1.45;color:#3a3f4a}
 </style>
 <script data-goatcounter="https://ninerishav.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -320,6 +321,7 @@ footer{padding:0;background:var(--bg)}
  <div class="wrap mini"><div class="hd"><h2 id="writeH">Writing</h2><a href="notes/">All writing →</a></div>
  <div class="mrows">
   <a class="mr" href="notes/#g"><i aria-hidden="true">🧾</i><span><b>How many months a year do you work for the government?</b><span>10-second game</span></span><em class="t-play">Play</em></a>
+  <a class="mr" href="notes/calculators/car/"><i aria-hidden="true">🚗</i><span><b>How much of your car’s on-road price is tax?</b><span>Calculator · all states, BH, lease, EV</span></span><em class="t-play">Try</em></a>
   <a class="mr" href="notes/psychology-of-money/"><i aria-hidden="true">📚</i><span><b>The Psychology of Money</b><span>Book notes · 5 min</span></span><em class="t-new">New</em></a>
   <a class="mr" href="https://lnkd.in/p/gbbuqmpv" target="_blank" rel="noopener"><i aria-hidden="true">💳</i><span><b>Credit card mastery: towards financial freedom</b><span>LinkedIn · 2025</span></span><em class="t-li" aria-label="opens LinkedIn">↗</em></a>
  </div></div>
@@ -328,16 +330,16 @@ footer{padding:0;background:var(--bg)}
 {
 /* ---- Publications: newest first. me = your position in the author list (0-based). ---- */
 const PUBS=[
- {id:'anchor',t:'ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home Robots',a:['Rishav Kumar','Darshita Jain','Anima Majumder'],v:'WACV 2027',patent:true,img:'images/anchor-poster.jpg',fit:'contain',
+ {id:'anchor',ctx:'Lets a home robot learn new objects, reject unknown ones and adapt to a new camera, without retraining.',t:'ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home Robots',a:['Rishav Kumar','Darshita Jain','Anima Majumder'],v:'WACV 2027',patent:true,img:'images/anchor-poster.jpg',fit:'contain',
   pdf:'https://drive.google.com/file/d/1kcovB98HY-yquKIKDE3iU0QgCVY3Fzef/view?usp=sharing',code:'https://github.com/nineRishav/ANCHOR',links:[['Project page','https://ninerishav.github.io/ANCHOR/']],
   bib:'@inproceedings{kumar2027anchor,\n  title     = {ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home Robots},\n  author    = {Kumar, Rishav and Jain, Darshita and Majumder, Anima},\n  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  year      = {2027}\n}'},
- {id:'driveindia',t:'DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes',a:['Rishav Kumar','D. Santhosh Reddy','P. Rajalakshmi'],v:'IEEE ITSC 2025',img:'images/driveindia.jpg',
+ {id:'driveindia',ctx:'67K images from 3,400+ km of Indian roads, benchmarked with real-time detectors.',t:'DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes',a:['Rishav Kumar','D. Santhosh Reddy','P. Rajalakshmi'],v:'IEEE ITSC 2025',img:'images/driveindia.jpg',
   pdf:'https://arxiv.org/pdf/2507.19912',code:'https://github.com/nineRishav/DriveIndia',links:[],
   bib:'@inproceedings{kumar2025driveindia,\n  title     = {DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes},\n  author    = {Kumar, Rishav and Reddy, D. Santhosh and Rajalakshmi, P.},\n  booktitle = {IEEE International Conference on Intelligent Transportation Systems (ITSC)},\n  year      = {2025}\n}'},
- {id:'lost-in-context',t:'Lost in Context: The Influence of Context on Feature Attribution Methods for Object Recognition',a:['Rishav Kumar*','Sayanta Adhikari*','Konda Reddy Mopuri','P. Rajalakshmi'],note:'*Equal contribution',v:'ICVGIP 2024',cover:'Feature attribution · context',img:'images/lost-in-context.jpg',fit:'contain',
+ {id:'lost-in-context',ctx:'Checks whether a recognition model is looking at the object or at its background, using explanation methods.',t:'Lost in Context: The Influence of Context on Feature Attribution Methods for Object Recognition',a:['Rishav Kumar*','Sayanta Adhikari*','Konda Reddy Mopuri','P. Rajalakshmi'],note:'*Equal contribution',v:'ICVGIP 2024',cover:'Feature attribution · context',img:'images/lost-in-context.jpg',fit:'contain',
   pdf:'https://arxiv.org/pdf/2411.02833',code:'https://github.com/nineRishav/Lost-In-Context',links:[['ACM','https://doi.org/10.1145/3702250.3702254']],
   bib:'@inproceedings{kumar2024lost,\n  title     = {Lost in Context: The Influence of Context on Feature Attribution Methods for Object Recognition},\n  author    = {Kumar, Rishav and Adhikari, Sayanta and Mopuri, Konda Reddy and Rajalakshmi, P.},\n  booktitle = {Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)},\n  year      = {2024},\n  doi       = {10.1145/3702250.3702254}\n}'},
- {id:'speed-bumps',t:'Evaluating Driver Reactions to Speed Bumps and Potholes for Enhancing Autonomous Vehicle Performance',a:['Rishav Kumar','Devadas Kuna','D. Santhosh Reddy','Yuki Uetsuki','Sonkar Dinesh','P. Rajalakshmi'],v:'IEEE VTC 2024-Fall',cover:'Vehicle dynamics · speed bumps',img:'images/solio-poster.jpg',fit:'contain',
+ {id:'speed-bumps',ctx:'Measures how drivers react to speed bumps and potholes, to help autonomous cars handle them.',t:'Evaluating Driver Reactions to Speed Bumps and Potholes for Enhancing Autonomous Vehicle Performance',a:['Rishav Kumar','Devadas Kuna','D. Santhosh Reddy','Yuki Uetsuki','Sonkar Dinesh','P. Rajalakshmi'],v:'IEEE VTC 2024-Fall',cover:'Vehicle dynamics · speed bumps',img:'images/solio-poster.jpg',fit:'contain',
   links:[['IEEE','https://doi.org/10.1109/vtc2024-fall63153.2024.10757901']],
   bib:'@inproceedings{kumar2024speedbumps,\n  title     = {Evaluating Driver Reactions to Speed Bumps and Potholes for Enhancing Autonomous Vehicle Performance},\n  author    = {Kumar, Rishav and Kuna, Devadas and Reddy, D. Santhosh and Uetsuki, Yuki and Dinesh, Sonkar and Rajalakshmi, P.},\n  booktitle = {IEEE Vehicular Technology Conference (VTC2024-Fall)},\n  year      = {2024},\n  doi       = {10.1109/VTC2024-Fall63153.2024.10757901}\n}'}
 ];
@@ -367,7 +369,7 @@ const ext=u=>`href="${esc(u)}" target="_blank" rel="noopener"`;
 document.getElementById('pubList').innerHTML=PUBS.map((x,i)=>`<article class="pub" id="pub-${esc(x.id)}">
  <div class="pfig">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy"${x.fit?' class="contain"':''}>`:`<div class="pcover"><b>${esc(x.v)}</b><span>${esc(x.cover||'')}</span></div>`}</div>
  <div class="pbody"><div class="ptags"><span class="venue">${esc(x.v)}</span>${x.patent?'<span class="ptag">Patent filed</span>':''}</div>
-  <h3>${esc(x.t)}</h3>
+  <h3>${esc(x.t)}</h3>${x.ctx?`<p class="pctx">${esc(x.ctx)}</p>`:''}
   <p class="authors">${x.a.map(n=>/^Rishav Kumar/.test(n)?`<b>${esc(n)}</b>`:esc(n)).join(', ')}${x.note?` <i>(${esc(x.note)})</i>`:''}</p>
   <div class="plinks">${x.pdf?`<a class="pk" ${ext(x.pdf)} aria-label="PDF of ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5"/></svg>PDF</a>`:''}${x.code?`<a class="pk" ${ext(x.code)} aria-label="Code for ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>`:''}<button type="button" class="bibbtn pk" aria-expanded="false" aria-controls="bib${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z M10 12h5M10 16h5"/></svg>BibTeX</button>${x.links.map(([l,u])=>`<a ${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>
   <div class="bib" id="bib${i}" hidden><pre>${esc(x.bib)}</pre><button type="button" class="copy">Copy</button></div></div></article>`).join('');
@@ -451,8 +453,7 @@ nav a.cv:hover{text-decoration:none;background:var(--pin);color:#fff}
    <a class="exit" href="https://www.linkedin.com/in/ninerishav/" target="_blank" rel="noopener"><span class="no">EXIT 1</span><span class="ar" aria-hidden="true">←</span><b>LinkedIn</b><small>say hello</small></a>
    <a class="exit" href="https://github.com/nineRishav" target="_blank" rel="noopener"><span class="no">EXIT 2</span><span class="ar" aria-hidden="true">↖</span><b>GitHub</b><small>the code</small></a>
    <a class="exit" href="resume.pdf" data-goatcounter-click="resume-footer" data-goatcounter-title="Resume PDF (footer)" target="_blank" rel="noopener"><span class="no">EXIT 3</span><span class="ar" aria-hidden="true">↓</span><b>Resume</b><small>PDF</small></a>
-   <a class="exit" href="https://medium.com/@ninerishav" target="_blank" rel="noopener"><span class="no">EXIT 4</span><span class="ar" aria-hidden="true">↗</span><b>Medium</b><small>my writing</small></a>
-   <a class="exit" id="emailSign" href="mailto:ninerishav+portfolio@gmail.com"><span class="no">EXIT 5</span><span class="ar" aria-hidden="true">→</span><b>Email</b><small>write to me</small></a>
+   <a class="exit" id="emailSign" href="mailto:ninerishav+portfolio@gmail.com"><span class="no">EXIT 4</span><span class="ar" aria-hidden="true">→</span><b>Email</b><small>write to me</small></a>
   </nav>
  </div>
  <div class="hwy" aria-hidden="true"><svg class="hcar" viewBox="0 -6 212 62"><path class="cbeam" d="M120 30 L210 8 L210 52 Z" fill="#7df9ff"/>
@@ -864,7 +865,7 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('img,video,image')
 <style>.shot.mosaic img.contain{object-fit:contain;background:#fff}.mosaic button:hover img.contain{transform:none}
 /* Footer: green highway exit signs on a gantry over the road */
 footer .exits-wrap{padding-bottom:6px}
-.gantry{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:18px 34px 34px;margin-top:22px}
+.gantry{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px 34px 34px;margin-top:22px}
 .gantry::before{content:"";position:absolute;left:12px;right:12px;top:0;height:10px;background:#9aa3b2;border-radius:2px}
 .gantry::after{content:"";position:absolute;left:12px;right:12px;top:0;bottom:0;border-left:10px solid #9aa3b2;border-right:10px solid #9aa3b2;pointer-events:none}
 .exit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:10px 8px 12px;background:#0f7b46;border:3px solid #fff;border-radius:9px;color:#fff;text-decoration:none;position:relative;transition:background .2s,transform .2s;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -953,7 +954,7 @@ footer .exits-wrap{padding-bottom:6px}
 .skA svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .skA b{font:700 15px Plus Jakarta Sans,sans-serif;color:#fff}.skA span{font-size:12.5px;color:#fff;line-height:1.35}
 @media(max-width:560px){.skA{grid-template-columns:minmax(0,1fr);gap:14px}.skA .st:not(:last-child)::after{content:"↓";right:auto;left:22px;top:auto;bottom:-17px}}
-@media(max-width:760px){.gantry{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:16px 16px 22px!important}.gantry .exit:last-child{grid-column:auto!important}.gantry .exit{min-height:64px;padding:20px 1px 8px;border-width:2px;border-radius:7px}.gantry .exit b{font-size:10.5px;margin-top:4px;letter-spacing:-.2px;white-space:nowrap}.gantry .exit small{display:none}.gantry .exit .no{font-size:8px;left:4px;top:4px;padding:0 3px}}
+@media(max-width:760px){.gantry{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:16px 16px 22px!important}.gantry .exit:last-child{grid-column:auto!important}.gantry .exit{min-height:64px;padding:20px 1px 8px;border-width:2px;border-radius:7px}.gantry .exit b{font-size:10.5px;margin-top:4px;letter-spacing:-.2px;white-space:nowrap}.gantry .exit small{display:none}.gantry .exit .no{font-size:8px;left:4px;top:4px;padding:0 3px}}
 .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:640px){.wgrid{gap:10px}.wbody{padding:12px!important}.wbody h3{font-size:14px}.wbody p{font-size:12.5px}}
 
