@@ -577,13 +577,18 @@ function draw(){const c=routes(),pc=Math.round(c.carTax/c.on*100);stateTags();st
 <li><b>Your cost, buying</b> = down payment + all 60 EMIs + ₹1,500 to record the loan on the RC + fuel + insurance renewals for the years you keep it. You own the car at the end; nothing is assumed about selling it.</li>
 <li><b>Lease rental</b> (if you don’t enter a quote) = the monthly payment that repays the company’s cost at 10% a year, less the car’s value at the end, + 1% margin, + GST at the car’s rate.</li>
 <li><b>Your cost, leasing</b> = (rentals + fuel during the lease) × (1 − your tax rate) + tax on the perk, since the company pays both from your pre-tax salary; + the buy-out at the end of the lease, so you own the car like the other routes; + fuel and insurance for any years after the lease.</li>
-<li><b>Tax on the perk</b> = ₹5,000 or ₹7,000 a month × 12 × years × your tax rate. <b>Your tax rate</b> = slab × (1 + surcharge) × 1.04.</li></ol>
+<li><b>Tax on the perk</b> = ₹5,000 or ₹7,000 a month × 12 × years × your tax rate. <b>Your tax rate</b> = slab × (1 + surcharge) × 1.04.</li>
+<li><b>Tax you actually pay</b> = (GST + road tax + GST on insurance) ÷ the price before GST.</li>
+<li><b>Tax on tax</b>: in states that charge road tax on the price including GST, the part on the GST = road tax × GST ÷ price. It is zero in states that charge road tax before GST.</li>
+<li><b>Taxed N times</b>: 1× is a tax on the car, 2× is a tax charged on an amount that already includes a tax, and 3× is income tax on the salary that pays for it. Loan interest is shown as a cost, not a tax.</li>
+<li><b>Salary needed</b> = what you pay ÷ (1 − your tax rate).</li>
+<li><b>Your best move</b> = the cheapest route over your chosen years. “Saved” is compared with the costliest route. If the top two are within ₹25,000 or 1%, they’re shown as a tie, with no saving claimed.</li></ol>
 <h4>Taxes</h4><ul>
-<li><b>GST</b>: 18% for small cars, 40% for others, 5% for EVs. Leasing is taxed at the car’s rate on the full rental (CGST notification 9/2025).</li>
-<li><b>Road tax</b>: ${R.n}’s current schedule${R.est?' <span class="est">secondary sources</span>':''}.${st.state==='MH'?' Includes the 2% road safety cess (notification MVR-0716/CR-324/TR-2, 2016).':''}</li>
+<li><b>GST</b>: 18% for small cars, 40% for others, 5% for EVs. Leasing is taxed at the car’s rate on the full rental (CGST notification 9/2025). No compensation cess since 22 Sep 2025. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2165916" target="_blank" rel="noopener">GST rates ↗</a></li>
+<li><b>Road tax</b>: ${R.n}’s current schedule${R.est?' <span class="est">secondary sources</span>':''}.${(()=>{const x=srcOf(st.state,st.fuel==='ev');return x&&x[1]?` <a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:''})()}${st.state==='MH'?' Includes the 2% road safety cess (notification MVR-0716/CR-324/TR-2, 2016).':''}</li>
 <li><b>BH series</b>: Rule 51B of the Central Motor Vehicles Rules.</li>
 <li><b>Income tax</b>: your slab, plus surcharge above ₹50 L, plus 4% cess (new regime). Lease perk: ₹5,000 or ₹7,000 a month (Rule 15).</li></ul>
-<h4>Fees and costs</h4><ul>
+<h4>Comparison</h4><ul><li><b>Other countries</b>: a mid-size petrol car of about ₹20 L, one-time purchase taxes only. Sources: UK gov.uk, Texas Comptroller, California CDTFA and DMV, Japan METI, NSW Revenue and ATO, UAE MoF, Denmark Motorstyrelsen, Germany via ADAC.</li></ul> <h4>Fees and costs</h4><ul>
 <li>Registration ₹600; number plate (HSRP) ₹1,100 in Karnataka, ₹1,000 in Haryana, <span class="est">estimate</span> elsewhere; ₹1,500 to record a loan on the RC.</li>
 <li>Loan rate: SBI and HDFC, Dec 2026. Fuel: ${st.state in FUEL?R.n+' prices':'Bengaluru prices as an estimate'}, 11 Dec 2026; fuel taxes per PPAC.</li>
 <li>Lease buy-out estimate (car value after 1, 3 and 5 years): Autocar–Spinny Used Car Study 2026.</li><li>State map: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a> (CC BY 4.0), simplified.</li></ul>
